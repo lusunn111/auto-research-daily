@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Next-WAM：面向机器人操作的可任意输入输出的世界动作模型</title>
+  <style>
+    :root {
+      --ink:#16211b; --muted:#5d6a62; --paper:#f3efe6; --card:#fffdfa;
+      --green:#1f5c42; --green-soft:#e8f0e9; --line:#d8d2c5; --accent:#b44d2f;
+      --shadow:0 16px 42px rgba(34,42,36,.07);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.7 system-ui,-apple-system,"Noto Sans SC",sans-serif; }
+    button,input,select { font:inherit; }
+    button { color:inherit; }
+    a { color:var(--green); }
+    [hidden] { display:none !important; }
+    main { width:min(1440px,94vw); margin:0 auto; padding:34px 0 96px; }
+
+    .page-header { border-bottom:1px solid var(--line); padding-bottom:30px; }
+    .masthead { display:flex; justify-content:space-between; gap:20px; align-items:center; color:var(--muted); font-size:.83rem; letter-spacing:.03em; }
+    .masthead nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 16px; }
+    .masthead nav a { color:var(--muted); text-decoration:none; }
+    .masthead nav a:hover { color:var(--green); text-decoration:underline; }
+    h1 { max-width:1100px; margin:42px 0 20px; font:700 clamp(2.35rem,6vw,5.3rem)/1.04 Georgia,"Noto Serif SC",serif; overflow-wrap:anywhere; }
+    .lede { max-width:920px; color:var(--muted); font-size:1.08rem; }
+    .stats { display:grid; grid-template-columns:repeat(5,minmax(120px,1fr)); gap:12px; margin-top:30px; }
+    .stat { padding:14px 16px; border:1px solid var(--line); background:rgba(255,255,255,.45); }
+    .stat strong { display:block; color:var(--green); font-size:1.6rem; line-height:1.2; }
+
+    .gallery-intro { display:flex; justify-content:space-between; gap:30px; align-items:end; margin:50px 0 20px; }
+    .eyebrow { margin:0 0 5px; color:var(--accent); font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .gallery-intro h2 { margin:0; font:700 clamp(1.8rem,3vw,2.8rem)/1.15 Georgia,"Noto Serif SC",serif; }
+    .gallery-intro > p { max-width:620px; margin:0; color:var(--muted); }
+
+    .portal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:14px; }
+    .portal-card { min-height:178px; display:flex; flex-direction:column; padding:20px; color:var(--ink); border:1px solid var(--line); background:var(--card); text-decoration:none; box-shadow:var(--shadow); transition:.18s ease; }
+    .portal-card:hover { transform:translateY(-3px); border-color:var(--green); }
+    .portal-card strong { font:700 1.28rem/1.35 Georgia,"Noto Serif SC",serif; }
+    .portal-card p { margin:10px 0 18px; color:var(--muted); font-size:.9rem; }
+    .portal-card span { margin-top:auto; color:var(--green); font-weight:800; font-size:.84rem; }
+    .portal-section { margin-top:58px; padding-top:34px; border-top:1px solid var(--line); }
+    .portal-section h2 { margin:0 0 8px; font:700 2rem/1.2 Georgia,"Noto Serif SC",serif; }
+    .portal-section > p { margin:0 0 20px; color:var(--muted); }
+    .portal-subtitle { margin:28px 0 12px; font-size:1rem; }
+
+    .topic-shelves { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:10px; margin-bottom:18px; }
+    .topic-filter { min-height:96px; padding:14px 16px; text-align:left; border:1px solid var(--line); background:rgba(255,253,250,.7); cursor:pointer; transition:.18s ease; }
+    .topic-filter:hover { transform:translateY(-2px); border-color:var(--green); }
+    .topic-filter[aria-pressed="true"] { color:#fff; border-color:var(--green); background:var(--green); box-shadow:0 8px 18px rgba(31,92,66,.18); }
+    .topic-filter strong { display:block; line-height:1.35; }
+    .topic-filter span { display:block; margin-top:6px; color:var(--muted); font-size:.82rem; }
+    .topic-filter[aria-pressed="true"] span { color:rgba(255,255,255,.78); }
+
+    .explorer-controls { position:sticky; top:0; z-index:20; display:grid; grid-template-columns:minmax(220px,2fr) repeat(4,minmax(125px,1fr)) auto; gap:10px; padding:14px; border:1px solid var(--line); background:rgba(243,239,230,.95); box-shadow:0 10px 25px rgba(34,42,36,.06); backdrop-filter:blur(12px); }
+    .control { display:grid; gap:4px; color:var(--muted); font-size:.76rem; font-weight:700; }
+    .control input,.control select { width:100%; min-height:42px; padding:8px 10px; color:var(--ink); border:1px solid var(--line); border-radius:0; background:var(--card); }
+    .explorer-actions { display:flex; gap:6px; align-items:end; }
+    .explorer-actions button { min-height:42px; padding:8px 12px; border:1px solid var(--line); background:var(--card); cursor:pointer; white-space:nowrap; }
+    .explorer-actions button:hover { border-color:var(--green); color:var(--green); }
+    .explorer-status { display:flex; justify-content:space-between; gap:20px; align-items:center; margin:18px 0 10px; color:var(--muted); }
+    .explorer-status strong { color:var(--green); font-size:1.2rem; }
+    .active-tag { color:var(--green); font-weight:800; }
+    .noscript-notice,.empty-state { padding:20px; border:1px solid var(--line); background:var(--card); }
+
+    .tier-section { margin-top:36px; }
+    .tier-heading { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:14px; border-bottom:1px solid var(--line); }
+    .tier-heading h2 { margin:0 0 8px; font-size:1.45rem; }
+    .tier-heading p { margin:0 0 8px; color:var(--muted); }
+    .paper-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:18px; align-items:start; }
+
+    .paper-card { min-width:0; overflow:hidden; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow); }
+    .paper-card__cover { position:relative; height:230px; display:grid; place-items:center; overflow:hidden; border-bottom:1px solid var(--line); background:#f7f7f2; }
+    .paper-card__cover > img { width:100%; height:100%; display:block; object-fit:contain; background:#fff; }
+    .paper-card__cover-caption { position:absolute; left:0; right:0; bottom:0; max-height:58px; overflow:hidden; margin:0; padding:9px 12px; color:#fff; background:linear-gradient(transparent,rgba(12,20,16,.88)); font-size:.76rem; line-height:1.35; }
+    .paper-card__placeholder { width:100%; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:22px; color:var(--green); background:linear-gradient(145deg,#edf3ed,#faf7ef 62%,#e8eee8); }
+    .paper-card__placeholder span { font-weight:800; }
+    .paper-card__placeholder strong { font:700 1.45rem/1.2 Georgia,serif; overflow-wrap:anywhere; }
+    .paper-card__placeholder small { color:var(--muted); }
+    .paper-card__body { display:flex; flex-direction:column; min-height:520px; padding:22px; }
+    .paper-card--compact .paper-card__body { min-height:285px; }
+    .paper-card__rubric { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:12px; color:var(--muted); font-size:.74rem; }
+    .paper-card__rubric span { padding:2px 7px; border:1px solid var(--line); }
+    .paper-card__rubric .topic-badge { color:var(--green); border-color:var(--green); font-weight:800; }
+    .paper-card h3 { margin:0 0 8px; font-size:1.3rem; line-height:1.38; }
+    .paper-card h3 a { color:var(--ink); text-decoration:none; }
+    .paper-card h3 a:hover { color:var(--green); text-decoration:underline; }
+    .original-title { display:-webkit-box; overflow:hidden; margin:0 0 8px; color:var(--muted); font:italic .88rem/1.45 Georgia,serif; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+    .authors { overflow:hidden; margin:0 0 18px; color:var(--muted); font-size:.82rem; text-overflow:ellipsis; white-space:nowrap; }
+    .paper-card__takeaway { padding:14px; border-left:3px solid var(--green); background:var(--green-soft); }
+    .paper-card__takeaway p { margin:0; }
+    .paper-card__takeaway p:last-child { display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:4; }
+    .field-label { margin-bottom:4px !important; color:var(--green); font-size:.75rem; font-weight:800; letter-spacing:.08em; }
+    .paper-card__recommendation { display:-webkit-box; overflow:hidden; margin:14px 0; color:var(--muted); font-size:.9rem; -webkit-box-orient:vertical; -webkit-line-clamp:3; }
+    .paper-card__recommendation strong { color:var(--ink); }
+    .paper-tags { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; padding:0; list-style:none; }
+    .paper-tags a { display:block; padding:3px 8px; color:var(--green); background:#edf3ed; font-size:.75rem; text-decoration:none; }
+    .paper-tags a:hover { text-decoration:underline; }
+
+    .paper-details { margin-top:auto; border-top:1px solid var(--line); }
+    .paper-details summary { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:14px 0 0; color:var(--green); font-weight:800; cursor:pointer; list-style:none; }
+    .paper-details summary::-webkit-details-marker { display:none; }
+    .summary-close { display:none; }
+    .paper-details[open] .summary-open { display:none; }
+    .paper-details[open] .summary-close { display:inline; }
+    .paper-details[open] .summary-arrow { transform:rotate(180deg); }
+    .summary-arrow { transition:transform .2s ease; }
+    .paper-details__meta { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 18px; margin:22px 0; padding:16px; background:#f6f3ec; font-size:.9rem; }
+    .paper-details__meta p { margin:0; }
+    .paper-links { display:flex; flex-wrap:wrap; gap:14px; }
+    .research-note { display:grid; grid-template-columns:minmax(150px,210px) minmax(0,1fr); gap:10px 20px; margin:22px 0 0; }
+    .research-note dt { color:var(--muted); font-weight:800; }
+    .research-note dd { min-width:0; margin:0; }
+    .research-note ul { margin:0; padding-left:1.25rem; }
+    blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--green); background:#f2f5ef; }
+    .paper-figures { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:14px; margin:22px 0 8px; }
+    .paper-figure { margin:0; border:1px solid var(--line); background:#f7f7f2; }
+    .paper-figure__media { min-height:180px; display:grid; place-items:center; background:#fff; overflow:hidden; }
+    .paper-figure img { display:block; width:100%; max-height:480px; object-fit:contain; }
+    .paper-figure figcaption { padding:11px 13px; color:var(--muted); font-size:.84rem; line-height:1.5; }
+    .figure-source { display:block; margin-top:5px; font-size:.8rem; }
+    .figure-error { padding:26px; color:var(--muted); text-align:center; }
+    .copyright,.analysis-scope { color:var(--muted); font-size:.78rem; }
+    .analysis-scope { margin-top:22px; padding-top:12px; border-top:1px solid var(--line); }
+    .detail-layout { margin-top:42px; }
+    .detail-layout .paper-card { width:min(1120px,100%); margin:0 auto; }
+    .detail-layout .paper-card__cover { height:min(520px,55vw); }
+    .detail-layout .paper-card__body { min-height:0; padding:clamp(24px,4vw,44px); }
+
+    .paper-card:has(.paper-details[open]) { grid-column:1/-1; }
+    .paper-card:has(.paper-details[open]) .paper-card__cover { display:none; }
+    .paper-card:has(.paper-details[open]) .paper-card__body { width:min(1120px,100%); min-height:0; margin:0 auto; padding:clamp(24px,4vw,44px); }
+    .paper-card:has(.paper-details[open]) .paper-card__takeaway p:last-child,
+    .paper-card:has(.paper-details[open]) .paper-card__recommendation { display:block; overflow:visible; }
+
+    @media (max-width:1100px) {
+      .stats { grid-template-columns:repeat(3,1fr); }
+      .explorer-controls { grid-template-columns:repeat(3,1fr); }
+      .control--query { grid-column:span 2; }
+    }
+    @media (max-width:760px) {
+      main { width:min(94vw,680px); padding-top:24px; }
+      .masthead,.gallery-intro,.explorer-status { align-items:flex-start; flex-direction:column; }
+      .masthead nav { justify-content:flex-start; }
+      h1 { margin-top:28px; font-size:clamp(1.85rem,9vw,2.5rem); }
+      .stats { grid-template-columns:repeat(2,1fr); }
+      .topic-shelves { display:flex; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x proximity; }
+      .topic-filter { min-width:190px; scroll-snap-align:start; }
+      .explorer-controls { position:static; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .control--query,.explorer-actions { grid-column:1/-1; }
+      .explorer-actions { flex-wrap:wrap; }
+      .paper-details__meta,.research-note { grid-template-columns:1fr; }
+      .research-note dt { margin-top:10px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <div class="masthead">
+      <span>AUTO RESEARCH DAILY · 2026-12-05 00:03</span>
+      <nav aria-label="站点导航">
+        <a href="https://lusunn111.github.io/auto-research-daily/">今日</a><a href="https://lusunn111.github.io/auto-research-daily/daily/">每日日报</a>
+        <a href="https://lusunn111.github.io/auto-research-daily/library/">长期论文库</a><a href="https://lusunn111.github.io/auto-research-daily/topics/">主题</a>
+        <a href="https://lusunn111.github.io/auto-research-daily/tags/">标签</a><a href="https://lusunn111.github.io/auto-research-daily/archive/">发表归档</a>
+        <a href="https://lusunn111.github.io/auto-research-daily/search/">搜索</a><a href="https://lusunn111.github.io/auto-research-daily/feed.xml">订阅</a>
+      </nav>
+    </div>
+    <h1>Next-WAM：面向机器人操作的可任意输入输出的世界动作模型</h1>
+<p class="lede">Next-WAM: Any-to-any World Action Model for Robotic Manipulation</p>  </header>
+
+  <section class="detail-layout" aria-label="论文完整解读"><article
+  class="paper-card"
+  data-paper-card
+  data-paper-id="arxiv:2612.05971:v1"
+  data-topic="robot-learning"
+>
+<div class="paper-card__cover">
+      <img
+        src="https://lusunn111.github.io/auto-research-daily/figures/arxiv/2612.05971/v1/fig2-panel1.png"
+        alt="Figure 2：Overview of Next-WAM. It supports flexible combinations of text, images, videos, and robot states/actions as inputs and outputs. Three experts, i.e. , understanding expert, generation expert, and action expert, unify language and visual understanding, future-image prediction, and continuous action generation within a Mixture-of-Transformers (MoT) architecture. Each expert uses separate query, key, and value projections and FFN, while exchanging information via structured joint attention. The attention mask is shown in Fig. 3 ."
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+        data-paper-figure
+        data-original-url="https://arxiv.org/html/2612.05971v1/method.png"
+      >
+      <div class="figure-error" hidden data-figure-error>论文图暂时无法加载，可从原文查看。</div>
+      <p class="paper-card__cover-caption"><strong>Figure 2</strong> Overview of Next-WAM. It supports flexible combinations of text, images, videos, and robot states/actions as inputs and outputs. Three experts, i.e. , understanding expert, generation expert, and action expert, unify language and visual understanding, future-image prediction, and continuous action generation within a Mixture-of-Transformers (MoT) architecture. Each expert uses separate query, key, and value projections and FFN, while exchanging information via structured joint attention. The attention mask is shown in Fig. 3 .</p>
+  </div>
+  <div class="paper-card__body">
+    <div class="paper-card__rubric">
+      <span class="topic-badge">机器人学习与控制</span>
+      <span>全文级</span>
+      <span>相关性 9/10</span>
+      <span>v1</span>
+    </div>
+
+    <h3><a href="https://lusunn111.github.io/auto-research-daily/papers/arxiv/2612.05971/">Next-WAM：面向机器人操作的可任意输入输出的世界动作模型</a></h3>
+    <p class="original-title" lang="en">Next-WAM: Any-to-any World Action Model for Robotic Manipulation</p>
+    <p class="authors">Dongming Wu · Xilin He · Yijia Fan · Hangjian Ye · Jiaxu Wang · Ryan Ji · Shuo Jiang · Runwei Guan · Peiwen Sun · Fei Zhou · Chuang Yu · Mingxing Wen · Xiangyu Yue</p>
+
+<div class="paper-card__takeaway">
+      <p class="field-label">核心洞察</p>
+      <p>用三个参数不相交的专家（理解、生成、动作）配合结构化联合注意力，可以在减少任务间干扰的同时实现跨模态信息交换；并可在动作注意力流中屏蔽未来图像隐变量，使未来视觉预测仅在训练时监督控制表示，而在动作推理时无需生成未来图像。</p>
+    </div>
+    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>该工作给出了一种将语言推理、世界模型式未来预测与连续动作生成统一在一个 MoT 框架中的具体设计与训练/推理分离策略（训练用未来图像监督、推理不生成图像），并在 LIBERO、LIBERO-Plus 与真实机器人上给出评测，对有世界模型与 VLA 融合、实时控制效率优化需求的研究者具有直接参考价值。</p>
+    <ul class="paper-tags" aria-label="研究标签">
+      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/efficient-inference/" data-tag-filter="efficient-inference">高效推理</a></li>
+      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/robot-manipulation/" data-tag-filter="robot-manipulation">机器人操作</a></li>
+      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/vision-language/" data-tag-filter="vision-language">视觉语言</a></li>
+      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/world-modeling/" data-tag-filter="world-modeling">世界建模</a></li>
+    </ul>
+
+<details class="paper-details" open>
+      <summary>
+        <span class="summary-open">展开完整解读</span>
+        <span class="summary-close">收起完整解读</span>
+        <span aria-hidden="true" class="summary-arrow">↓</span>
+      </summary>
+
+      <div class="paper-details__meta">
+        <p><strong>模型细分主题：</strong>统一多模态的世界动作模型（视觉语言动作模型 + 未来预测）用于机器人操作</p>
+        <p><strong>模型原始标签：</strong>World-Action Model、VLA、Mixture-of-Transformers、多模态生成、未来图像监督、机器人操作、LIBERO、实时推理加速</p>
+        <p><strong>第一单位：</strong>MMLab, The Chinese University of Hong Kong</p>
+        <p><strong>通讯作者：</strong>Xiangyu Yue</p>
+        <p><strong>首次上传：</strong>2026-12</p>
+        <p class="paper-links">
+          <a href="https://arxiv.org/abs/2612.05971">arXiv 摘要 ↗</a>
+<a href="https://arxiv.org/pdf/2612.05971">PDF ↗</a><a href="https://arxiv.org/html/2612.05971v1">官方 HTML ↗</a>        </p>
+      </div>
+
+      <div class="paper-figures">
+        <figure class="paper-figure">
+          <div class="paper-figure__media">
+            <img
+              src="https://lusunn111.github.io/auto-research-daily/figures/arxiv/2612.05971/v1/fig2-panel1.png"
+              alt="Figure 2：Overview of Next-WAM. It supports flexible combinations of text, images, videos, and robot states/actions as inputs and outputs. Three experts, i.e. , understanding expert, generation expert, and action expert, unify language and visual understanding, future-image prediction, and continuous action generation within a Mixture-of-Transformers (MoT) architecture. Each expert uses separate query, key, and value projections and FFN, while exchanging information via structured joint attention. The attention mask is shown in Fig. 3 ."
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-paper-figure
+              data-original-url="https://arxiv.org/html/2612.05971v1/method.png"
+            >
+            <div class="figure-error" hidden data-figure-error>该论文图暂时无法加载，可从原文查看。</div>
+          </div>
+          <figcaption>
+            <strong>Figure 2.</strong> Overview of Next-WAM. It supports flexible combinations of text, images, videos, and robot states/actions as inputs and outputs. Three experts, i.e. , understanding expert, generation expert, and action expert, unify language and visual understanding, future-image prediction, and continuous action generation within a Mixture-of-Transformers (MoT) architecture. Each expert uses separate query, key, and value projections and FFN, while exchanging information via structured joint attention. The attention mask is shown in Fig. 3 .
+            <a class="figure-source" href="https://arxiv.org/html/2612.05971v1#S3.F2">来源：论文官方 arXiv HTML ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="copyright">图片来自论文官方 arXiv 页面，仅用于论文导航与学术阅读；版权归论文作者或相关权利人所有。</p>
+
+      <dl class="research-note">
+        <dt>Setting（研究设定）</dt><dd>在单一多模态框架中，以视觉历史、语言指令和本体状态为输入，同时生成子任务文本、预测未来观测并输出连续动作块，用于语言条件化机器人操作；采用闭环重规划执行动作块前缀。</dd>
+        <dt>Motivation（研究动机）</dt><dd>VLA 模型擅长多模态理解与直接动作预测，但缺少对动作如何改变环境的监督，难以捕捉物理动力学与长时序结构；WAM 引入未来视觉预测，但通常不生成显式语言推理。二者都难以同时进行任务意图推理、视觉结果预测与精确动作输出；且语言推理、视觉预测与连续控制的表示需求不同，完全共享参数会相互干扰。</dd>
+        <dt>Insight（核心洞察）</dt><dd>用三个参数不相交的专家（理解、生成、动作）配合结构化联合注意力，可以在减少任务间干扰的同时实现跨模态信息交换；并可在动作注意力流中屏蔽未来图像隐变量，使未来视觉预测仅在训练时监督控制表示，而在动作推理时无需生成未来图像。</dd>
+        <dt>Challenge（技术挑战）</dt><dd><ul><li>语言推理需要语义抽象、视觉预测需要细粒度时空信息、动作生成需要精确连续控制，三者表示需求冲突</li><li>完全共享参数会在多任务优化中引入干扰</li><li>动作推理时生成未来图像会带来额外延迟与开销</li><li>需要在无额外具身预训练条件下取得强操作性能与扰动鲁棒性</li></ul></dd>
+        <dt>Analyze（问题分析）</dt><dd>作者通过对比 VLA、WAM 与 Next-WAM 的输入输出模态（图1、表1）指出两类范式在联合推理意图、预测视觉结果与输出动作上的不足，并指出语言、视觉、动作三类任务表示需求不同、共享参数会导致干扰；同时通过消融（如 IDM 变体、视觉历史偏移、上下文缓存）分析各设计选择的作用。材料未给出更深入的理论分析。</dd>
+        <dt>Method（方法）</dt><dd><ul><li>基于 Mixture-of-Transformers（MoT）构建理解、生成、动作三个参数不相交的专家，并通过结构化联合注意力融合模态特定编码、实现跨模态信息交换</li><li>理解专家根据指令与视觉观测生成子任务文本作为控制引导</li><li>生成专家在训练时进行未来图像预测，学习环境动力学并塑造视觉表示</li><li>动作专家结合语义与视觉上下文及本体感知信息预测连续动作块</li><li>在动作注意力流中屏蔽未来图像隐变量，使动作推理无需生成未来图像</li><li>执行动作块前缀并在新观测下重规划，实现闭环控制</li><li>推理加速：缓存首步视觉与语言上下文，后续步仅更新动作 token，并使用 CUDA Graphs 降低核启动开销，每个重规划周期刷新上下文缓存</li></ul></dd>
+        <dt>Experiments（实验）</dt><dd><ul><li>LIBERO：平均成功率 98.4%（Spatial 98.6%、Object 99.8%、Goal 98.2%、Long 97.0%），无额外具身预训练；比 Fast-WAM 平均高 0.8%，仅比 LingBot-VA 低 0.1%</li><li>LIBERO-Plus：直接用 LIBERO 训练检查点评估，总体成功率 72.5%，为对比方法中最高，比 Fast-WAM 高 21.0%；在每个扰动类别上均优于 Fast-WAM，最大提升在相机视角变化（16.4%→63.6%）与传感器噪声（37.7%→73.3%）</li><li>视觉历史消融：仅用当前图像（偏移0）平均 98.4%；加入偏移 [-8,-4] 或 [-16,-8] 的历史图像的结果见原文表4</li><li>IDM 变体（Next-WAM-IDM，先生成未来图像隐变量再预测动作）平均 97.3%，低于 Next-WAM 的 98.4%，说明直接动作预测更优</li><li>真实机器人（双臂移动机器人，一个第一视角相机与两个腕部相机）：条件物体抓取与可乐补货（0→1、1→3、3→5，每种设置 10 次试验），验证语言条件逻辑选择与数值目标跟踪能力</li></ul></dd>
+        <dt>Limitations（局限）</dt><dd><ul><li>如何平衡语言推理、视觉预测与动作生成仍是开放问题</li><li>大规模具身预训练对 Next-WAM 的潜在收益尚待研究</li><li>未来工作将探索更高级的组合式语言推理、更长时序上下文以及跨任务与跨机器人本体的泛化</li></ul></dd>
+        <dt>与你的研究关系</dt><dd>直接对应研究画像中的世界动作模型（WAM）与视觉语言动作模型（VLA）交叉方向：统一的任意到任意多模态架构、未来视觉预测作为动作表示监督、动作块闭环控制，以及上下文缓存与 CUDA Graphs 等推理加速手段，与可执行动作生成、长时序预测、推理效率、实时控制和真实机器人评测均相关。</dd>
+        <dt>证据与不确定性</dt>
+        <dd>
+          <p>仅依据摘要与全文节选，部分细节（如表3完整对比、表4视觉历史具体数值、补充材料中的推理加速细节）未完整给出；摘要所述的 98.4% 与 72.5% 均有节选正文佐证，但部分消融数字在节选中被截断，未纳入判断。</p>
+          <blockquote><strong>Next-WAM 基于 MoT 架构，包含参数不相交的理解、生成与动作专家，并通过结构化联合注意力交换信息：</strong>Built upon a Mixture-of-Transformers (MoT) architecture, our model consists of understanding, generation, and action experts with disjoint parameters and structured joint attention.</blockquote>
+          <blockquote><strong>通过在动作注意力流中屏蔽未来图像隐变量，未来视觉预测仅用于监督控制表示，动作推理时无需生成未来图像：</strong>by masking future-image latents from the action attention stream, Next-WAM leverages visual prediction to supervise control representations, without needing to generate future images at action inference time.</blockquote>
+          <blockquote><strong>无额外具身预训练下在 LIBERO 达到 98.4%、LIBERO-Plus 达到 72.5%，分别超过 Fast-WAM 0.8% 与 21.0%：</strong>Trained without extra embodied pretraining, Next-WAM attains 98.4\% success on LIBERO and 72.5\% on LIBERO-Plus, outperforming Fast-WAM by 0.8\% and 21.0\%, respectively.</blockquote>
+          <blockquote><strong>语言推理、视觉预测与动作生成表示需求不同，完全共享参数会引入干扰：</strong>Language reasoning relies on semantic abstraction, whereas visual prediction requires detailed spatial and temporal information, and action generation requires precise continuous control</blockquote>
+          <blockquote><strong>IDM 变体先生成未来图像隐变量再预测动作，平均成功率 97.3%，低于直接动作预测的 98.4%：</strong>Next-WAM-IDM achieves 97.3% average success, compared with 98.4% for Next-WAM</blockquote>
+          <blockquote><strong>LIBERO-Plus 上相机视角变化与传感器噪声提升最大：</strong>The largest gains occur under camera viewpoint changes and sensor noise, where success increases from 16.4% to 63.6% and from 37.7% to 73.3%, respectively.</blockquote>
+          <blockquote><strong>作者明确将语言推理、视觉预测与动作生成的平衡及大规模具身预训练收益列为开放问题：</strong>how to balance language reasoning, visual prediction, and action generation remains an open and long-standing question. Moreover, the potential benefits of large-scale embodied pretraining for Next-WAM remain to be investigated.</blockquote>
+        </dd>
+      </dl>
+      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；读取了全文节选。证据范围不足的内容不应视为全文结论。</p>
+    </details>  </div>
+</article></section>
+</main>
+<script>
+(() => {
+  const explorer = document.querySelector('[data-explorer]');
+  if (!explorer) return;
+  const source = explorer.querySelector('[data-paper-json]');
+  let records = [];
+  try { records = JSON.parse(source?.textContent || '[]'); } catch { return; }
+  const byId = new Map(records.map((record) => [record.id, record]));
+  const validTopics = new Set(records.map((record) => record.topic));
+  const validTags = new Set(records.flatMap((record) => record.tags || []));
+  const validTiers = new Set(['deep_read', 'browse', 'explore']);
+  const validScopes = new Set(['full_text', 'abstract']);
+  const validFigures = new Set(['yes', 'no']);
+  const validScores = new Set([0, 8, 9]);
+  const form = explorer.querySelector('[data-filter-form]');
+  const queryInput = explorer.querySelector('[data-filter-query]');
+  const tierInput = explorer.querySelector('[data-filter-tier]');
+  const scopeInput = explorer.querySelector('[data-filter-scope]');
+  const scoreInput = explorer.querySelector('[data-filter-score]');
+  const figureInput = explorer.querySelector('[data-filter-figure]');
+  const topicButtons = [...explorer.querySelectorAll('[data-topic-choice]')];
+  const normalize = (value) => value.normalize('NFKC').toLocaleLowerCase('zh-CN').replace(/\s+/gu, ' ').trim();
+  let state = { query:'', topic:'', tag:'', tier:'', scope:'', score:0, figure:'' };
+
+  const canonicalState = (candidate) => ({
+    query: candidate.query.trim().length <= 200 ? candidate.query.trim() : '',
+    topic: validTopics.has(candidate.topic) ? candidate.topic : '',
+    tag: validTags.has(candidate.tag) ? candidate.tag : '',
+    tier: validTiers.has(candidate.tier) ? candidate.tier : '',
+    scope: validScopes.has(candidate.scope) ? candidate.scope : '',
+    score: validScores.has(Number(candidate.score)) ? Number(candidate.score) : 0,
+    figure: validFigures.has(candidate.figure) ? candidate.figure : '',
+  });
+  const readUrl = () => {
+    const params = new URLSearchParams(location.search);
+    return canonicalState({ query:params.get('q') || '', topic:params.get('topic') || '', tag:params.get('tag') || '', tier:params.get('tier') || '', scope:params.get('scope') || '', score:params.get('score') || 0, figure:params.get('figure') || '' });
+  };
+  const writeUrl = () => {
+    const params = new URLSearchParams();
+    if (state.query) params.set('q', state.query);
+    if (state.topic) params.set('topic', state.topic);
+    if (state.tag) params.set('tag', state.tag);
+    if (state.tier) params.set('tier', state.tier);
+    if (state.scope) params.set('scope', state.scope);
+    if (state.score) params.set('score', String(state.score));
+    if (state.figure) params.set('figure', state.figure);
+    const query = params.toString();
+    history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+  };
+  const syncControls = () => {
+    queryInput.value = state.query; tierInput.value = state.tier; scopeInput.value = state.scope;
+    scoreInput.value = String(state.score); figureInput.value = state.figure;
+    topicButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.topicChoice === state.topic)));
+    const activeTag = explorer.querySelector('[data-active-tag]');
+    if (activeTag) {
+      const label = explorer.querySelector(`[data-tag-filter="${CSS.escape(state.tag)}"]`)?.textContent?.trim();
+      activeTag.textContent = state.tag ? `· 标签：${label || state.tag}` : '';
+    }
+  };
+  const render = () => {
+    state = canonicalState(state);
+    const query = normalize(state.query);
+    let visibleCount = 0;
+    explorer.querySelectorAll('[data-paper-card]').forEach((card) => {
+      const record = byId.get(card.dataset.paperId);
+      const visible = Boolean(record) && (!query || normalize(record.searchText).includes(query)) && (!state.topic || record.topic === state.topic) && (!state.tag || record.tags.includes(state.tag)) && (!state.tier || record.tier === state.tier) && (!state.scope || record.scope === state.scope) && record.score >= state.score && (!state.figure || (record.hasFigure ? 'yes' : 'no') === state.figure);
+      card.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+    explorer.querySelectorAll('[data-tier-section]').forEach((section) => {
+      const count = [...section.querySelectorAll('[data-paper-card]')].filter((card) => !card.hidden).length;
+      section.hidden = count === 0;
+      const counter = section.querySelector('[data-tier-count]');
+      if (counter) counter.textContent = String(count);
+    });
+    explorer.querySelector('[data-result-count]').textContent = String(visibleCount);
+    explorer.querySelector('[data-no-results]').hidden = visibleCount !== 0;
+    syncControls(); writeUrl();
+  };
+
+  state = readUrl(); syncControls(); render();
+  form?.addEventListener('input', () => { state = { ...state, query:queryInput.value, tier:tierInput.value, scope:scopeInput.value, score:Number(scoreInput.value), figure:figureInput.value }; render(); });
+  form?.addEventListener('submit', (event) => event.preventDefault());
+  form?.addEventListener('reset', () => queueMicrotask(() => { state = canonicalState({ query:'', topic:'', tag:'', tier:'', scope:'', score:0, figure:'' }); render(); }));
+  topicButtons.forEach((button) => button.addEventListener('click', () => { state.topic = button.dataset.topicChoice || ''; render(); }));
+  explorer.querySelectorAll('[data-tag-filter]').forEach((link) => link.addEventListener('click', (event) => { event.preventDefault(); state.tag = link.dataset.tagFilter || ''; render(); form?.scrollIntoView({ behavior:'smooth', block:'start' }); }));
+  explorer.querySelector('[data-expand-visible]')?.addEventListener('click', () => { explorer.querySelectorAll('[data-paper-card]:not([hidden]) .paper-details').forEach((details) => { details.open = true; }); });
+  explorer.querySelector('[data-collapse-visible]')?.addEventListener('click', () => { explorer.querySelectorAll('.paper-details[open]').forEach((details) => { details.open = false; }); });
+})();
+
+document.querySelectorAll('[data-paper-figure]').forEach((image) => {
+  const fail = () => {
+    const original = image.dataset.originalUrl;
+    if (original && image.dataset.remoteFallback !== 'used' && image.src !== original) { image.dataset.remoteFallback = 'used'; image.src = original; return; }
+    image.hidden = true; image.parentElement?.querySelector('[data-figure-error]')?.removeAttribute('hidden');
+  };
+  image.addEventListener('error', fail);
+  if (image.complete && image.naturalWidth === 0) fail();
+});
+</script>
+</body>
+</html>
