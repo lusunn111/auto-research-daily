@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>vla-hip：在 AMD APU 上用 HIP 内核与参考门控数值实现实时视觉-语言-动作推理</title>
+  <title>vla-hip：在 AMD APU 上使用 HIP 内核与参考门控数值的实时视觉-语言-动作推理</title>
   <style>
     :root {
       --ink:#16211b; --muted:#5d6a62; --paper:#f3efe6; --card:#fffdfa;
@@ -160,7 +160,7 @@
 <main>
   <header class="page-header">
     <div class="masthead">
-      <span>AUTO RESEARCH DAILY · 2026-12-10 02:16</span>
+      <span>AUTO RESEARCH DAILY · 2026-12-11 04:00</span>
       <nav aria-label="站点导航">
         <a href="https://lusunn111.github.io/auto-research-daily/">今日</a><a href="https://lusunn111.github.io/auto-research-daily/daily/">每日日报</a>
         <a href="https://lusunn111.github.io/auto-research-daily/library/">长期论文库</a><a href="https://lusunn111.github.io/auto-research-daily/topics/">主题</a>
@@ -168,13 +168,13 @@
         <a href="https://lusunn111.github.io/auto-research-daily/search/">搜索</a><a href="https://lusunn111.github.io/auto-research-daily/feed.xml">订阅</a>
       </nav>
     </div>
-    <h1>vla-hip：在 AMD APU 上用 HIP 内核与参考门控数值实现实时视觉-语言-动作推理</h1>
+    <h1>vla-hip：在 AMD APU 上使用 HIP 内核与参考门控数值的实时视觉-语言-动作推理</h1>
 <p class="lede">vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics</p>  </header>
 
   <section class="detail-layout" aria-label="论文完整解读"><article
   class="paper-card"
   data-paper-card
-  data-paper-id="arxiv:2612.13120:v1"
+  data-paper-id="arxiv:2612.13120:v2"
   data-topic="vla"
 >
 <div class="paper-card__cover">
@@ -187,20 +187,20 @@
   <div class="paper-card__body">
     <div class="paper-card__rubric">
       <span class="topic-badge">视觉语言动作（VLA）</span>
-      <span>全文级</span>
+      <span>摘要级</span>
       <span>相关性 9/10</span>
-      <span>v1</span>
+      <span>v2</span>
     </div>
 
-    <h3><a href="https://lusunn111.github.io/auto-research-daily/papers/arxiv/2612.13120/">vla-hip：在 AMD APU 上用 HIP 内核与参考门控数值实现实时视觉-语言-动作推理</a></h3>
+    <h3><a href="https://lusunn111.github.io/auto-research-daily/papers/arxiv/2612.13120/">vla-hip：在 AMD APU 上使用 HIP 内核与参考门控数值的实时视觉-语言-动作推理</a></h3>
     <p class="original-title" lang="en">vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics</p>
     <p class="authors">Alex He · Andy Luo</p>
 
 <div class="paper-card__takeaway">
       <p class="field-label">核心洞察</p>
-      <p>VLA 调用具有“少量 token 前缀 + 10–60 个动作 token 的动作头”的固定形状，针对这种少行矩阵定制 GEMM 与注意力内核，比降低启动开销更能带来延迟收益。</p>
+      <p>VLA 推理的瓶颈不是内核启动开销，而是面向 VLA 调用中少行矩阵形状的 GEMM 与注意力内核；针对这些形状定制 HIP 内核，并辅以独立 CPU 参考的数值门控与逐版本位级校验，可以在 AMD APU 上同时获得显著加速、能效提升和可验证的正确性。</p>
     </div>
-    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>提供了在非 NVIDIA 边缘 APU 上同时支持十一种 VLA/世界动作模型的统一推理引擎，并给出可复现的数值门控、逐位回归、闭环与全身栈延迟证据，对关注实时动作生成、推理效率与异构部署的研究者具有直接参考价值。</p>
+    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>它提供了 AMD APU 上多模型统一 HIP 推理引擎的完整系统方案，包含内核形状优化、参考门控数值验证、逐位发布校验、闭环成功率与全身栈延迟评测，对研究 VLA 实时控制、异构部署、能效与可复现评测的研究者具有直接参考价值。</p>
     <ul class="paper-tags" aria-label="研究标签">
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/efficient-inference/" data-tag-filter="efficient-inference">高效推理</a></li>
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/evaluation/" data-tag-filter="evaluation">评测与可靠性</a></li>
@@ -217,58 +217,40 @@
       </summary>
 
       <div class="paper-details__meta">
-        <p><strong>模型细分主题：</strong>面向 AMD APU 的 VLA/世界动作模型实时推理引擎与系统优化</p>
-        <p><strong>模型原始标签：</strong>VLA 推理引擎、HIP 内核、AMD APU、实时控制、数值门控、闭环评测、世界动作模型、能效</p>
-        <p><strong>第一单位：</strong>Advanced Micro Devices, Inc. (AMD)</p>
-        <p><strong>通讯作者：</strong>Alex He, Andy Luo</p>
+        <p><strong>模型细分主题：</strong>面向 AMD APU 的实时 VLA 推理引擎与系统优化</p>
+        <p><strong>模型原始标签：</strong>VLA、世界动作模型、实时推理、AMD APU、HIP、内核优化、数值门控、能效、机器人部署</p>
+        <p><strong>第一单位：</strong>证据未提供</p>
+        <p><strong>通讯作者：</strong>证据未提供</p>
         <p><strong>首次上传：</strong>2026-12</p>
         <p class="paper-links">
           <a href="https://arxiv.org/abs/2612.13120">arXiv 摘要 ↗</a>
-<a href="https://arxiv.org/pdf/2612.13120">PDF ↗</a><a href="https://arxiv.org/html/2612.13120v1">官方 HTML ↗</a>        </p>
+<a href="https://arxiv.org/pdf/2612.13120">PDF ↗</a><a href="https://arxiv.org/html/2612.13120v2">官方 HTML ↗</a>        </p>
       </div>
 
 
       <dl class="research-note">
-        <dt>Setting（研究设定）</dt><dd>在 AMD Ryzen AI Max+ 395 的 Radeon 8060S 集成 GPU（gfx1151）上，用单一 HIP 推理引擎运行十一种开放 VLA/世界动作模型策略，并与 CPU 参考引擎、vla.cpp 的 ROCm 后端和 PyTorch ROCm 配置对比。</dd>
-        <dt>Motivation（研究动机）</dt><dd>VLA 策略部署在机器人旁的小型计算机上，推理延迟决定控制频率；NVIDIA GPU 和 CPU 已有优化推理，而 AMD 硬件上只有通用编译，近期基准发现该芯片上没有面向 VLA 的融合内核或低比特路径。</dd>
-        <dt>Insight（核心洞察）</dt><dd>VLA 调用具有“少量 token 前缀 + 10–60 个动作 token 的动作头”的固定形状，针对这种少行矩阵定制 GEMM 与注意力内核，比降低启动开销更能带来延迟收益。</dd>
-        <dt>Challenge（技术挑战）</dt><dd><ul><li>AMD RDNA APU 上缺乏面向 VLA 的融合内核与低比特路径</li><li>在改变数值实现的同时保证动作输出与参考引擎一致</li><li>在共享内存的 APU 上同时满足 VLA 推理与 1 kHz 总线、50 Hz 解码器的实时性</li><li>覆盖流匹配、DiT 交叉注意力、单步解码与视频扩散等多种动作生成结构</li></ul></dd>
-        <dt>Analyze（问题分析）</dt><dd>作者通过独立的 CPU 参考引擎建立数值门控（动作余弦与最大偏差阈值）、图重放与即时执行逐位一致、跨版本逐位回归以及噪声下限比较来界定“正确性”，再在统一基准脚本下测量延迟与能耗，并用消融区分内核形状与启动开销的贡献。</dd>
-        <dt>Method（方法）</dt><dd><ul><li>用 HIP 直接为 gfx1151 编写单一推理引擎，通过一个 C API 支持十种 VLA 策略与一个世界动作模型</li><li>为流匹配动作专家联合注意力、DiT 交叉注意力、单步解码器和视频扩散分别建立图族</li><li>对少行矩阵定制 GEMM 与注意力内核，并在允许处将整次调用（含去噪循环）捕获为单个 HIP 图</li><li>默认 BF16，提供可选的 W8A16 路径：动作头 GEMM 权重存为 INT8、每输出列一个 scale，激活保持 BF16</li><li>建立数值门控、图等于即时执行、逐位回归与噪声下限四类正确性检查</li><li>在 LIBERO、RoboCasa、RoboTwin 2.0 上做闭环评测，并在 GEAR-SONIC 全身栈中做系统案例研究</li></ul></dd>
-        <dt>Experiments（实验）</dt><dd><ul><li>比 CPU 参考引擎快 7.9 至 22.7 倍，比 vla.cpp 的 ROCm 后端快 2.4 至 8.1 倍，比同 GPU 上最佳 PyTorch 配置快 1.7 至 3.7 倍</li><li>每次推理能耗比 vla.cpp 引擎低 3 至 13 倍</li><li>在模拟 Unitree G1 的 GEAR-SONIC 全身栈中，同一 GR00T N1.7 检查点的观测到动作延迟约为 65 ms，而 PyTorch ROCm 路径为 123 ms（5 Hz），并保持该优势三十分钟，同时为 1 kHz 总线与 50 Hz 解码器留出各自核心</li><li>消融显示收益来自面向 VLA 调用少行矩阵定制的 GEMM 与注意力内核，而非启动开销：图捕获对延迟的改变至多 2%</li><li>有 C++ 参考的模型动作余弦至少 0.9999；每个版本与上一版本逐位比对；各模型在模拟闭环中的任务成功率与参考引擎一致</li></ul></dd>
-        <dt>Limitations（局限）</dt><dd><ul><li>仅在一个 ISA（gfx1151）上构建与测试，CDNA 移植尚在计划中未完成</li><li>测量使用接近芯片 45–120 W cTDP 上限的系统配置，推理时封装功耗平均 85–93 W；Ryzen AI Embedded X199 以 45–55 W 运行同一芯片，计算密集型阶段会比内存受限的去噪步骤更慢，X199 硬件测量留待后续版本</li><li>所有闭环均为仿真</li><li>该 GPU 上的 PyTorch 基线除 SmolVLA 外来自 VLA-HWBench，部分工作负载与 vla-hip 不同</li><li>RoboTwin 评测只覆盖一个任务，且去噪渲染仅使用彩色图像</li><li>LingBot-VA 与 LingBot-VLA-V2 的参考是 CPU 上的 PyTorch 策略，没有第二个 C++ 实现</li><li>GEAR-SONIC 对比使用该芯片上匹配的 PyTorch ROCm 基线和一个由公开部件重建、无实时内核的回路；计时运行固定骨盆，自由运动演示每引擎仅若干次运行，只显示趋势而非成功率</li></ul></dd>
-        <dt>与你的研究关系</dt><dd>直接对应具身智能中 VLA 与世界动作模型的实时推理、模型压缩（W8A16）、推理效率与真实/仿真机器人评测；其少行矩阵内核与图捕获结论可迁移到世界模型长时序推理与机器人实时控制系统优化。</dd>
+        <dt>Setting（研究设定）</dt><dd>在 AMD Ryzen AI Max+ 395 的 Radeon 8060S 集成 GPU（gfx1151）上，为十一个开源 VLA 与一个世界动作模型构建单一 HIP 推理引擎，并面向真实机器人旁边的低延迟闭环控制部署。</dd>
+        <dt>Motivation（研究动机）</dt><dd>VLA 策略通常部署在机器人旁的小型计算机上，推理延迟直接决定控制频率；现有优化多集中于 NVIDIA GPU 与 CPU，而 AMD APU 上缺少融合内核与低位路径，FlashRT 的新 RDNA 后端仅以 BF16 运行三个策略，难以满足实时控制与能效需求。</dd>
+        <dt>Insight（核心洞察）</dt><dd>VLA 推理的瓶颈不是内核启动开销，而是面向 VLA 调用中少行矩阵形状的 GEMM 与注意力内核；针对这些形状定制 HIP 内核，并辅以独立 CPU 参考的数值门控与逐版本位级校验，可以在 AMD APU 上同时获得显著加速、能效提升和可验证的正确性。</dd>
+        <dt>Challenge（技术挑战）</dt><dd><ul><li>AMD APU 上缺少面向 VLA 的融合内核与低位路径</li><li>VLA 调用中矩阵行数少，通用 GEMM 与注意力内核效率低</li><li>在异构加速器上保持与独立参考引擎数值一致且可逐位复现</li><li>实时闭环控制中需为高频总线与解码器保留独立 CPU 核心</li><li>在小型机上同时满足低延迟、低能耗与多模型通用性</li></ul></dd>
+        <dt>Analyze（问题分析）</dt><dd>作者以基准测试指出 AMD Ryzen AI Max+ 395 上缺少 VLA 融合内核与低位路径、FlashRT 新 RDNA 后端仅以 BF16 运行三个策略；随后通过独立 CPU 参考对每个模型进行数值门控、逐版本位级校验以及模拟闭环任务成功率对比来分析正确性，并通过消融实验分析加速来源，说明收益来自针对少行矩阵形状的 GEMM 与注意力内核而非启动开销。</dd>
+        <dt>Method（方法）</dt><dd><ul><li>构建单一 HIP 推理引擎，在 Radeon 8060S 集成 GPU（gfx1151）上运行十一个开源策略与世界动作模型 LingBot-VA</li><li>将每个模型与独立 CPU 参考进行数值门控，在有 C++ 参考的模型上要求动作余弦至少 0.9999</li><li>对每个发布版本与上一版本进行逐位一致性校验</li><li>在模拟闭环中运行每个模型，要求任务成功率与参考引擎匹配</li><li>设计面向 VLA 调用少行矩阵形状的 GEMM 与注意力内核</li><li>在 GEAR-SONIC 全身栈中于模拟 Unitree G1 上部署同一 GR00T N1.7 检查点并保留 1 kHz 总线与 50 Hz 解码器专用核心</li><li>通过消融对比图形捕获等方式，确认加速来自内核形状而非启动开销</li></ul></dd>
+        <dt>Experiments（实验）</dt><dd><ul><li>相比 CPU 参考引擎快 7.9 至 22.7 倍</li><li>相比 vla.cpp 的 ROCm 后端快 2.4 至 8.1 倍</li><li>相比同一 GPU 上最佳 PyTorch 配置快 1.7 至 3.7 倍</li><li>每次推理能耗比 vla.cpp 引擎低 3 至 13 倍</li><li>在有 C++ 参考的模型上动作余弦至少 0.9999</li><li>每个模型在模拟闭环中的任务成功率与参考引擎匹配</li><li>在模拟 Unitree G1 的 GEAR-SONIC 全身栈中，同一 GR00T N1.7 检查点的观测到动作延迟约为 65 ms，对比该芯片上 PyTorch ROCm 路径的 123 ms（5 Hz），并在三十分钟内保持该优势，同时为 1 kHz 总线与 50 Hz 解码器保留独立核心</li><li>消融显示图形捕获对延迟的影响至多 2%，增益来自面向 VLA 少行矩阵的 GEMM 与注意力内核</li></ul></dd>
+        <dt>Limitations（局限）</dt><dd><ul><li>材料未说明</li></ul></dd>
+        <dt>与你的研究关系</dt><dd>该工作直接面向具身智能中 VLA 与世界动作模型的实时部署与系统优化，关注可执行动作生成的推理延迟、能效、数值正确性与真实机器人侧闭环评测，与视觉语言动作模型、世界动作模型及系统优化主题高度一致。</dd>
         <dt>证据与不确定性</dt>
         <dd>
-          <p>全文为节选，方法细节、表格与部分实验设置不完整；部分结论（如 X199 功耗下的表现）作者明确留待后续，且闭环均为仿真，真实机器人证据有限。</p>
-          <blockquote><strong>VLA 推理延迟决定机器人控制频率，而 AMD 硬件上此前只有通用编译且缺乏 VLA 融合内核：</strong>Vision-language-action (VLA) policies are deployed on small computers next to the robot, where their inference latency sets the control rate.</blockquote>
-          <blockquote><strong>该引擎在单一 AMD APU 上运行十一种开放策略，包括世界动作模型：</strong>We present vla-hip, a single HIP inference engine that runs eleven open policies on the Radeon 8060S integrated GPU of that chip (gfx1151)</blockquote>
-          <blockquote><strong>相对 CPU 参考、vla.cpp ROCm 后端与最佳 PyTorch 配置均有加速，并降低每次推理能耗：</strong>vla-hip is 7.9 to 22.7 times faster than the CPU reference engines, 2.4 to 8.1 times faster than vla.cpp&#39;s own ROCm backend, 1.7 to 3.7 times faster than the best PyTorch configuration on the same GPU, and uses 3 to 13 times less energy per inference than vla.cpp&#39;s engines.</blockquote>
-          <blockquote><strong>在 GEAR-SONIC 全身栈中 GR00T N1.7 观测到动作延迟约为 PyTorch ROCm 路径的一半：</strong>the same GR00T N1.7 checkpoint runs at half the observation-to-action latency of a PyTorch ROCm path on this chip (approximately 65 ms against 123 ms at 5 Hz)</blockquote>
-          <blockquote><strong>收益来自面向 VLA 少行矩阵定制的 GEMM 与注意力内核，而非启动开销：</strong>An ablation shows that the gain comes from GEMM and attention kernels shaped for the few-row matrices of a VLA call, not from launch overhead: graph capture changes latency by at most 2%.</blockquote>
-          <blockquote><strong>作者明确局限：仅在一个 ISA 上测试，所有闭环为仿真：</strong>vla-hip has been built and tested on one ISA (gfx1151); CDNA ports are planned but not done.</blockquote>
-          <blockquote><strong>默认 BF16，并提供可选的 W8A16 动作头 GEMM 权重路径：</strong>BF16 is the default; an opt-in W8A16 path stores the action head’s GEMM weights as INT8 with one scale per output column and keeps activations in BF16.</blockquote>
-          <blockquote><strong>每个模型都有独立 CPU 参考的数值门控，动作余弦至少 0.9999：</strong>The bar is action cosine
-≥
-0.9999
-\geq 0.9999
-and
-max
-⁡
-|
-Δ
-|
-≤
-3
-⋅
-10
-−
-2
-\max|\Delta|\leq 3\cdot 10^{-2}
-on the arm dimensions, in BF16 and in INT8, against the C++ references and Xiaomi-Robotics-1’s PyTorch policy</blockquote>
+          <p>仅依据标题与摘要，未提供全文；第一单位、通讯作者、具体内核实现细节、各模型单独结果、真实机器人实验与作者明确陈述的局限均无法确认。</p>
+          <blockquote><strong>VLA 策略部署在机器人旁的小型计算机上，推理延迟决定控制频率：</strong>Vision-language-action (VLA) policies are deployed on small computers next to the robot, where their inference latency sets the control rate.</blockquote>
+          <blockquote><strong>AMD Ryzen AI Max+ 395 上缺少面向 VLA 的融合内核或低位路径：</strong>On an AMD Ryzen AI Max+ 395, a recent benchmark finds no fused kernels or low-bit paths for VLAs, and FlashRT&#39;s newer RDNA backend runs three policies in BF16.</blockquote>
+          <blockquote><strong>vla-hip 是单一 HIP 推理引擎，在该芯片集成 GPU 上运行十一个开源策略与世界动作模型：</strong>We present vla-hip, a single HIP inference engine that runs eleven open policies on the Radeon 8060S integrated GPU of that chip (gfx1151)</blockquote>
+          <blockquote><strong>每个模型都与独立 CPU 参考进行数值门控，并有逐版本位级校验与模拟闭环成功率匹配：</strong>Every model is gated numerically against an independent CPU reference (action cosine at least 0.9999 for the models with a C++ reference), every release is checked bit for bit against the previous one, and every model runs in a simulated closed loop, where its task success matches the reference engine&#39;s.</blockquote>
+          <blockquote><strong>相对 CPU 参考、vla.cpp ROCm 后端与最佳 PyTorch 配置均有显著加速，且能耗更低：</strong>vla-hip is 7.9 to 22.7 times faster than the CPU reference engines, 2.4 to 8.1 times faster than vla.cpp&#39;s own ROCm backend, 1.7 to 3.7 times faster than the best PyTorch configuration on the same GPU, and uses 3 to 13 times less energy per inference than vla.cpp&#39;s engines.</blockquote>
+          <blockquote><strong>在模拟 Unitree G1 全身栈中 GR00T N1.7 的观测到动作延迟约为 65 ms，对比 PyTorch ROCm 的 123 ms，并保持三十分钟：</strong>In a GEAR-SONIC whole-body stack on a simulated Unitree G1, the same GR00T N1.7 checkpoint runs at half the observation-to-action latency of a PyTorch ROCm path on this chip (approximately 65 ms against 123 ms at 5 Hz), holds that margin for thirty minutes, and leaves the 1 kHz bus and 50 Hz decoder their own cores.</blockquote>
+          <blockquote><strong>消融表明加速来自面向 VLA 少行矩阵的 GEMM 与注意力内核，而非启动开销：</strong>An ablation shows that the gain comes from GEMM and attention kernels shaped for the few-row matrices of a VLA call, not from launch overhead: graph capture changes latency by at most 2%.</blockquote>
         </dd>
       </dl>
-      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；读取了全文节选。证据范围不足的内容不应视为全文结论。</p>
+      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；仅依据标题与摘要。证据范围不足的内容不应视为全文结论。</p>
     </details>  </div>
 </article></section>
 </main>
