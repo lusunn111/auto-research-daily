@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>C$^3$ache：跨推理分块缓存加速世界动作模型</title>
+  <title>C³ache：面向世界动作模型的跨推理块缓存加速方法</title>
   <style>
     :root {
       --ink:#16211b; --muted:#5d6a62; --paper:#f3efe6; --card:#fffdfa;
@@ -160,7 +160,7 @@
 <main>
   <header class="page-header">
     <div class="masthead">
-      <span>AUTO RESEARCH DAILY · 2026-12-12 05:14</span>
+      <span>AUTO RESEARCH DAILY · 2026-12-13 03:58</span>
       <nav aria-label="站点导航">
         <a href="https://lusunn111.github.io/auto-research-daily/">今日</a><a href="https://lusunn111.github.io/auto-research-daily/daily/">每日日报</a>
         <a href="https://lusunn111.github.io/auto-research-daily/library/">长期论文库</a><a href="https://lusunn111.github.io/auto-research-daily/topics/">主题</a>
@@ -168,7 +168,7 @@
         <a href="https://lusunn111.github.io/auto-research-daily/search/">搜索</a><a href="https://lusunn111.github.io/auto-research-daily/feed.xml">订阅</a>
       </nav>
     </div>
-    <h1>C$^3$ache：跨推理分块缓存加速世界动作模型</h1>
+    <h1>C³ache：面向世界动作模型的跨推理块缓存加速方法</h1>
 <p class="lede">C$^3$ache: Accelerating World Action Models with Cross Inference Chunk Cache</p>  </header>
 
   <section class="detail-layout" aria-label="论文完整解读"><article
@@ -187,20 +187,20 @@
   <div class="paper-card__body">
     <div class="paper-card__rubric">
       <span class="topic-badge">世界动作模型（WAM）</span>
-      <span>摘要级</span>
-      <span>相关性 10/10</span>
+      <span>全文级</span>
+      <span>相关性 9/10</span>
       <span>v2</span>
     </div>
 
-    <h3><a href="https://lusunn111.github.io/auto-research-daily/papers/arxiv/2606.08962/">C$^3$ache：跨推理分块缓存加速世界动作模型</a></h3>
+    <h3><a href="https://lusunn111.github.io/auto-research-daily/papers/arxiv/2606.08962/">C³ache：面向世界动作模型的跨推理块缓存加速方法</a></h3>
     <p class="original-title" lang="en">C$^3$ache: Accelerating World Action Models with Cross Inference Chunk Cache</p>
     <p class="authors">Weisen Zhao · Lam Nguyen · Zhicong Lu · Yuzhang Shang</p>
 
 <div class="paper-card__takeaway">
       <p class="field-label">核心洞察</p>
-      <p>已有加速方法只在一个分块内部的去噪轨迹中缓存并复用计算，却忽略了跨分块之间的冗余；当机器人执行平滑行为时，相邻分块在同一去噪步骤上计算出的残差高度相关，因此可以跨分块缓存并复用这些残差。</p>
+      <p>机器人执行平滑行为时，同一去噪步的残差在相邻推理块之间高度相关，因此可跨块缓存并复用残差来跳过 DiT 计算。</p>
     </div>
-    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>论文针对 WAM 多分块去噪的跨分块冗余提出免训练缓存加速，在真实机器人操作基准上取得最高 2.86 倍的实际耗时加速，并且能跨架构迁移，对关注可执行动作生成、实时控制与系统优化的研究者具有直接参考价值。</p>
+    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>该文给出免训练、可跨三种 WAM 架构迁移的跨块缓存机制，并量化了缓存步范围与刷新间隔对成功率—加速权衡的影响，对实时机器人部署与系统优化有直接参考价值。</p>
     <ul class="paper-tags" aria-label="研究标签">
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/action-prediction/" data-tag-filter="action-prediction">动作预测</a></li>
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/efficient-inference/" data-tag-filter="efficient-inference">高效推理</a></li>
@@ -217,9 +217,9 @@
       </summary>
 
       <div class="paper-details__meta">
-        <p><strong>模型细分主题：</strong>世界动作模型（WAM）的免训练推理加速</p>
-        <p><strong>模型原始标签：</strong>世界动作模型、推理加速、跨分块缓存、去噪复用、实时控制、具身智能</p>
-        <p><strong>第一单位：</strong>证据未提供</p>
+        <p><strong>模型细分主题：</strong>世界动作模型的推理加速与系统优化</p>
+        <p><strong>模型原始标签：</strong>世界动作模型、扩散变换器、跨块冗余、免训练加速、实时控制</p>
+        <p><strong>第一单位：</strong>George Mason University</p>
         <p><strong>通讯作者：</strong>证据未提供</p>
         <p><strong>首次上传：</strong>2026-06</p>
         <p class="paper-links">
@@ -229,26 +229,30 @@
 
 
       <dl class="research-note">
-        <dt>Setting（研究设定）</dt><dd>在机器人操作基准上，针对世界动作模型在连续多个推理分块（inference chunks）上反复执行去噪过程的场景进行加速。</dd>
-        <dt>Motivation（研究动机）</dt><dd>WAM 相比标准 VLA 策略具有更好的泛化能力，原因在于它以视频建模为目标，能够利用大量无标注视频进行学习，而不依赖稀缺的带标注机器人演示；但这种泛化能力的计算代价很高，完成一个任务需要运行多个推理分块，并且每个分块都包含一次代价高昂的去噪过程。</dd>
-        <dt>Insight（核心洞察）</dt><dd>已有加速方法只在一个分块内部的去噪轨迹中缓存并复用计算，却忽略了跨分块之间的冗余；当机器人执行平滑行为时，相邻分块在同一去噪步骤上计算出的残差高度相关，因此可以跨分块缓存并复用这些残差。</dd>
-        <dt>Challenge（技术挑战）</dt><dd><ul><li>WAM 多分块推理导致计算开销高</li><li>每个分块都需要昂贵的去噪过程</li><li>现有缓存方法未利用跨分块冗余</li><li>需要在加速的同时保持任务成功率</li></ul></dd>
-        <dt>Analyze（问题分析）</dt><dd>作者通过实证分析（empirical analysis）指出跨分块冗余这一被忽视的冗余来源，并说明在机器人执行平滑行为时，同一去噪步骤上的残差在相邻分块之间强相关；材料未提供该分析的具体实验细节。</dd>
-        <dt>Method（方法）</dt><dd><ul><li>提出免训练方法 C$^3$ache</li><li>在同一去噪步骤上跨推理分块缓存残差</li><li>在后续分块中复用这些缓存残差以减少重复计算</li></ul></dd>
-        <dt>Experiments（实验）</dt><dd><ul><li>在 LIBERO 与 RoboTwin 2.0 基准上实验</li><li>总实际耗时（wall-clock）推理时间最高加速 2.86 倍</li><li>任务成功率下降可忽略</li><li>方法可迁移到 Fast-WAM、DreamZero 与 StarWAM 三种不同 WAM 架构</li></ul></dd>
-        <dt>Limitations（局限）</dt><dd><ul><li>材料未说明</li></ul></dd>
-        <dt>与你的研究关系</dt><dd>该论文直接面向世界动作模型（WAM）与具身智能中的推理效率与实时控制问题，属于模型压缩与系统优化方向；其跨分块残差复用机制可与 VLA 和世界模型的推理加速、实时机器人控制评测相结合。</dd>
+        <dt>Setting（研究设定）</dt><dd>世界动作模型以扩散/流匹配方式逐块生成动作，每个推理块需要进行完整去噪过程，形成多块序列的闭环推理负担。</dd>
+        <dt>Motivation（研究动机）</dt><dd>WAM 泛化强但推理昂贵，现有加速方法只利用单块去噪轨迹内部的冗余，忽略跨推理块之间的冗余。</dd>
+        <dt>Insight（核心洞察）</dt><dd>机器人执行平滑行为时，同一去噪步的残差在相邻推理块之间高度相关，因此可跨块缓存并复用残差来跳过 DiT 计算。</dd>
+        <dt>Challenge（技术挑战）</dt><dd><ul><li>跨块残差复用需要确定缓存步范围与刷新间隔</li><li>过长缓存步或过于激进的刷新会显著损失成功率</li><li>长时序任务中陈旧缓存会累积误差</li><li>刷新间隔需要人工调参以平衡速度与成功率</li></ul></dd>
+        <dt>Analyze（问题分析）</dt><dd>作者通过实证分析发现，相邻推理块在相同去噪步上的残差强相关；余弦相似度的均值与标准差在去噪步超过 6 后明显下降，因此主要缓存前段去噪步。</dd>
+        <dt>Method（方法）</dt><dd><ul><li>免训练方法，在相同去噪步跨推理块缓存并复用残差</li><li>完整计算块运行全部 DiT 块并计算残差，缓存块复用残差以跳过全部 DiT 块</li><li>按推理调度刷新残差</li><li>在 LIBERO 与 RoboTwin 上评估缓存步范围 [0,6] 与 [0,7]，刷新间隔 τ 取 {0,4,8}</li></ul></dd>
+        <dt>Experiments（实验）</dt><dd><ul><li>LIBERO 与 RoboTwin 2.0 上总墙钟推理时间最高 2.86× 加速，任务成功率下降可忽略</li><li>Fast-WAM 骨干上最佳加速为 LIBERO 2.5×、RoboTwin 1.8×</li><li>2.5× 时 LIBERO 成功率无下降；1.8× 时 RoboTwin 仅下降 1%</li><li>RoboTwin 在 1.6× 加速时成功率无下降</li><li>RoboTwin 缓存步范围 [0,7]、τ=0 时，3–5 块短任务无下降，6–11 块任务平均下降 10.81%，12 块以上任务下降 34%</li><li>StarWAM 上 2.86× 加速、DreamZero 上 1.93× 加速，成功率下降可忽略</li><li>缓存步范围 [0,8] 与 [0,9] 下成功率明显下降</li></ul></dd>
+        <dt>Limitations（局限）</dt><dd><ul><li>刷新间隔 τ 必须手动调参以在成功率与加速之间取得平衡</li><li>尚不支持基于任务难度、场景复杂度与物理状态变化率的动态刷新间隔</li></ul></dd>
+        <dt>与你的研究关系</dt><dd>直接服务于世界动作模型的推理效率与实时控制：通过跨推理块残差复用压缩扩散去噪计算，属于模型压缩/系统优化与长时序闭环推理的交叉方向。</dd>
         <dt>证据与不确定性</dt>
         <dd>
-          <p>仅依据标题与摘要，未获得全文；第一单位、通讯作者、具体实验设置、成功率数值与作者陈述的局限均无法确认。</p>
-          <blockquote><strong>已有加速方法只在单个分块内部缓存并复用计算，忽略了跨分块冗余：</strong>Existing acceleration methods reduce this cost by caching and reusing computation within a single chunk&#39;s denoising trajectory.</blockquote>
-          <blockquote><strong>机器人平滑执行时，相邻分块在同一去噪步骤上的残差强相关：</strong>When a robot executes a smooth behavior, the residuals computed at a given denoising step are strongly correlated from one chunk to the next.</blockquote>
-          <blockquote><strong>C$^3$ache 是免训练方法，跨分块缓存并复用同一去噪步骤的残差：</strong>We introduce C$^3$ache, a training-free method that caches and reuses these residuals across inference chunks at the same denoising step.</blockquote>
-          <blockquote><strong>在 LIBERO 与 RoboTwin 2.0 上最高获得 2.86 倍实际耗时加速，成功率下降可忽略：</strong>Experiments on the LIBERO and RoboTwin 2.0 benchmarks show that C$^3$ache achieves up to a $2.86\times$ speedup in total wall-clock inference time, with negligible degradation in task success rate.</blockquote>
-          <blockquote><strong>方法可迁移到三种 WAM 架构：</strong>C$^3$ache transfers across three distinct WAM architectures: Fast-WAM, DreamZero, and StarWAM.</blockquote>
+          <p>全文为节选，表格中的逐项数值与完整实验配置未全部给出；通讯作者标记未在材料中明确对应到具体作者。</p>
+          <blockquote><strong>现有加速方法只关注单块去噪轨迹内部冗余，忽略跨块冗余：</strong>Existing acceleration methods reduce this cost by caching and reusing computation within a single chunk&#39;s denoising trajectory.</blockquote>
+          <blockquote><strong>相邻推理块在相同去噪步的残差强相关：</strong>When a robot executes a smooth behavior, the residuals computed at a given denoising step are strongly correlated from one chunk to the next.</blockquote>
+          <blockquote><strong>方法为免训练，跨块缓存并复用同一去噪步的残差：</strong>We introduce C$^3$ache, a training-free method that caches and reuses these residuals across inference chunks at the same denoising step.</blockquote>
+          <blockquote><strong>在 LIBERO 与 RoboTwin 2.0 上最高 2.86× 墙钟加速且成功率下降可忽略：</strong>Experiments on the LIBERO and RoboTwin 2.0 benchmarks show that C$^3$ache achieves up to a $2.86\times$ speedup in total wall-clock inference time, with negligible degradation in task success rate.</blockquote>
+          <blockquote><strong>方法可迁移到 Fast-WAM、DreamZero 与 StarWAM 三种架构：</strong>In addition, C$^3$ache transfers across three distinct WAM architectures: Fast-WAM, DreamZero, and StarWAM.</blockquote>
+          <blockquote><strong>刷新间隔需人工调参是作者明确陈述的局限：</strong>In the current design, the refresh interval
+τ
+\tau
+must be tuned manually to find the most suitable balance point.</blockquote>
         </dd>
       </dl>
-      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；仅依据标题与摘要。证据范围不足的内容不应视为全文结论。</p>
+      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；读取了全文节选。证据范围不足的内容不应视为全文结论。</p>
     </details>  </div>
 </article></section>
 </main>
