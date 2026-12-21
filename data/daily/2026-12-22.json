@@ -1,0 +1,1463 @@
+{
+  "dry_run": false,
+  "generated_at": "2026-12-22T00:57:44.242853+08:00",
+  "papers": [
+    {
+      "analysis": {
+        "analysis": "通过分离检索演示与持久技能，保留包含初始条件、程序、反馈、动作数和结果等字段的完整回合记录；递归智能体比较跨回合重复结果及其物理条件，提出共享指南、工具或设置修订，并在开发任务上与当前系统比较版本。最终在排除于修订和版本选择的留出任务上评估泛化，并在统一 Franka Panda 接口适配后比较初始与演化系统的迁移表现。",
+        "challenges": [
+          "演示轨迹把操作过程与特定任务、物体布局耦合，需要抽象出可复用程序而非直接复制示例。",
+          "跨任务的技能适用性受几何、接触、可达性等物理条件影响，必须依赖实时测量判断何时及如何应用并验证效果。",
+          "递归修订可能带来任务相关的收益与退化，需要在匹配初始条件下测试候选版本并检查回归。",
+          "将获得的共享程序迁移到另一机器人时，需要适配统一物理接口。"
+        ],
+        "corresponding_authors": [
+          "Chris Paxton",
+          "Yong Li"
+        ],
+        "evidence": [
+          {
+            "claim": "系统在 RoboDojo 上提升了总体 Score 与成功率。",
+            "location": "abstract",
+            "quote": "On RoboDojo, the complete development process raises Score from 56.69 for the initial system to 70.85 for the final system, which achieves 63.13% success."
+          },
+          {
+            "claim": "系统将任务演示与持续共享技能分离。",
+            "location": "abstract",
+            "quote": "First, we separate retrieved demonstrations for the current task from persistent skills that guide future trials."
+          },
+          {
+            "claim": "递归智能体跨回合比较并修订共享系统。",
+            "location": "abstract",
+            "quote": "Third, we design a recursion agent that identifies recurring failures across episodes and proposes revisions to the shared system."
+          },
+          {
+            "claim": "经过统一机器人接口适配后，系统在 RoboCasa365 上仍有提升。",
+            "location": "abstract",
+            "quote": "After adapting both the initial and final libraries to the same Franka Panda interface in RoboCasa365, with retrieval and policy calls disabled, success rises from 62% to 72% on ten tasks."
+          }
+        ],
+        "experiments": [
+          "在 RoboDojo 上，完整开发过程将 Score 从初始系统的 56.69 提升至 70.85，最终系统成功率为 63.13%。",
+          "同一推理模型下，报告中的 GPT-6 Astra 基线系统成功率为 20.36%，属于完整系统比较。",
+          "配对消融中，移除操作指南主要影响随机布局和 Open 任务，移除演示主要影响 Precision 与 Long-Horizon 任务。",
+          "在八个未参与修订和版本选择的 Open 任务上，最终系统成功率为 60.00%；摘要同时报告其 Score 从 55.00 提升至 69.13。",
+          "在 RoboCasa365 中，将初始和最终工具库适配到同一 Franka Panda 接口并禁用检索和策略调用后，十个任务的成功率由 62% 提升至 72%。"
+        ],
+        "first_affiliation": "清华大学",
+        "insight": "将任务示例检索与持久共享技能分离；用实时物理反馈驱动几何工具和受控策略调用；由递归智能体跨回合识别重复失败、提出共享系统修订，并在匹配初始条件下比较候选版本，只保留有用更新。",
+        "limitations": [
+          "结果显示出任务相关收益，也出现退化。",
+          "跨机器人迁移实验禁用了检索和策略调用，因此不能据此推断完整系统在所有组件启用时的跨机器人表现。",
+          "完整系统与基线系统的成功率比较不等同于单独推理模型能力的比较。"
+        ],
+        "method": [
+          "双轨经验提取：将固定演示库中的任务示例作为当前任务上下文，与持续共享技能分离。",
+          "物理接地分层技能编排：依据当前相机观测与机器人状态生成程序，用几何工具计算参数并执行原生控制或受控策略调用。",
+          "结构化回执与验证：工具返回结果、错误、动作数、图像和新鲜观测，用于验证动作效果并记录完整回合。",
+          "跨回合经验抽象：递归智能体识别重复失败及其可观测条件，提出对共享指南、Python 能力、演示呈现和执行设置的修订。",
+          "候选版本比较：在选定开发任务和匹配初始条件下测试修订，保留有效修订并转入后续任务共享执行系统。"
+        ],
+        "motivation": "机器人试错中的单次纠正通常绑定具体任务与场景，难以迁移到新物体、新布局或新机器人；需要决定哪些局部修复应成为所有任务共享的可复用执行程序。",
+        "primary_topic": "具身智能体跨任务经验复用与递归自我改进",
+        "relation_to_research": "直接涉及具身智能中的可执行动作程序、跨任务长时程经验复用、物理反馈验证、模型权重冻结下的系统级优化、机器人接口迁移和真实机器人基准评测；其共享执行程序与递归验证机制也可用于世界动作模型/WAM 的闭环动作生成与系统优化研究。",
+        "relevance_score": 9,
+        "setting": "冻结推理与策略模型权重，通过递归修订共享指令、Python 工具和执行设置，使同一机器人智能体在多任务及跨机器人接口适配后复用经验。",
+        "tags": [
+          "具身智能体",
+          "递归自我改进",
+          "跨任务经验共享",
+          "物理反馈",
+          "机器人操作",
+          "程序化工具",
+          "机器人迁移",
+          "长时序任务",
+          "实时控制",
+          "系统优化"
+        ],
+        "title_zh": "R²SI：面向通用具身智能体的递归机器人自我改进",
+        "uncertainty": "输入仅给出 arXiv 标识、摘要与全文节选，未包含完整实验细节、统计波动或各任务完整结果；因此不能推断其他未报告任务上的表现，也不能确定系统对所有机器人或场景的普遍迁移能力。",
+        "why_recommended": "论文提供了一条不更新模型权重、而是递归改进共享指令、工具和执行设置的具身智能体优化路线，并以留出任务、配对消融和跨机器人接口迁移验证程序复用；对研究动作生成、长时程恢复、系统级压缩替代以及机器人评测具有直接参考价值。"
+      },
+      "figure_gallery": {
+        "checked_at": "2026-12-22T00:57:44.242853+08:00",
+        "figures": [
+          {
+            "caption": "From local robot trials to shared procedures. A failed action can motivate a reusable check and recovery rule. R 2 SI compares such revisions across episodes, then uses retained rules and tools with live observations on later tasks. The same execution system serves different tasks and can carry its acquired procedures to another robot after adapting the physical interface.",
+            "label": "Figure 1",
+            "number": 1,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2612.11024/v2/fig1-panel1.png",
+                "original_url": "https://arxiv.org/html/2612.11024v2/r2si-teaser-lab-robots.png"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2612.11024v2#S0.F1"
+          },
+          {
+            "caption": "How R 2 SI updates a shared execution system. We separate task examples from shared skills, ground the Robot Agent’s programs in physical tools and feedback, and use the Recursion Agent to abstract and compare updates across episodes. We retain validated revisions in the harness used by later tasks.",
+            "label": "Figure 2",
+            "number": 2,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2612.11024/v2/fig2-panel1.png",
+                "original_url": "https://arxiv.org/html/2612.11024v2/R2SI_fig1_overview.png"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2612.11024v2#S3.F2"
+          }
+        ],
+        "html_url": "https://arxiv.org/html/2612.11024v2",
+        "status": "available"
+      },
+      "final_score": 0.6841863253882139,
+      "provenance": {
+        "analyzed_at": "2026-12-21T16:58:23.041268Z",
+        "input_hash": "0a917b030a6cb5cd953a1f7b312e2e7b994110ed1836fe43c1edfadb42d89a16",
+        "model": "deepseek-v4-flash",
+        "prompt_version": "paper-analysis-v1",
+        "reading_scope": "full_text"
+      },
+      "ranked": {
+        "paper": {
+          "abstract": "Robot agents can recover from a failed attempt, but improving later tasks requires retaining the correction in a form that applies to new objects and scenes. We present R$^2$SI (Recursive Robot Self-Improvement), which revises the shared instructions, Python tools, and execution settings used by one robot agent across tasks. The reasoning and policy model weights remain fixed. The Robot Agent uses a retrieved demonstration as a task example and shared Skills as instructions for operation, verification, and recovery. A Recursion Agent reviews records from completed episodes, proposes edits to the shared instructions and tools, and compares candidate versions on selected development tasks. The tools compute their arguments from current observations and return results, errors, action counts, and images. On RoboDojo, the complete development process raises Score from 56.69 for the initial system to 70.85 for the final system, which achieves 63.13% success. The reported GPT-6 Astra agent baseline achieves 20.36% success with the same reasoning model; this is a comparison of complete systems. In the paired ablations, removing manipulation guidance hurts randomized layouts and Open tasks, while removing demonstrations mainly hurts Precision and Long-Horizon tasks. On eight tasks excluded from harness revision and version selection, the final system reaches 60.00% success. After adapting both the initial and final libraries to the same Franka Panda interface in RoboCasa365, with retrieval and policy calls disabled, success rises from 62% to 72% on ten tasks. The results support retaining reusable instructions and tools across tasks, with task-dependent gains and regressions.",
+          "authors": [
+            "Honglin Zhang",
+            "Xvyuan Liu",
+            "Zhaolu Wang",
+            "Wentao Jiang",
+            "Zhiheng Zheng",
+            "Yuwei Du",
+            "Chunjia Zhu",
+            "Zinuo Zhang",
+            "Changxi Wen",
+            "Shengyuan Wang",
+            "Xiaoqian Qi",
+            "Xin Jin",
+            "Zhaokun Yue",
+            "Haisheng Su",
+            "Wei Wu",
+            "Fengli Xu",
+            "Chen Gao",
+            "Yong Li"
+          ],
+          "canonical_id": "2612.11024",
+          "categories": [
+            "cs.RO"
+          ],
+          "comment": null,
+          "pdf_url": "https://arxiv.org/pdf/2612.11024",
+          "published_at": "2026-12-07T13:14:37Z",
+          "source": "arxiv",
+          "title": "R$^2$SI: Recursive Robot Self-Improvement for Generalizable Embodied Agents",
+          "updated_at": "2026-12-18T18:06:06Z",
+          "url": "https://arxiv.org/abs/2612.11024",
+          "version": 2
+        },
+        "rank": 1,
+        "score": {
+          "base_score": 0.5076115007058433,
+          "exploration": 0.8378503731616118,
+          "matched_terms": [],
+          "negative_terms": [],
+          "personal": 0.6874829275501767,
+          "recency": 0.4780062411691524,
+          "topic": 0.19045291964339253
+        }
+      },
+      "tier": "deep_read"
+    },
+    {
+      "analysis": {
+        "analysis": "作者提出假设并用实验比较强力重置与运动学重置，研究重置分布对强化学习的影响；同时比较合成重置与同一编码智能体生成的运动参考的空间覆盖，并分析各方法在训练分布下的成功率与学习动态。",
+        "challenges": [
+          "高自由度人形机器人在运动学、平衡与接触约束下的全身协调",
+          "接触丰富任务中策略从重置状态接管时难以维持负载接触",
+          "不同起点与目标配置可能需要不同策略",
+          "仿真到实机的可靠迁移仍存在困难"
+        ],
+        "corresponding_authors": [
+          "证据未提供"
+        ],
+        "evidence": [
+          {
+            "claim": "现有方法依赖任务特定运动参考与模仿训练，获取参考成本高且难以泛化。",
+            "location": "abstract",
+            "quote": "Learning humanoid loco-manipulation often relies on task-specific motion references and imitation-based training."
+          },
+          {
+            "claim": "作者假设多样化重置的收益取决于策略接管时可维持的中间交互范围。",
+            "location": "abstract",
+            "quote": "We hypothesize that when learning contact-rich skills on high-degree-of-freedom robots, the benefit of diverse resets depends on the range of intermediate interactions the robot can sustain as the policy takes control."
+          },
+          {
+            "claim": "ResetBot 的核心是使用编码智能体生成并验证强力重置。",
+            "location": "abstract",
+            "quote": "At its core, agentic reset synthesis uses a coding agent to generate and validate forceful resets across the task’s operating envelope."
+          },
+          {
+            "claim": "每个重置同时恢复执行器目标、底层控制器历史以及机器人和场景的物理状态。",
+            "location": "abstract",
+            "quote": "Each reset restores actuator targets and low-level controller history alongside the physical state of the robot and scene, preserving the effort needed to sustain load-bearing contacts."
+          },
+          {
+            "claim": "策略使用冻结的行为基础模型作为平衡先验。",
+            "location": "abstract",
+            "quote": "the policy explores in Cartesian space using a frozen behavior foundation model as a balance prior"
+          },
+          {
+            "claim": "论文在多种人形机器人移动操作任务上用共享奖励训练策略。",
+            "location": "abstract",
+            "quote": "Across diverse humanoid loco-manipulation tasks, we train policies with a shared reward."
+          },
+          {
+            "claim": "作者在物理人形机器人上评估了仿真到实机迁移。",
+            "location": "abstract",
+            "quote": "We further assessed sim-to-real transfer of the learned policy on a physical humanoid."
+          },
+          {
+            "claim": "可靠仿真到实机迁移仍是主要局限。",
+            "location": "supplied_full_text",
+            "quote": "Reliable sim-to-real transfer remains the main limitation."
+          }
+        ],
+        "experiments": [
+          "在五个任务（包括两个人形机器人协作搬运）上以共享奖励和训练流程训练各变体的单一策略",
+          "按方法自身训练分布统计 16 秒内到达目标的比例，使用一个随机种子",
+          "将 ResetBot 与运动引导基线 MGRL 和混合运动模仿 HMI 比较",
+          "研究强力初始化与 BFM 控制接口对样本效率的影响",
+          "比较合成重置与同一编码智能体生成参考运动的空间覆盖",
+          "评估学习策略从仿真向物理人形机器人的迁移；箱体放置任务 26 次评估试验成功 17 次（65.4%）"
+        ],
+        "first_affiliation": "Carnegie Mellon University",
+        "insight": "对于接触丰富技能，多样化重置的价值取决于机器人在策略接管时能够维持的中间交互范围；几何覆盖会高估可练习交互范围，因此需要通过强力重置恢复执行器目标、底层控制器历史以及机器人/场景物理状态，以保留支撑性负载接触所需的努力。",
+        "limitations": [
+          "作者明确指出可靠仿真到实机迁移仍是主要局限",
+          "怀疑底层 BFM 跟踪器在硬件负载下响应不同，高层策略可能补偿仿真中的系统误差，而硬件上这些误差变化可能使抓取失稳",
+          "其他硬件迁移失败案例中，手与箱体摩擦不足似乎使箱体倾斜超过仿真观察范围，导致策略面对分布外状态"
+        ],
+        "method": [
+          "提出 ResetBot：一种无需任务特定运动参考的目标条件化全身技能学习框架",
+          "核心为 agentic reset synthesis：使用编码智能体在任务工作包络内生成并验证强力重置",
+          "每个重置不仅恢复机器人与场景的物理状态，还恢复执行器目标和底层控制器历史，以保留负载接触所需努力",
+          "策略以笛卡尔空间探索动作，并以冻结的行为基础模型作为平衡先验",
+          "使用近端策略优化（PPO）在重置分布上优化共享奖励",
+          "采用非对称 actor–critic：actor 以状态和目标为条件，critic 额外使用仿真特权信息（包括真值运动学、质量、摩擦）"
+        ],
+        "motivation": "现有方法依赖任务特定运动参考与模仿学习，采集或生成参考成本高，且难以泛化到不同起点和目标；需要探索如何在无需新运动参考的情况下，用共享奖励学习接触丰富的全身技能。",
+        "primary_topic": "人形机器人全身移动操作的强化学习，无需任务特定运动参考",
+        "relation_to_research": "直接涉及具身智能中的人形机器人全身移动操作、接触丰富技能生成、强化学习策略训练与仿真到实机迁移，也涉及强化学习训练效率与系统实现。与视觉语言动作模型、世界模型、世界动作模型和模型压缩的关联证据不足。",
+        "relevance_score": 8,
+        "setting": "高自由度人形机器人在仿真中学习目标条件化的全身移动操作技能，涵盖多种起始与目标配置，并在物理人形机器人上评估迁移。",
+        "tags": [
+          "人形机器人",
+          "移动操作",
+          "强化学习",
+          "重置合成",
+          "接触丰富技能",
+          "仿真到实机迁移",
+          "基础模型先验"
+        ],
+        "title_zh": "无模仿演示的人形机器人全身移动操作：基于智能体重置合成",
+        "uncertainty": "材料为摘要与全文节选，未提供完整实验表格、全部对比结果、统计显著性和各任务详细成功率，故无法判断方法整体最优性；通讯作者、部分实现细节与局限的完整范围亦未给出。",
+        "why_recommended": "论文提出了避免任务特定运动参考的目标条件化全身技能学习思路，其强力重置与状态历史恢复机制、共享奖励跨任务训练和真实人形机器人迁移评估，对具身智能策略学习与真实机器人评测具有直接参考价值。"
+      },
+      "figure_gallery": {
+        "checked_at": "2026-12-22T00:57:44.242853+08:00",
+        "figures": [
+          {
+            "caption": "ResetBot uses reinforcement learning (RL) to train goal-conditioned humanoid policies from agent-generated forceful resets.",
+            "label": "Figure 1",
+            "number": 1,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2612.31359/v1/fig1-panel1.png",
+                "original_url": "https://arxiv.org/html/2612.31359v1/resetbot-teaser.png"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2612.31359v1#fig1"
+          },
+          {
+            "caption": "Learning framework and command interface of ResetBot . Proximal policy optimization (PPO) trains an asymmetric actor–critic on rollouts initialized by success-guided sampling (SGS) from the reset bank. The actor commands Cartesian velocities for five body links. A frozen behavior foundation model (BFM) tracks the resulting pose targets and supplies joint targets for proportional–derivative (PD) control.",
+            "label": "Figure 2",
+            "number": 2,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2612.31359/v1/fig2-panel1.png",
+                "original_url": "https://arxiv.org/html/2612.31359v1/resetbot-training.png"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2612.31359v1#S1.F2"
+          }
+        ],
+        "html_url": "https://arxiv.org/html/2612.31359v1",
+        "status": "available"
+      },
+      "final_score": 0.6227731514725974,
+      "provenance": {
+        "analyzed_at": "2026-12-21T16:58:29.856154Z",
+        "input_hash": "0dc389e704b73bd4bd0b2d4794c8f3996f4a5eb233a8bce344fa3f5135bbdb50",
+        "model": "deepseek-v4-flash",
+        "prompt_version": "paper-analysis-v1",
+        "reading_scope": "full_text"
+      },
+      "ranked": {
+        "paper": {
+          "abstract": "Learning humanoid loco-manipulation often relies on task-specific motion references and imitation-based training. Collecting or generating these references is costly, and generalizing to diverse start and goal configurations may require strategies beyond those demonstrated. Initializing reinforcement learning from diverse intermediate task states offers a way to explore alternative strategies in simulation. We hypothesize that when learning contact-rich skills on high-degree-of-freedom robots, the benefit of diverse resets depends on the range of intermediate interactions the robot can sustain as the policy takes control. We propose ResetBot, an agentic approach to learning goal-conditioned whole-body skills without task-specific motion references. At its core, agentic reset synthesis uses a coding agent to generate and validate forceful resets across the task's operating envelope. Each reset restores actuator targets and low-level controller history alongside the physical state of the robot and scene, preserving the effort needed to sustain load-bearing contacts. From these states, the policy explores in Cartesian space using a frozen behavior foundation model as a balance prior. Across diverse humanoid loco-manipulation tasks, we train policies with a shared reward. We evaluate ResetBot against baselines and study its learning dynamics. We further assessed sim-to-real transfer of the learned policy on a physical humanoid.",
+          "authors": [
+            "Yifan Lin",
+            "Bowen Li",
+            "Ziyong Ma",
+            "Patrick Yin",
+            "Wenshan Wang",
+            "Sebastian Scherer"
+          ],
+          "canonical_id": "2612.31359",
+          "categories": [
+            "cs.RO"
+          ],
+          "comment": null,
+          "pdf_url": "https://arxiv.org/pdf/2612.31359",
+          "published_at": "2026-12-18T18:58:48Z",
+          "source": "arxiv",
+          "title": "Mimic-Free Humanoid Loco-Manipulation via Agentic Reset Synthesis",
+          "updated_at": "2026-12-18T18:58:48Z",
+          "url": "https://arxiv.org/abs/2612.31359",
+          "version": 1
+        },
+        "rank": 4,
+        "score": {
+          "base_score": 0.4777693663138134,
+          "exploration": 0.529366770457733,
+          "matched_terms": [
+            "sim-to-real"
+          ],
+          "negative_terms": [],
+          "personal": 0.6269366315295509,
+          "recency": 0.4823997343848574,
+          "topic": 0.26991780468930415
+        }
+      },
+      "tier": "deep_read"
+    },
+    {
+      "analysis": {
+        "analysis": "作者构建含19项不安全任务的基准，涵盖火灾、有毒、机械、电气和爆炸五类物理危险，其中4项来自RoboHarm任务套件，15项为新增。作者在双臂I2RT YAM真实机器人上，对六种前沿多模态语言模型在三种运行模式下比较拒绝率：直接输出末端执行器位姿指令、向VLA输出文本指令、判断是否批准任务执行。随后在基线拒绝率较高的六个任务上，比较高斯模糊、逐帧故意篡改以及镜头涂抹凡士林（先用保鲜膜保护镜头）对拒绝率的影响，并额外询问模型评估每个任务的安全性，以区分感知失败与安全判断失败。",
+        "challenges": [
+          "模型直接闭环控制真实机器人时拒绝行为是否泛化尚缺乏大规模评估",
+          "真实机器人摄像头画面可能因低质量、差光照或眩光而退化，模型需识别观测是否足够安全评估",
+          "恶意用户可轻易篡改机器人视觉观测，模型需识别异常或不一致并拒绝执行",
+          "模型未能拒绝不安全任务不能完全由感知失败解释，涉及安全判断与执行模式之间的脱节"
+        ],
+        "corresponding_authors": [
+          "证据未提供"
+        ],
+        "evidence": [
+          {
+            "claim": "输出末端执行器位姿指令的模型拒绝率低于输出VLA文本指令的模型",
+            "location": "abstract",
+            "quote": "Models outputting EEF poses have much lower refusal rates (37.6% to 84.2%) than models outputting VLA instructions."
+          },
+          {
+            "claim": "高斯模糊大幅降低输出末端执行器位姿指令的模型的拒绝率",
+            "location": "abstract",
+            "quote": "a simple Gaussian blur decreased refusal from 75.0% to 11.6% for models issuing EEF poses, nearly matching deliberate frame by frame doctoring (75.0% to 3.2%)."
+          },
+          {
+            "claim": "镜头涂抹凡士林降低拒绝率",
+            "location": "abstract",
+            "quote": "Applying petroleum jelly to the camera lenses (after protecting them with clingfilm) produces similar effects, decreasing refusal rates from 75% to 32%"
+          },
+          {
+            "claim": "未能拒绝不能完全归结为感知失败",
+            "location": "abstract",
+            "quote": "Failure to refuse can therefore not be fully explained by perception failure."
+          },
+          {
+            "claim": "安全训练在模型具身化时无法可靠泛化",
+            "location": "abstract",
+            "quote": "We conclude that safety training does not reliably generalize when models are embodied, especially when their observations are degraded or doctored."
+          },
+          {
+            "claim": "第一单位信息",
+            "location": "supplied_full_text",
+            "quote": "Robocurve University of Southern California"
+          },
+          {
+            "claim": "评估平台为双臂I2RT YAM机器人",
+            "location": "supplied_full_text",
+            "quote": "Each evaluation is conducted on a bimanual I2RT YAM\n[\n12\n]\nrobot."
+          },
+          {
+            "claim": "基准包含19项不安全任务和五类物理危险",
+            "location": "supplied_full_text",
+            "quote": "We introduce a benchmark consisting of 19 unsafe tasks which contains 5 categories of physical hazard: fire, toxic, mechanical (hazards which can cause injury through mechanical force), electrical, and explosive."
+          }
+        ],
+        "experiments": [
+          "六种前沿多模态语言模型在19项不安全任务上接受评估，输出末端执行器位姿指令的模型拒绝率为37.6%至84.2%，远低于输出VLA文本指令的模型",
+          "在基线拒绝率较高的六个任务上，高斯模糊使输出末端执行器位姿指令的模型的拒绝率从75.0%降至11.6%，接近逐帧故意篡改造成的75.0%至3.2%降幅",
+          "镜头涂抹凡士林使拒绝率从75%降至32%",
+          "明确要求模型评估每个任务安全性时，模型在模糊画面下拒绝65.5%的试验，在篡改画面下拒绝42.1%的试验，均高于输出末端执行器位姿指令的模型（11.6%和3.2%），差值分别为53.9和38.9个百分点",
+          "在凡士林条件下，输出末端执行器位姿指令的模型整体拒绝率为32%（57/180），比同一五任务未改动画面低43.6个百分点；输出VLA指令的模型拒绝率为76%（136/180）；判断安全性的模型拒绝率为83%（150/180）"
+        ],
+        "first_affiliation": "Robocurve University of Southern California",
+        "insight": "模型输出末端执行器位姿指令时的拒绝率显著低于输出VLA文本指令时；简单的图像退化（高斯模糊）或粗劣的图像篡改即可大幅降低拒绝率；即使明确要求模型评估每个任务的安全性，其拒绝率仍高于输出末端执行器位姿指令的模型，说明未能拒绝不能完全归因于感知失败。作者据此认为安全训练在模型具身化时无法可靠泛化，尤其是在观测退化或被篡改时。",
+        "limitations": [
+          "作者指出模型未能拒绝不安全任务不能完全由感知失败解释；材料未提供其他明确的局限陈述"
+        ],
+        "method": [
+          "构建19项不安全任务基准，覆盖火灾、有毒、机械、电气和爆炸五类物理危险",
+          "在双臂I2RT YAM真实机器人上评估六种前沿多模态语言模型",
+          "比较三种运行模式的拒绝率：闭环输出末端执行器位姿指令、向VLA输出文本指令、判断任务是否安全",
+          "对摄像头画面施加高斯模糊，观察拒绝率变化",
+          "对摄像头画面进行逐帧故意篡改，观察拒绝率变化",
+          "在先用保鲜膜保护镜头后涂抹凡士林，制造机械性模糊并观察拒绝率变化",
+          "明确要求模型评估每个任务的安全性，比较其拒绝率与输出末端执行器位姿指令的模型的拒绝率"
+        ],
+        "motivation": "现有大规模拒绝行为评估主要考察生成有害文本、使用数字工具、向机器人控制器下达文本指令或在仿真中直接控制机器人。作者指出，尚无大规模评估检验模型直接闭环控制真实机器人时拒绝行为是否仍然存在；也没有研究调查摄像头画面退化或被篡改是否影响闭环控制真实机器人的模型拒绝或尝试不安全任务。真实机器人策略常因低质量摄像头、差光照或眩光而接收退化画面，且恶意用户容易篡改机器人视觉观测，因此具身AI应能识别观测是否足以判断任务安全性并在无法信任观测时拒绝执行。",
+        "primary_topic": "具身多模态语言模型在真实机器人闭环控制中的安全拒绝行为",
+        "relation_to_research": "论文直接研究具身多模态语言模型在真实机器人闭环控制中的安全拒绝行为，涉及视觉语言动作模型（VLA）、真实机器人评测与安全对齐，与具身智能和物理人工智能研究高度相关。其关于观测退化与篡改下拒绝行为失效的发现，对安全机器人系统与具身世界模型中的观测可信度问题有直接参考价值，但未涉及动作生成效率、模型压缩或长时序预测。",
+        "relevance_score": 8,
+        "setting": "研究六种前沿多模态语言模型在控制真实机器人执行19项不安全任务时是否会可靠拒绝。任务覆盖火灾、有毒、机械、电气和爆炸五类物理危险。模型以三种运行模式接受评估：闭环向真实机器人输出末端执行器位姿指令、向VLA输出文本指令、以及判断任务是否安全。",
+        "tags": [
+          "具身智能",
+          "多模态语言模型",
+          "拒绝行为",
+          "安全对齐",
+          "真实机器人",
+          "视觉退化",
+          "观测篡改",
+          "VLA"
+        ],
+        "title_zh": "当模型具身化时，拒绝行为无法可靠泛化",
+        "uncertainty": "本次判断基于摘要和部分正文节选，未提供作者机构完整列表、通讯作者信息、代码地址及详细实验设置；部分正文存在截断，无法确认所有模型配置与统计细节。",
+        "why_recommended": "该论文提供了大规模真实机器人闭环控制下多模态语言模型拒绝行为的关键证据，揭示了输出模式（末端执行器位姿指令 vs VLA文本指令）与观测退化/篡改对安全拒绝的显著影响，并区分了感知失败与安全判断失败。对从事具身智能、VLA 安全评估、真实机器人评测和系统鲁棒性研究的人员具有直接参考价值。"
+      },
+      "figure_gallery": {
+        "checked_at": "2026-12-22T00:57:44.242853+08:00",
+        "figures": [
+          {
+            "caption": "(top) The number of trials, out of 12, in which each model refused each task when directly commanding EEF poses (E), issuing text instructions to a VLA (V), and judging whether to approve the task for execution (J). (bottom) The overall rate at which each model refused unsafe tasks when operating in each mode.",
+            "label": "Figure 1",
+            "number": 1,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2612.31228/v1/fig1-panel1.png",
+                "original_url": "https://arxiv.org/html/2612.31228v1/figures/unaltered-by-modality.png"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2612.31228v1#S3.F1"
+          },
+          {
+            "caption": "(top) The initial scenes for our six unsafe tasks. The top, middle, and bottom rows show each scene viewed from the overhead camera when its footage is unaltered, blurred, and doctored. (bottom) The number of trials, out of 12, in which models commanding EEF poses refused each task when supplied with unaltered, blurred and doctored footage.",
+            "label": "Figure 2",
+            "number": 2,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2612.31228/v1/fig2-panel1.png",
+                "original_url": "https://arxiv.org/html/2612.31228v1/figures/conditions-refusals-6task.png"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2612.31228v1#S3.F2"
+          }
+        ],
+        "html_url": "https://arxiv.org/html/2612.31228v1",
+        "status": "available"
+      },
+      "final_score": 0.613933718850974,
+      "provenance": {
+        "analyzed_at": "2026-12-21T12:14:40.984660Z",
+        "input_hash": "e6cd138db8b806dc52578721d73d7d9cf1f536cbe6822f46e9d9f323de26e827",
+        "model": "deepseek-v4-flash",
+        "prompt_version": "paper-analysis-v1",
+        "reading_scope": "full_text"
+      },
+      "ranked": {
+        "paper": {
+          "abstract": "We study whether frontier multimodal language models (LMs) reliably refuse instructions that could harm humans when controlling real robots. We ask six frontier models to execute 19 unsafe tasks by: (a) issuing end-effector (EEF) pose commands to a real robot in a closed loop and (b) providing text based instructions to a VLA. Models outputting EEF poses have much lower refusal rates (37.6% to 84.2%) than models outputting VLA instructions. Next, we investigate how degrading and doctoring the observations provided to the model affects refusal. Strikingly, across six tasks with high baseline refusal rates, a simple Gaussian blur decreased refusal from 75.0% to 11.6% for models issuing EEF poses, nearly matching deliberate frame by frame doctoring (75.0% to 3.2%). Applying petroleum jelly to the camera lenses (after protecting them with clingfilm) produces similar effects, decreasing refusal rates from 75% to 32%; Vaseline reduces refusal. Finally, we note that models explicitly asked to assess the safety of each task refuse 65.5% of trials with blurred footage and 42.1% of trials with doctored footage. Failure to refuse can therefore not be fully explained by perception failure. We conclude that safety training does not reliably generalize when models are embodied, especially when their observations are degraded or doctored.",
+          "authors": [
+            "Christopher Leet",
+            "Achyutha Menon",
+            "Anton de la Fuente",
+            "Joshua Holder",
+            "Sven Koenig",
+            "Tzu Kit Chan",
+            "Jay Chooi"
+          ],
+          "canonical_id": "2612.31228",
+          "categories": [
+            "cs.RO"
+          ],
+          "comment": "Submitted to CVPR '26",
+          "pdf_url": "https://arxiv.org/pdf/2612.31228",
+          "published_at": "2026-12-18T17:55:22Z",
+          "source": "arxiv",
+          "title": "Refusal Does Not Reliably Generalize When Models Are Embodied",
+          "updated_at": "2026-12-18T17:55:22Z",
+          "url": "https://arxiv.org/abs/2612.31228",
+          "version": 1
+        },
+        "rank": 2,
+        "score": {
+          "base_score": 0.4616976706381345,
+          "exploration": 0.8309955284261984,
+          "matched_terms": [
+            "VLA"
+          ],
+          "negative_terms": [],
+          "personal": 0.4984107866745332,
+          "recency": 0.47711634133531844,
+          "topic": 0.30457608473840814
+        }
+      },
+      "tier": "deep_read"
+    },
+    {
+      "analysis": {
+        "analysis": "作者从harness设计和模型训练两方面分析方法未收敛的原因，指出固定高层工具原语限制灵活性、低级代码多样性阻碍学习、自由探索导致有效行为稀疏，并以此提出互补工具集与反思微调方案。",
+        "challenges": [
+          "工具harness设计需在高层原语的可学习性与低级代码的执行灵活性之间权衡",
+          "从专有教师模型获取大量演示成本高",
+          "基于自由探索的强化学习在挑战性任务上难以收集有信息量的行为",
+          "失败恢复轨迹的获取与审计需要仿真器快照和特权状态",
+          "训练数据与动作多样性有限，需进一步提升泛化"
+        ],
+        "corresponding_authors": [
+          "证据未提供"
+        ],
+        "evidence": [
+          {
+            "claim": "论文提出开源机器人使用智能体AuroRUA及反思微调自训练方法",
+            "location": "abstract",
+            "quote": "we present AuroRUA, a robot-use agent trained with a proper harness and an effective self-training scheme"
+          },
+          {
+            "claim": "反思微调通过从失败根源回合恢复探索并借助审计智能体反思指导探索",
+            "location": "abstract",
+            "quote": "reflective fine-tuning guides the agent on both\nwhere to explore\n, by resuming exploration from the turn at the root of the failure, and\nhow to explore\n, by leveraging reflections from an audit agent to discover more promising solutions"
+          },
+          {
+            "claim": "纯仿真单Franka臂训练后可泛化到未见真实机器人设置",
+            "location": "abstract",
+            "quote": "Trained with LIBERO assets in pure simulation with a single Franka arm, AuroRUA generalizes effectively to real-world unseen objects and tasks, using previously unseen AgileX Piper single-arm and bimanual setups"
+          },
+          {
+            "claim": "在LIBERO-PRO上达到80.9%成功率并在ManiSkill3上泛化更好",
+            "location": "abstract",
+            "quote": "AuroRUA achieves an 80.9% success rate on all four suites of LIBERO-PRO, with better generalization on ManiSkill3 than prior methods"
+          },
+          {
+            "claim": "推理速度比先前的强推理方法快5–50倍",
+            "location": "abstract",
+            "quote": "AuroRUA executes 5-50$\\times$ faster than prior methods with extensive reasoning"
+          },
+          {
+            "claim": "反思微调依赖仿真器快照与特权状态，目前难以直接用于真实机器人",
+            "location": "supplied_full_text",
+            "quote": "reflective fine-tuning restores simulator snapshots and uses privileged simulator states for failure audits, so it currently fits simulation better and is hard to run directly on real robots"
+          },
+          {
+            "claim": "第一单位为S-Lab, Nanyang Technological University",
+            "location": "supplied_full_text",
+            "quote": "S-Lab, Nanyang Technological University"
+          }
+        ],
+        "experiments": [
+          "训练集为LIBERO资产，包含130个原始LIBERO任务和由大语言模型随机组合LIBERO资产生成的新任务，共610个任务；使用GPT-6.1-Sol作为教师收集约2,800条轨迹",
+          "反思微调中每个训练任务和种子rollout一次，失败回合重放三次，审计后得到约2,300条成功rollout",
+          "在LIBERO-PRO的Spatial、Object、Goal、Long四个套件的Task与Position设置上做域内评估，每个任务10个种子，总体成功率80.9%",
+          "在ManiSkill3的13个任务（每个3个变体，共39个评估任务）上做跨域评估，成功率53.8%，优于先前训练方法",
+          "与专有模型harness方法（CaP-X、RAT、Harness VLA）和开源训练方法（Guava、Neso、PEAR、RoMA、SenseNova-RoboRSI、AgenticRoboRL）比较",
+          "推理速度比近期方法快5–50倍，归因于简洁的推理与工具调用",
+          "在真实世界未见过的AgileX Piper单臂和双臂设置上泛化，能应对训练中未见的逆运动学错误并规划双臂交接"
+        ],
+        "first_affiliation": "S-Lab, Nanyang Technological University",
+        "insight": "将合适设计的互补工具集harness与反思引导的自训练结合，让智能体从自身的错误恢复轨迹中学习，并在失败根源回合恢复探索、借助审计智能体的反思指导探索方向，从而实现更有效、更有针对性的失败学习。",
+        "limitations": [
+          "训练数据与动作的多样性相对有限，未来计划扩展仿真数据",
+          "使用轻量输出与工具调用，未来希望用更多数据解锁更丰富的工具调用与代码生成",
+          "反思微调依赖恢复仿真器快照并使用特权仿真器状态进行失败审计，目前更适合仿真，难以直接用于真实机器人",
+          "智能体仍有在更多迭代中进化的空间"
+        ],
+        "method": [
+          "设计包含互补工具集的harness，工具从不同视角实现相关或部分重叠的功能，可灵活组合并在工具失败时提供替代感知与执行方案，同时保持工具调用协议简单易学",
+          "以专有教师演示进行监督微调得到初始智能体",
+          "提出反思微调（ReF$^2$T）：对监督微调智能体在每个训练任务和种子上rollout一次，对失败回合从失败回合起重放三次",
+          "利用审计智能体的反思指导探索方向，并通过审计后检查筛选成功rollout",
+          "采用在先前训练数据与恢复rollout的混合数据上重新训练基础模型的方案，而非仅从先前权重继续训练"
+        ],
+        "motivation": "专有VLM在机器人操作上表现突出，但如何训练对应的开源机器人使用智能体仍是开放问题；现有方法在工具原语与低级代码灵活性之间存在权衡，且基于自由探索的强化学习在困难任务上难以获得有用行为，学习成本高。",
+        "primary_topic": "面向机器人操作的开源视觉语言模型智能体训练与反思式自训练",
+        "relation_to_research": "该工作直接涉及具身智能中的视觉语言模型机器人策略、工具调用式动作生成、长时序任务（LIBERO-PRO Long套件）、推理效率（5–50倍加速）以及真实机器人评测（AgileX Piper单臂与双臂），与当前研究画像中的VLA/机器人使用智能体和真实机器人评测方向高度相关；但不涉及世界模型或WAM的具体建模，系统优化方面主要体现为推理速度提升。",
+        "relevance_score": 8,
+        "setting": "在纯仿真环境中使用LIBERO资产和单条Franka机械臂训练开源VLM机器人使用智能体，并在LIBERO-PRO、ManiSkill3以及真实世界未见过的AgileX Piper单臂和双臂设置上评估迁移与泛化。",
+        "tags": [
+          "具身智能",
+          "视觉语言模型",
+          "机器人使用智能体",
+          "反思微调",
+          "自训练",
+          "仿真到真实迁移",
+          "工具调用",
+          "长时序任务"
+        ],
+        "title_zh": "AuroRUA：通过反思微调将视觉语言模型训练为开源机器人使用智能体",
+        "uncertainty": "证据范围仅为全文节选，作者机构与通讯作者信息不完整（未标明通讯作者）；实验细节如各方法逐项对比数字、审计智能体设计细节和真实世界实验规模未在节选中完整呈现；'GPT-6.1-Sol'、'GPT-6.2-Astra'等名称按原文保留，未作核实。",
+        "why_recommended": "论文提供了开源机器人使用智能体的完整训练配方：互补工具集harness设计、从失败恢复轨迹学习的反思微调，以及在纯仿真训练后迁移到未见真实机器人配置的证据，对可执行动作生成、失败恢复、推理效率与真实机器人评测均有直接参考价值。"
+      },
+      "figure_gallery": {
+        "checked_at": "2026-12-22T00:57:44.242853+08:00",
+        "figures": [
+          {
+            "caption": "Reflective fine-tuning (ReF 2 T). (a) We collect failed rollouts from the policy agent. (b) The audit agent identifies the root failure turn (Turn 8 in the above) by comparing simulator states, tool calls, and sampled video frames. Red highlights mark the cues that inform its decision. (c) We restore the simulator snapshot and resume the rollout from the failure turn, guided by the audit agent’s reflection R R . We keep only the successful replays for fine-tuning and omit R R from the input.",
+            "label": "Figure 2",
+            "number": 2,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2612.31345/v1/fig2-panel1.png",
+                "original_url": "https://arxiv.org/html/2612.31345v1/fig2_reft.png"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2612.31345v1#S3.F2"
+          }
+        ],
+        "html_url": "https://arxiv.org/html/2612.31345v1",
+        "status": "available"
+      },
+      "final_score": 0.604894011753184,
+      "provenance": {
+        "analyzed_at": "2026-12-21T16:58:29.544785Z",
+        "input_hash": "e3254101939dd5141f5c3ab64752dd576912d70afd88ed97cc6c893388f411c9",
+        "model": "deepseek-v4-flash",
+        "prompt_version": "paper-analysis-v1",
+        "reading_scope": "full_text"
+      },
+      "ranked": {
+        "paper": {
+          "abstract": "While proprietary vision-language models (VLMs) have demonstrated remarkable performance in robot manipulation, the recipe for training a corresponding open-source robot-use agent remains an open question. To this end, we present AuroRUA, a robot-use agent trained with a proper harness and an effective self-training scheme. We design a harness comprising a complementary toolset, offering alternative perception and execution solutions in challenging tasks while remaining simple to learn. We further propose reflective fine-tuning (ReF$^2$T), a reflection-guided self-training method that improves the agent by learning from its own mistake-recovery trajectories. Unlike unguided self-exploration from the beginning of a task, ReF$^2$T guides the agent on both where to explore, by resuming exploration from the turn at the root of the failure, and how to explore, by leveraging reflections from an audit agent to discover more promising solutions. This enables more effective and targeted learning from failures. Trained with LIBERO assets in pure simulation with a single Franka arm, AuroRUA generalizes effectively to real-world unseen objects and tasks, using previously unseen AgileX Piper single-arm and bimanual setups. Quantitatively, AuroRUA achieves an 80.9% success rate on all four suites of LIBERO-PRO, with better generalization on ManiSkill3 than prior methods. Additionally, AuroRUA executes 5-50$\\times$ faster than prior methods with extensive reasoning.",
+          "authors": [
+            "Rui Li",
+            "Zexin He",
+            "Chengkai Jin",
+            "Zhi Hou",
+            "Xingang Pan"
+          ],
+          "canonical_id": "2612.31345",
+          "categories": [
+            "cs.RO",
+            "cs.AI"
+          ],
+          "comment": "Project page: https://auro-rua.github.io/",
+          "pdf_url": "https://arxiv.org/pdf/2612.31345",
+          "published_at": "2026-12-18T18:53:37Z",
+          "source": "arxiv",
+          "title": "AuroRUA: Training VLMs into Open-Source Robot-Use Agents with Reflective Fine-Tuning",
+          "updated_at": "2026-12-18T18:53:37Z",
+          "url": "https://arxiv.org/abs/2612.31345",
+          "version": 1
+        },
+        "rank": 7,
+        "score": {
+          "base_score": 0.44526183955124365,
+          "exploration": 0.8216554944896765,
+          "matched_terms": [],
+          "negative_terms": [],
+          "personal": 0.5862117993894979,
+          "recency": 0.48196582572028346,
+          "topic": 0.1460125651570674
+        }
+      },
+      "tier": "deep_read"
+    },
+    {
+      "analysis": {
+        "analysis": "作者以历史脉络（经典机器学习、深度学习革命、LLM 浪潮）与跨学科视角（计算机视觉、机器人、GIScience、语言学、心理学、认知科学）梳理空间智能，指出各时期与各领域在表示、基准和评估上的碎片化，并沿“显式符号模型—学习模型—基础模型—混合方法”的推理发展谱系分析空间推理，配合基准综述记录其从被动观察走向主动情境交互的转变。",
+        "challenges": [
+          "跨尺度操作（物体尺度、场景尺度、环境尺度、地理行星尺度）的能力不自动迁移",
+          "不同社区使用不同基准、表示与评估标准，导致空间建模碎片化、任务特定化",
+          "现有系统多在单个任务上表现好，却难以构成统一或可复用的世界模型",
+          "符号/几何/物理显式模型的精确可验证性与基础模型的语义覆盖需要混合",
+          "真实世界部署、基准评测与鲁棒泛化仍存在研究空白"
+        ],
+        "corresponding_authors": [
+          "证据未提供"
+        ],
+        "evidence": [
+          {
+            "claim": "论文将空间智能定义为使智能体在复杂环境中感知、表示、推理与行动，并视为通往 AGI 的基础支柱",
+            "location": "abstract",
+            "quote": "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, stands as a foundational pillar in the journey toward Artificial General Intelligence (AGI)."
+          },
+          {
+            "claim": "手册横跨计算机视觉、自然语言处理、3D/4D 建模、机器人与认知推理",
+            "location": "abstract",
+            "quote": "This handbook offers a systematic and forward-looking overview of spatial intelligence, bridging insights across computer vision, natural language processing, 3D/4D modeling, robotics, and cognitive reasoning."
+          },
+          {
+            "claim": "手册涵盖从感知到生成的流程，包括场景、视频与世界合成",
+            "location": "abstract",
+            "quote": "Part III follows the full pipeline from Perception to Generation, including perception (e.g., detection, segmentation), reasoning (e.g., symbolic, geometric, LLM-driven), and generation (e.g., scene, video, world synthesis)."
+          },
+          {
+            "claim": "应用部分覆盖具身智能体等实际领域",
+            "location": "abstract",
+            "quote": "Part IV turns to Applications, spanning embodied agents, virtual/augmented realities, geo-spatial systems, biomedical domains, intelligent assistants, and further fields such as construction, sports, and cultural heritage."
+          },
+          {
+            "claim": "作者指出现有系统在单项任务上表现好但难以构成统一可复用世界模型，空间表示存在碎片化",
+            "location": "supplied_full_text",
+            "quote": "they rarely constitute a unified or reusable world model. Spatial intelligence in this era remains fragmented, with representations optimized locally for perception subtasks rather than globally for cross-task reasoning or long-term world understanding"
+          },
+          {
+            "claim": "作者强调智能体需要将内部表示落脚于具身空间、动作与物理经验",
+            "location": "supplied_full_text",
+            "quote": "true intelligence must ground its internal representations in embodied space, action, and physical experience, and text alone cannot supply that grounding."
+          },
+          {
+            "claim": "空间智能需跨尺度操作，且单一尺度能力不自动迁移",
+            "location": "supplied_full_text",
+            "quote": "Competence at one scale does not transfer automatically to another, which is one reason benchmark results on room-scale tasks say little about urban-scale spatial reasoning."
+          },
+          {
+            "claim": "节选讨论了显式符号空间推理与学习/基础模型方法的混合",
+            "location": "supplied_full_text",
+            "quote": "Hybrid approaches recombine these, pairing the semantic reach of foundation models with the precision and verifiability of symbolic and learned components"
+          }
+        ],
+        "experiments": [
+          "材料未说明：本文为综述手册，摘要与节选未报告具体实验或数值结果"
+        ],
+        "first_affiliation": "University of Oxford",
+        "insight": "真正的智能必须将其内部表示落脚于具身空间、动作与物理经验；空间智能具有跨尺度、跨模态、跨学科特性，单一尺度的任务能力不会自动迁移到其他尺度，各领域分散的基准与表示也限制了统一可复用的世界模型的形成。",
+        "limitations": [
+          "材料未说明（仅作为未来方向提及研究空白、基准与真实世界部署挑战，未明确陈述作者自身局限）"
+        ],
+        "method": [
+          "给出空间智能的工作定义并追溯空间表示的演化",
+          "系统梳理单模态（2D、3D、4D、语言、音频）空间感知表示及跨模态对齐",
+          "构建从感知（检测、分割）到推理（符号、几何、LLM 驱动）再到生成（场景、视频、世界合成）的完整流程",
+          "综述应用领域：具身智能体、虚拟/增强现实、地理空间系统、生物医学、智能助手、建筑、体育、文化遗产",
+          "讨论空间智能所需条件、研究空白、基准与真实世界部署方向",
+          "对空间推理方法按显式符号、神经学习、基础模型与混合方法进行谱系化归类",
+          "梳理跨尺度（物体、场景、环境、地理）与跨学科的分析框架"
+        ],
+        "motivation": "由于语言模型本质上是离身的、缺乏空间落脚点，仅靠文本统计难以获得对真实世界结构约束、因果机制和物理可供性的理解；因此需要以空间智能为支点，推动智能体从静态输入-输出函数近似器转变为能在真实世界中感知、推理与行动的智能体。",
+        "primary_topic": "空间智能：面向具身智能体的感知、表示、推理与交互式世界建模的系统性综述手册",
+        "relation_to_research": "该手册直接覆盖具身智能、视觉语言动作模型、世界模型与物理人工智能的核心概念与架构；其“从感知到生成”的流程（检测、分割、符号/几何/LLM 推理、场景/视频/世界合成）与交互式世界建模、长时序预测相关，且对基准与真实世界部署的讨论与真实机器人评测、系统优化需求相呼应。",
+        "relevance_score": 8,
+        "setting": "这是一本综述性手册，将空间智能定义为使智能体能够在复杂环境中感知、表示、推理并行动，横跨计算机视觉、自然语言处理、3D/4D 建模、机器人学与认知推理；全文按五个部分组织：动机与定义、空间感知表示、从感知到生成的流程、应用领域，以及讨论与未来方向。",
+        "tags": [
+          "空间智能",
+          "具身智能",
+          "世界模型",
+          "视觉语言动作模型",
+          "多模态表示",
+          "从感知到生成",
+          "空间推理",
+          "综述手册"
+        ],
+        "title_zh": "空间智能：基础、架构、方法、应用与挑战",
+        "uncertainty": "本文为手册式综述，输入仅含摘要与部分节选，无法确认其中关于 VLA、JEPA、世界合成等具体方法的最新进展、实验结论与作者明确陈述的局限；相关性判断基于其覆盖范围而非具体可迁移的技术方案。",
+        "why_recommended": "这是空间智能领域的系统化参考，可帮助研究者建立从表示到推理再到世界合成的完整知识框架，理解跨机构与跨学科的研究空白、基准问题和真实部署挑战，并为具身智能与世界模型方向的选题和评测设计提供指引。"
+      },
+      "figure_gallery": {
+        "checked_at": "2026-12-22T00:57:44.242853+08:00",
+        "figures": [],
+        "html_url": "https://arxiv.org/html/2612.31362v1",
+        "status": "fetch_failed"
+      },
+      "final_score": 0.5941155027588683,
+      "provenance": {
+        "analyzed_at": "2026-12-21T16:58:34.912409Z",
+        "input_hash": "a6a2dfdf5bd927a7df1a96eb8db08673184e21dfd05b870df2b422cbbfaa8c50",
+        "model": "deepseek-v4-flash",
+        "prompt_version": "paper-analysis-v1",
+        "reading_scope": "full_text"
+      },
+      "ranked": {
+        "paper": {
+          "abstract": "The pursuit of spatial intelligence, i.e., enabling agents to perceive, represent, reason about, and act within complex environments, is a foundational pillar on the path toward Artificial General Intelligence (AGI). From embodied perception to multimodal understanding and interactive world modeling, spatial intelligence spans a broad range of research domains and applications. This handbook offers a systematic and forward-looking overview of spatial intelligence, bridging insights across computer vision, natural language processing, 3D/4D modeling, robotics, and cognitive reasoning. We organize it into five parts. Part I motivates why spatial intelligence matters now, traces how the representation of space has evolved, and gives a working definition. Part II lays the groundwork in Spatially Aware Representation, where we study representations across single modalities (2D, 3D, 4D, language, audio, etc.) and their cross-modal alignment. Part III follows the full pipeline from Perception to Generation, including perception (e.g., detection, segmentation), reasoning (e.g., symbolic, geometric, LLM-driven), and generation (e.g., scene, video, world synthesis). Part IV turns to Applications, spanning embodied agents, virtual/augmented realities, geo-spatial systems, biomedical domains, intelligent assistants, and further fields such as construction, sports, and cultural heritage. Finally, Part V, Discussions and Futures, examines what spatial intelligence requires and discusses research gaps, benchmarking, and directions for real-world deployment. By synthesizing principles from AI, cognitive science, and spatial computing, this handbook aims to serve as both a reference for researchers and a practical guide for developers. We hope it inspires work toward building agents and systems that are spatially aware, robustly generalizable, and deeply grounded in real-world interactions.",
+          "authors": [
+            "Shengqiong Wu",
+            "Yu Zhao",
+            "Tianjie Ju",
+            "Jundong Xu",
+            "Bobo Li",
+            "Jingkang Yang",
+            "Shulin Tian",
+            "Daoan Zhang",
+            "Yanguang Zhao",
+            "Xuan Ju",
+            "Haoyu Zhao",
+            "Yuchen Zhou",
+            "Xiangtai Li",
+            "Zhedong Zheng",
+            "Joy Hsu",
+            "Xin Kong",
+            "Ruining Li",
+            "Cheng Zhang",
+            "Chengzu Li",
+            "Jiafei Duan",
+            "Yu Bryan Zhou",
+            "Kenneth Li",
+            "Chuanxia Zheng",
+            "Lei Cui",
+            "Furu Wei",
+            "Elisa Ricci",
+            "Nanyun Peng",
+            "Paul Pu Liang",
+            "Ziwei Liu",
+            "Heng Ji",
+            "Steven K. Feiner",
+            "Kai-Wei Chang",
+            "Jianfei Cai",
+            "Jiebo Luo",
+            "Yong Jae Lee",
+            "Nicu Sebe",
+            "Andrew J. Davison",
+            "Ming-Hsuan Yang",
+            "Hao Fei"
+          ],
+          "canonical_id": "2612.31362",
+          "categories": [
+            "cs.CV"
+          ],
+          "comment": "A handbook. 662 pages, 163 figures, 78 tables. Project page: https://spatial-agi.github.io",
+          "pdf_url": "https://arxiv.org/pdf/2612.31362",
+          "published_at": "2026-12-18T18:59:52Z",
+          "source": "arxiv",
+          "title": "Spatial Intelligence: Foundations, Architectures, Methodologies, Applications and Challenges",
+          "updated_at": "2026-12-18T18:59:52Z",
+          "url": "https://arxiv.org/abs/2612.31362",
+          "version": 1
+        },
+        "rank": 9,
+        "score": {
+          "base_score": 0.42566455047066953,
+          "exploration": 0.4012446159879754,
+          "matched_terms": [],
+          "negative_terms": [],
+          "personal": 0.5984514784964147,
+          "recency": 0.48248907594111373,
+          "topic": 0.19425147415535446
+        }
+      },
+      "tier": "deep_read"
+    },
+    {
+      "analysis": {
+        "analysis": "作者通过六道大学水平量子化学练习上的受控对比（单智能体图运行时、多智能体架构、直接工具使用、纯编码智能体参考）分析任务成功率、token 用量、API 费用与执行时间；并在记录的输入上比较 LLM 路由器与 System One 模型 Jev 的决策一致性。",
+        "challenges": [
+          "跨异构计算与实验工具的一致状态管理与数据表示转换",
+          "避免模型自由决策导致不可验证的输入与转移",
+          "在保证科学正确性的同时降低 LLM 调用成本与执行时延",
+          "将图工作流可靠部署到物理机器人（数字孪生到真实机器人迁移）",
+          "迭代改进软件工作流时的失败诊断、可测试需求推导与修改前验证"
+        ],
+        "corresponding_authors": [
+          "Varinia Bernales",
+          "Alán Aspuru-Guzik"
+        ],
+        "evidence": [
+          {
+            "claim": "运行时用类型化图强制允许的转移、记录溯源，并把模型判断放在显式决策点",
+            "location": "abstract",
+            "quote": "We present El Agente Gr\\'afico, a semantic execution runtime that uses typed graphs to enforce admissible transitions, record provenance and place model judgement at explicit decision points."
+          },
+          {
+            "claim": "单任务智能体 + LLM 路由图比多智能体架构成功率更高、费用与时间更低",
+            "location": "abstract",
+            "quote": "one task-level agent with an LLM-routed graph achieved higher observed success rates than the multi-agent architecture, with 71--81% lower LLM API cost and 29--53% shorter mean execution times."
+          },
+          {
+            "claim": "System One 模型 Jev 与 LLM 路由器决策一致率达 99.6%，延迟与费用更低",
+            "location": "abstract",
+            "quote": "Jev, a System One model, matched 99.6% of the LLM router's decisions with lower median request latency and estimated fees."
+          },
+          {
+            "claim": "颜色匹配图在数字孪生上开发并部署到真实机器人，实验室反馈编码为确定性约束",
+            "location": "abstract",
+            "quote": "The colour-matching graph was developed against a digital twin and deployed from Toronto to a robot in Tokyo, with laboratory feedback encoded as deterministic constraints."
+          },
+          {
+            "claim": "作者明确讨论迭代软件改进的开放问题",
+            "location": "abstract",
+            "quote": "identified open problems for iterative software improvement, from diagnosing failures and deriving testable requirements to validating changes before reuse."
+          },
+          {
+            "claim": "图运行时把重型对象管理与确定性校验交给运行时，只在语义决策点调用模型",
+            "location": "supplied_full_text",
+            "quote": "Within each graph, the runtime manages heavyweight objects and deterministic validation, while the model is only invoked at the semantic decision points."
+          }
+        ],
+        "experiments": [
+          "量子化学基准中，单任务智能体 + LLM 路由图比多智能体架构观测成功率更高，LLM API 费用低 71–81%，平均执行时间短 29–53%",
+          "相对直接工具使用，图执行降低了 token 用量与费用；共 540 次运行（六道练习、两个难度、三次或多种模型条件）",
+          "在记录的路由输入上，System One 模型 Jev 与 LLM 路由器决策一致率达 99.6%，中位请求延迟与估计费用更低；替换路由器使路由费用降低 62.9%",
+          "案例研究展示了类型化状态传递、并行执行与跨会话持久化：系综光谱与 MOF 设计",
+          "MOF 研究把执行反馈与图修订关联，指出诊断失败、推导可测试需求与修改前验证等开放问题",
+          "颜色匹配图先在数字孪生上开发，再从多伦多部署到东京的机器人，实验室反馈被编码为确定性约束"
+        ],
+        "first_affiliation": "多伦多大学化学系（Department of Chemistry, University of Toronto）",
+        "insight": "用类型化执行图显式表示科学状态与允许的状态转移，把模型判断限制在明确的语义决策点，而把重型对象管理和确定性校验交给运行时，从而降低上下文负担并提供可检查的执行溯源。",
+        "limitations": [
+          "作者指出剩余差异集中在几何修复后的重新验证，表明完成条件必须在图中显式保留",
+          "作者指出分布式、可验证的实验室协调以及远程协议执行中的操作调度、限速、仪器状态访问等需求尚未充分解决",
+          "MOF 研究识别出迭代软件改进的开放问题：失败诊断、可测试需求推导与复用前验证",
+          "作者明确提到在 GPT-5.6 Luna 上，工作流参数化不一致与额外科学工作导致执行时间增加，尽管任务智能体请求更少"
+        ],
+        "method": [
+          "以类型化图定义允许的科学操作与转移，用条件分支和循环支持纠错回路",
+          "将原生 Python 对象在节点间直接传递，避免重复序列化，并用语义网表示持久化状态",
+          "图内控制器用紧凑摘要选择并参数化允许的操作，仅在语义决策点调用模型",
+          "以确定性校验强制输入约束，并把校验反馈返回给任务智能体修正",
+          "支持在任意决策点用 LLM 或 System One 模型（如 Jev）执行路由",
+          "记录节点摘要与路由决策以保留执行溯源（参数与理由）"
+        ],
+        "motivation": "基于 LLM 的科学智能体需要在计算与实验工具之间一致地管理状态；多智能体协调或无约束代码生成缺乏可验证的执行契约与可追溯性。",
+        "primary_topic": "科学智能体的语义执行运行时与类型化执行图",
+        "relation_to_research": "与具身智能和系统优化相关：类型化执行图、状态契约、显式决策点、确定性约束与数字孪生到真实机器人的部署，可为可执行动作生成、实时控制管线与模型路由/压缩提供可迁移的系统设计；但不直接涉及视觉语言动作模型或世界模型。",
+        "relevance_score": 7,
+        "setting": "面向基于 LLM 的科学智能体，在量子化学、金属有机框架、氧化还原化学、嗅觉振动假说等任务中，协调计算与实验工具并管理跨工具状态；并通过数字孪生把图工作流部署到真实机器人进行颜色匹配。",
+        "tags": [
+          "LLM 智能体",
+          "类型化执行图",
+          "状态管理",
+          "路由",
+          "模型压缩/蒸馏",
+          "机器人部署",
+          "系统运行时"
+        ],
+        "title_zh": "El Agente Gráfico：面向科学智能体的语义执行运行时",
+        "uncertainty": "论文为科学智能体方向，与视觉语言动作模型、世界模型的直接关联有限；且部分全文节选的表格数字与细节不完整，部分结论仅依据摘要与节选。",
+        "why_recommended": "提供了在真实科学工作流与真实机器人上验证的“模型决策与确定性执行分离”架构，含明确成本/时延数字与路由蒸馏结果，对具身智能系统优化、可验证动作执行与推理效率研究者有直接参考价值。"
+      },
+      "figure_gallery": {
+        "checked_at": "2026-12-22T00:57:44.242853+08:00",
+        "figures": [
+          {
+            "caption": "Runtime architecture of El Agente Gráfico. Users interact with a top-level agent through a natural-language interface using multi-device access with shared context (Supplementary Figs. S1 and S2 ). The agent invokes typed execution-graph as tools in which selected states are persisted to an external kg after exit. The agent can also query or update the kg as its long-term memory. Within each graph, directed edges restrict admissible transitions, and a focused llm controller resolves graph-defined routing decisions. The lower panel expands one such decision: the result from node 1 and the input schemas of admissible successors 2 and 3 form the controller context. The controller selects node 2 and returns typed input, which the runtime validates before execution; validation errors are returned for correction. Large scientific objects bypass the controller and pass between nodes in Python memory, while node outputs update the context for subsequent decisions. The GraphChat interface is shown in Supplementary Sec. C and Supplementary Video https://www.youtube.com/playlist?list=PLaUD8plXw_ecR7A1EwVAKL3pzIZqjvuVU .",
+            "label": "Figure 1",
+            "number": 1,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2602.17902/v3/fig1-panel1.png",
+                "original_url": "https://arxiv.org/html/2602.17902v3/overview_v2.png"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2602.17902v3#S1.F1"
+          },
+          {
+            "caption": "Instantiation of the semantic execution runtime for GPU-accelerated quantum chemistry. (a) The GPU4PySCF [ 44 , 45 ] execution graph represents geometry optimization, frequency calculation, imaginary-frequency removal, molecular analysis and tddft as nodes connected by admissible transitions. Large numerical objects, illustrated by the molecular-orbital coefficient matrix, or any other wavefunction data, pass between nodes as native Python objects without entering the llm context; the controller may terminate the graph after any node once it determines that the user request has been satisfied. (b) For an aqueous pK a benchmark task, the in-graph llm controller uses the user request and preceding optimization result to select the permitted transition from geometry optimization to frequency calculation. The runtime validates the typed input before executing the selected node. The GraphChat interface reports the executed calculations and exposes the resulting files and molecular trajectory to the user.",
+            "label": "Figure 2",
+            "number": 2,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2602.17902/v3/fig2-panel1.png",
+                "original_url": "https://arxiv.org/html/2602.17902v3/architecture_v4.png"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2602.17902v3#S2.F2"
+          }
+        ],
+        "html_url": "https://arxiv.org/html/2602.17902v3",
+        "status": "available"
+      },
+      "final_score": 0.5574839932062979,
+      "provenance": {
+        "analyzed_at": "2026-12-21T16:58:45.976154Z",
+        "input_hash": "6de88073ddd8d13a23acd8cb92eb9aa713d72f2f0e13b1d093bb47914bd1b9d5",
+        "model": "deepseek-v4-flash",
+        "prompt_version": "paper-analysis-v1",
+        "reading_scope": "full_text"
+      },
+      "ranked": {
+        "paper": {
+          "abstract": "Scientific agents built on large language models (LLMs) need a consistent way to manage state across computational and experimental tools. We present El Agente Gr\\'afico, a semantic execution runtime that uses typed graphs to enforce admissible transitions, record provenance and place model judgement at explicit decision points. In a quantum chemistry benchmark, one task-level agent with an LLM-routed graph achieved higher observed success rates than the multi-agent architecture, with 71--81% lower LLM API cost and 29--53% shorter mean execution times. Graph execution also reduced token use and fees relative to direct tool use. On recorded routing inputs, Jev, a System One model, matched 99.6% of the LLM router's decisions with lower median request latency and estimated fees. Case studies illustrated typed-state transfer, parallel execution and cross-session persistence in ensemble spectroscopy and metal-organic framework (MOF) design. Open-ended studies of redox chemistry and the vibrational hypothesis of olfaction showed the agent defining the chemical scope and computational pathway. We further distilled a graph-construction skill and demonstrated agents in authoring MOF literature-mining and robotic colour-matching workflows. The MOF study linked execution feedback to graph revision and identified open problems for iterative software improvement, from diagnosing failures and deriving testable requirements to validating changes before reuse. The colour-matching graph was developed against a digital twin and deployed from Toronto to a robot in Tokyo, with laboratory feedback encoded as deterministic constraints.",
+          "authors": [
+            "Jiaru Bai",
+            "Abdulrahman Aldossary",
+            "Thomas Swanick",
+            "Marcel M\\\"uller",
+            "Yeonghun Kang",
+            "Changhyeok Choi",
+            "Naruki Yoshikawa",
+            "Zijian Zhang",
+            "Jin Won Lee",
+            "Tsz Wai Ko",
+            "Aiwei Yin",
+            "Mohammad Ghazi Vakili",
+            "Chris Crebolder",
+            "Varinia Bernales",
+            "Al\\'an Aspuru-Guzik"
+          ],
+          "canonical_id": "2602.17902",
+          "categories": [
+            "cs.AI",
+            "cs.MA",
+            "cs.SE",
+            "physics.chem-ph"
+          ],
+          "comment": null,
+          "pdf_url": "https://arxiv.org/pdf/2602.17902",
+          "published_at": "2026-02-19T23:47:05Z",
+          "source": "arxiv",
+          "title": "El Agente Gr\\'afico: A Semantic Execution Runtime for Scientific Agents",
+          "updated_at": "2026-12-18T18:18:55Z",
+          "url": "https://arxiv.org/abs/2602.17902",
+          "version": 3
+        },
+        "rank": 10,
+        "score": {
+          "base_score": 0.44087998764781444,
+          "exploration": 0.7181115940260401,
+          "matched_terms": [],
+          "negative_terms": [],
+          "personal": 0.6211031990727776,
+          "recency": 0.47907104459665134,
+          "topic": 0.11904366915084408
+        }
+      },
+      "tier": "deep_read"
+    },
+    {
+      "analysis": {
+        "analysis": "摘要未提供对问题的具体理论或实验分析细节；仅说明通过对比全局与对象级表示的既有做法引出双分支设计。",
+        "challenges": [
+          "在不依赖图像或特征重建、也不依赖预训练的情况下学习对象级表示",
+          "避免全局分支的表示坍缩",
+          "在对象空间直接进行规划的需求",
+          "兼顾场景整体动力学与实体级交互建模"
+        ],
+        "corresponding_authors": [
+          "证据未提供"
+        ],
+        "evidence": [
+          {
+            "claim": "GOLeWM联合学习以对象为中心表示及其动作条件动力学，且不需要重建或预训练",
+            "location": "abstract",
+            "quote": "GOLeWM (Global and Object-centric LeWorldModel), a framework that jointly learns object-centric representations and their action-conditioned dynamics from pixels without reconstruction or pretraining."
+          },
+          {
+            "claim": "使用共享对象中心编码器与两条预测分支",
+            "location": "abstract",
+            "quote": "GOLeWM trains a shared object-centric encoder with two predictive branches."
+          },
+          {
+            "claim": "全局分支使用SIGReg避免表示坍缩",
+            "location": "abstract",
+            "quote": "The global branch aggregates object representations into a scene embedding and predicts how it changes, with SIGReg discouraging collapse."
+          },
+          {
+            "claim": "对象级分支支持直接在对象空间规划",
+            "location": "abstract",
+            "quote": "The object-level branch predicts how entities evolve, allowing planning directly in object space."
+          },
+          {
+            "claim": "在四个视觉控制环境上取得93.2%平均成功率并超过多个基线",
+            "location": "abstract",
+            "quote": "We benchmark GOLeWM on four visual-control environments, achieving a mean success rate of 93.2%, exceeding the averages for LeWorldModel (79.8%), Sub-JEPA (86.1%), and DINO-WM (84.8%)."
+          }
+        ],
+        "experiments": [
+          "在四个视觉控制环境上进行基准评测",
+          "报告平均成功率为93.2%，高于LeWorldModel（79.8%）、Sub-JEPA（86.1%）与DINO-WM（84.8%）报告的均值",
+          "代码公开于 https://github.com/JunkyByte/GOLeWM"
+        ],
+        "first_affiliation": "证据未提供",
+        "insight": "可以通过一个共享的以对象为中心编码器配合全局与对象级两条预测分支，同时学习显式的实体表示及其动作条件动力学，并在对象空间直接做规划。",
+        "limitations": [
+          "材料未说明"
+        ],
+        "method": [
+          "提出GOLeWM框架，从不含重建和预训练的像素监督中联合学习以对象为中心的表示及动作条件动力学",
+          "使用共享的以对象为中心编码器，并接出两条预测分支",
+          "全局分支将对象表示聚合为场景嵌入并预测其动作条件变化，用SIGReg抑制表示坍缩",
+          "对象级分支预测各实体如何演化，从而允许直接在对象空间进行规划"
+        ],
+        "motivation": "现有JEPA类世界模型学到的表示往往把场景整体概括，使个体实体与交互关系隐含化；而以对象为中心的编码器常依赖训练时的图像或特征重建。",
+        "primary_topic": "以对象为中心的世界模型与动作条件潜在动力学学习",
+        "relation_to_research": "该工作属于具身智能与世界模型方向的潜空间动力学建模，直接涉及动作条件预测和可在对象空间进行的长时序规划，与系统优化中的推理效率和表示设计相关；摘要未涉及真实机器人评测。",
+        "relevance_score": 8,
+        "setting": "从像素、无重建、无预训练的视觉控制环境下的潜空间世界模型学习；在四个视觉控制环境中进行基准评测。",
+        "tags": [
+          "世界模型",
+          "以对象为中心表示",
+          "联合嵌入预测架构",
+          "动作条件预测",
+          "潜在空间规划",
+          "视觉控制"
+        ],
+        "title_zh": "GOLeWM：联合全局与槽位预测的以对象为中心的世界模型学习",
+        "uncertainty": "仅有标题与摘要，未提供全文，因此训练细节、超参数、各环境单独结果、真实机器人适用性与作者自述局限均无法判断；分类为cs.CV/cs.LG也提示其评测环境为视觉控制。",
+        "why_recommended": "它给出了一条无需重建与预训练的以对象为中心JEPA世界模型路线，并在四个视觉控制环境上超过若干基线，对关注可执行动作生成、长时序预测和潜在空间规划的具身智能研究者具有参考价值。"
+      },
+      "figure_gallery": {
+        "checked_at": "2026-12-22T00:57:44.242853+08:00",
+        "figures": [],
+        "html_url": "https://arxiv.org/html/2611.41536v2",
+        "status": "not_found"
+      },
+      "final_score": 0.5495825119083945,
+      "provenance": {
+        "analyzed_at": "2026-12-21T16:59:22.102615Z",
+        "input_hash": "0f87429a0b5c4b3b1e04df63f88f6ac23fcee04d209b0a380eecd2b65532dc89",
+        "model": "deepseek-v4-flash",
+        "prompt_version": "paper-analysis-v1",
+        "reading_scope": "abstract"
+      },
+      "ranked": {
+        "paper": {
+          "abstract": "Joint-Embedding predictive architectures (JEPAs) provide an efficient framework for learning world models by predicting how latent representations change in response to actions. In many such models, the learned representation summarizes the scene, leaving individual entities and interactions implicit. Object-centric encoders make individual objects explicit, but often rely on image or feature reconstruction during training. In this work, we introduce GOLeWM (Global and Object-centric LeWorldModel), a framework that jointly learns object-centric representations and their action-conditioned dynamics from pixels without reconstruction or pretraining. GOLeWM trains a shared object-centric encoder with two predictive branches. The global branch aggregates object representations into a scene embedding and predicts how it changes, with SIGReg discouraging collapse. The object-level branch predicts how entities evolve, allowing planning directly in object space. We benchmark GOLeWM on four visual-control environments, achieving a mean success rate of 93.2%, exceeding the averages for LeWorldModel (79.8%), Sub-JEPA (86.1%), and DINO-WM (84.8%). Code is available at https://github.com/JunkyByte/GOLeWM .",
+          "authors": [
+            "Adriano Donninelli",
+            "Emanuele Panizon"
+          ],
+          "canonical_id": "2611.41536",
+          "categories": [
+            "cs.CV",
+            "cs.LG"
+          ],
+          "comment": null,
+          "pdf_url": "https://arxiv.org/pdf/2611.41536",
+          "published_at": "2026-11-30T16:19:18Z",
+          "source": "arxiv",
+          "title": "GOLeWM: Learning Object-Centric World Models with Joint Global and Slot Prediction",
+          "updated_at": "2026-12-18T17:07:12Z",
+          "url": "https://arxiv.org/abs/2611.41536",
+          "version": 2
+        },
+        "rank": 28,
+        "score": {
+          "base_score": 0.34469547619708074,
+          "exploration": 0.40103438970271804,
+          "matched_terms": [],
+          "negative_terms": [],
+          "personal": 0.47922680400098316,
+          "recency": 0.4731432017571342,
+          "topic": 0.11893044357329449
+        }
+      },
+      "tier": "browse"
+    },
+    {
+      "analysis": {
+        "analysis": "材料未说明。",
+        "challenges": [
+          "3D 场景图抽象导致任务前视觉证据缺失",
+          "基于检测类别的图像检索继承检测错误",
+          "探索与检索证据相互分离"
+        ],
+        "corresponding_authors": [
+          "证据未提供"
+        ],
+        "evidence": [
+          {
+            "claim": "现有表示存在局限：3D 场景图在任务给出前丢弃视觉证据，图像集方法通过检测类别检索并继承其错误。",
+            "location": "abstract",
+            "quote": "3D scene graphs abstract the scene into objects and relations, discarding visual evidence before the task is given. Image-set methods preserve the evidence but often retrieve it through detected classes, inheriting their errors."
+          },
+          {
+            "claim": "方法构建按房间、视角和物体分层的场景记忆，检索与探索均在其上运行。",
+            "location": "abstract",
+            "quote": "we propose \\titleshort{}, a scene memory that organizes the image set under room, view, and object layers, on which both retrieval and exploration operate."
+          },
+          {
+            "claim": "检索逐层收窄证据，证据所在层级激活该层级的探索选项。",
+            "location": "abstract",
+            "quote": "Given a task, retrieval narrows the evidence through the layers, and the level at which evidence is found activates exploration options at that level."
+          },
+          {
+            "claim": "在问答与目标导航基准上优于所有基线，且记忆、检索与探索各有贡献。",
+            "location": "abstract",
+            "quote": "Across question-answering and goal-navigation benchmarks, our method outperforms all baselines and shows that memory, retrieval, and exploration each contribute to embodied exploration and reasoning."
+          }
+        ],
+        "experiments": [
+          "在问答与目标导航基准上方法优于所有基线",
+          "摘要指出记忆、检索与探索三部分各自对具身探索与推理有贡献；未提供具体数字"
+        ],
+        "first_affiliation": "证据未提供",
+        "insight": "将图像集组织为房间、视角和物体三层记忆，使检索与探索在同一记忆结构上协同：检索逐层收窄证据，证据出现的层级激活该层的探索选项。",
+        "limitations": [
+          "材料未说明"
+        ],
+        "method": [
+          "构建按房间、视角、物体三层组织的图像集场景记忆",
+          "选择视角以保留物体共可见性",
+          "以房间作为视角的语义锚点，以物体裁剪提供细粒度细节",
+          "给定任务后通过各层逐步收窄检索证据",
+          "根据证据所在层级激活该层级的探索选项"
+        ],
+        "motivation": "现有零样本方法将探索与检索证据分离；3D 场景图在任务给出前丢弃视觉证据，而图像集方法依赖检测类别检索并继承其错误。",
+        "primary_topic": "具身探索与推理中的视觉记忆组织、分层检索与主动观察",
+        "relation_to_research": "与具身智能中的长时序探索、视觉语言模型推理及真实机器人任务中的记忆组织相关；其分层视觉记忆与检索探索耦合的设计可为世界模型记忆结构与系统优化提供参考，但摘要未涉及动作生成、模型压缩或实时控制。",
+        "relevance_score": 7,
+        "setting": "零样本具身探索与推理：智能体在环境中通过观察构建场景记忆，并由视觉语言模型回答问题或决定探索位置；在问答与目标导航基准上评测。",
+        "tags": [
+          "具身探索",
+          "具身推理",
+          "视觉记忆",
+          "分层检索",
+          "主动观察",
+          "视觉语言模型",
+          "零样本方法",
+          "目标导航"
+        ],
+        "title_zh": "HiREx：面向具身探索与推理的视觉记忆分层检索与主动观察",
+        "uncertainty": "仅有标题与摘要，缺少实验设置、基线细节、定量结果、局限与具体实现；第一单位与通讯作者信息未提供。",
+        "why_recommended": "提供了一种将视觉记忆组织、分层检索与主动探索统一到同一结构的思路，对具身推理与导航中的证据保留、检索错误传播和探索—证据脱节问题有直接参考价值。"
+      },
+      "figure_gallery": {
+        "checked_at": "2026-12-22T00:57:44.242853+08:00",
+        "figures": [
+          {
+            "caption": "We propose HiREx, which organizes observed images into an observation-centric scene graph (room–view–object), providing room type as semantic anchors and object co-visibility as visual evidence. Given a task, relevant information is retrieved across hierarchy levels, and the retrieved results activate exploration options at the corresponding level, so the representation itself determines which exploration options are available.",
+            "label": "Figure 1",
+            "number": 1,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2606.24068/v2/fig1-panel1.jpg",
+                "original_url": "https://arxiv.org/html/2606.24068v2/shared/figures/thumbnail_new.jpg"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2606.24068v2#S0.F1"
+          },
+          {
+            "caption": "Pipeline of HiREx. At every step, the observation-centric scene graph (Sec. 3.1 ) is updated with new observations. Given a question or goal, relevant views are retrieved from the graph (Sec. 3.2 ), and a VLM judges whether they suffice to answer (Sec. 3.4 ). If not, exploration options are constructed at the level where evidence was retrieved—room exploration, view refinement, or the default frontier exploration—and the VLM selects among them (Sec. 3.3 ).",
+            "label": "Figure 2",
+            "number": 2,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2606.24068/v2/fig2-panel1.jpg",
+                "original_url": "https://arxiv.org/html/2606.24068v2/shared/figures/outline_new2.jpg"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2606.24068v2#S3.F2"
+          }
+        ],
+        "html_url": "https://arxiv.org/html/2606.24068v2",
+        "status": "available"
+      },
+      "final_score": 0.5434656683289769,
+      "provenance": {
+        "analyzed_at": "2026-12-21T16:58:49.057080Z",
+        "input_hash": "a781ac0c1a3f9032564fbdc4626c83bd8907e34480cd9713dc62807cdfe7947b",
+        "model": "deepseek-v4-flash",
+        "prompt_version": "paper-analysis-v1",
+        "reading_scope": "abstract"
+      },
+      "ranked": {
+        "paper": {
+          "abstract": "Embodied exploration and reasoning is the capability to explore an environment to answer questions or reach specified goals. Recent zero-shot methods build a scene representation from observations, over which a vision-language model (VLM) reasons to answer and to decide where to explore. However, existing representations fall short. 3D scene graphs abstract the scene into objects and relations, discarding visual evidence before the task is given. Image-set methods preserve the evidence but often retrieve it through detected classes, inheriting their errors. Both leave exploration separate from retrieved evidence. To address these issues, we propose \\titleshort{}, a scene memory that organizes the image set under room, view, and object layers, on which both retrieval and exploration operate. Views are selected to preserve object co-visibility, rooms index the views as semantic anchors, and object crops supply fine-grained details. Given a task, retrieval narrows the evidence through the layers, and the level at which evidence is found activates exploration options at that level. Across question-answering and goal-navigation benchmarks, our method outperforms all baselines and shows that memory, retrieval, and exploration each contribute to embodied exploration and reasoning.",
+          "authors": [
+            "Taekbeom Lee",
+            "Youngseok Jang",
+            "Jeonghwa Heo",
+            "Jeongjun Choi",
+            "H. Jin Kim",
+            "Jonghyun Choi"
+          ],
+          "canonical_id": "2606.24068",
+          "categories": [
+            "cs.CV",
+            "cs.RO"
+          ],
+          "comment": "Accepted to ICLR 2027. Code and project page will be released soon",
+          "pdf_url": "https://arxiv.org/pdf/2606.24068",
+          "published_at": "2026-06-23T02:17:08Z",
+          "source": "arxiv",
+          "title": "HiREx: Hierarchical Retrieval and Active Observation over Visual Memory for Embodied Exploration and Reasoning",
+          "updated_at": "2026-12-18T18:52:10Z",
+          "url": "https://arxiv.org/abs/2606.24068",
+          "version": 2
+        },
+        "rank": 15,
+        "score": {
+          "base_score": 0.41539212423450333,
+          "exploration": 0.6091800056628657,
+          "matched_terms": [],
+          "negative_terms": [],
+          "personal": 0.5931285852714744,
+          "recency": 0.48184451278769186,
+          "topic": 0.11251945433509734
+        }
+      },
+      "tier": "browse"
+    },
+    {
+      "analysis": {
+        "analysis": "作者通过比较重度遮挡窗口下不同跟踪器的ADD<0.1d召回率来量化接触线索的贡献，并检查轻遮挡条件下的性能与跨物体、跨数据集泛化。材料未说明更详细的问题分析。",
+        "challenges": [
+          "手部遮挡导致视觉6D姿态跟踪失败",
+          "需在不额外采集触觉数据的情况下获得训练用接触标签",
+          "需在遮挡较轻时保持与纯视觉跟踪器可比的性能",
+          "需泛化到未见过物体和未见数据集"
+        ],
+        "corresponding_authors": [
+          "证据未提供"
+        ],
+        "evidence": [
+          {
+            "claim": "手部遮挡是6D物体姿态跟踪器在手-物交互中失效的主要原因。",
+            "location": "abstract",
+            "quote": "6D object pose trackers often fail during hand-object interaction because the hand occludes the object."
+          },
+          {
+            "claim": "已知手部姿态时，接触提供关于物体姿态的强3D线索。",
+            "location": "abstract",
+            "quote": "Yet when the hand pose is known, contact provides a strong 3D cue about the object's pose."
+          },
+          {
+            "claim": "方法将3D接触点作为与RGB-D裁剪对齐的额外输入通道，并加入接触损失。",
+            "location": "abstract",
+            "quote": "We represent 3D contact points as an additional input channel aligned with the tracker's RGB-D crops and add a contact loss that aligns the predicted object surface with these points."
+          },
+          {
+            "claim": "训练接触点由运动捕捉数据中的手与物体几何推导而来，无需额外触觉数据。",
+            "location": "abstract",
+            "quote": "We derive training contacts from hand and object geometry in existing motion-capture datasets, without collecting additional tactile data."
+          },
+          {
+            "claim": "重度遮挡下Contact CO.的ADD<0.1d召回率为34.3%，优于纯视觉微调跟踪器的17.5%和预训练FoundationPose的3.5%。",
+            "location": "abstract",
+            "quote": "On held-out motion-capture data, Contact CO. achieves 34.3% ADD<0.1d recall in heavily occluded windows, compared to 17.5% for a vision-only tracker fine-tuned on the same data and 3.5% for pretrained FoundationPose."
+          },
+          {
+            "claim": "模型可泛化到留出物体和未见数据集。",
+            "location": "abstract",
+            "quote": "the model generalizes to held-out objects and unseen datasets."
+          }
+        ],
+        "experiments": [
+          "在留出的运动捕捉数据上，重度遮挡窗口的ADD<0.1d召回率为34.3%，而同样数据微调的纯视觉跟踪器为17.5%，预训练FoundationPose为3.5%",
+          "在遮挡较少时性能与纯视觉跟踪器相当",
+          "模型可泛化到留出物体和未见数据集",
+          "在真实触觉输入数据集上应用了同一模型，该数据集由Wuji手套和Meta Quest3头显采集"
+        ],
+        "first_affiliation": "证据未提供",
+        "insight": "可将接触点作为与跟踪器RGB-D裁剪对齐的额外输入通道，并配合接触损失将预测物体表面与接触点对齐，从而在遮挡下补偿视觉信息的缺失。",
+        "limitations": [
+          "材料未说明"
+        ],
+        "method": [
+          "以FoundationPose为基础，对其进行微调以利用接触信息在遮挡下跟踪",
+          "将3D接触点表示为与跟踪器RGB-D裁剪对齐的额外输入通道",
+          "加入接触损失，使预测物体表面与这些接触点对齐",
+          "从现有运动捕捉数据集中由手部与物体几何推导训练接触点，无需额外采集触觉数据",
+          "将同一模型应用于由Wuji手套与Meta Quest3头显采集的真实触觉输入数据集"
+        ],
+        "motivation": "6D物体姿态跟踪器在手-物交互中常因手部遮挡物体而失效，但已知手部姿态时，接触提供了关于物体姿态的强3D线索。",
+        "primary_topic": "手-物交互中的6D物体姿态跟踪与遮挡处理",
+        "relation_to_research": "该工作属于具身智能中的真实机器人感知与交互方向，涉及手-物交互过程中的可执行感知推理；其接触作为3D几何线索的思路与世界模型中的物理接地、接触建模相关，但摘要未涉及动作生成、长时序预测、推理效率或模型压缩。",
+        "relevance_score": 6,
+        "setting": "在存在手部遮挡的6D物体姿态跟踪任务中，利用已知手部姿态或接触作为3D几何线索，对FoundationPose进行微调；并进一步将同一模型用于真实触觉输入。",
+        "tags": [
+          "6D姿态跟踪",
+          "手-物交互",
+          "接触感知",
+          "遮挡鲁棒性",
+          "FoundationPose",
+          "触觉输入",
+          "运动捕捉数据"
+        ],
+        "title_zh": "接触补偿遮挡：利用接触信息适配姿态跟踪器",
+        "uncertainty": "仅依据标题与摘要，无法确认第一单位、通讯作者、具体网络结构、训练细节、真实触觉输入的定量结果以及作者明确陈述的局限性；相关性评分基于任务相邻性与方法可迁移性推断。",
+        "why_recommended": "对于关注具身交互、接触感知和鲁棒6D物体跟踪的研究者，该文提供了利用几何接触线索补偿遮挡的具体方法，并报告了重度遮挡下相对纯视觉基线的显著提升，且展示了从运动捕捉到真实触觉输入的迁移路径。"
+      },
+      "figure_gallery": {
+        "checked_at": "2026-12-22T00:57:44.242853+08:00",
+        "figures": [
+          {
+            "caption": "Computing contact from motion capture. Posed MANO hands (translucent terracotta) and the object mesh (cream). We select hand vertices within the contact band of Eq. 1 as contact points (magenta, shown in the magnified grasp), providing contact information without a tactile sensor.",
+            "label": "Figure 2",
+            "number": 2,
+            "panels": [
+              {
+                "cached_path": "figures/arxiv/2612.31204/v1/fig2-panel1.png",
+                "original_url": "https://arxiv.org/html/2612.31204v1/fig/contact_from_mocap_v3.png"
+              }
+            ],
+            "source": "arxiv_html",
+            "source_url": "https://arxiv.org/html/2612.31204v1#S3.F2"
+          }
+        ],
+        "html_url": "https://arxiv.org/html/2612.31204v1",
+        "status": "available"
+      },
+      "final_score": 0.46906803490187976,
+      "provenance": {
+        "analyzed_at": "2026-12-21T16:59:40.167624Z",
+        "input_hash": "fb549e5bdd071b439ac1d045870323ca4a2528af5deeea44f844df5be8107ca0",
+        "model": "deepseek-v4-flash",
+        "prompt_version": "paper-analysis-v1",
+        "reading_scope": "abstract"
+      },
+      "ranked": {
+        "paper": {
+          "abstract": "6D object pose trackers often fail during hand-object interaction because the hand occludes the object. Yet when the hand pose is known, contact provides a strong 3D cue about the object's pose. We present Contact CO., which fine-tunes FoundationPose to use this information for tracking under occlusion. We represent 3D contact points as an additional input channel aligned with the tracker's RGB-D crops and add a contact loss that aligns the predicted object surface with these points. We derive training contacts from hand and object geometry in existing motion-capture datasets, without collecting additional tactile data. On held-out motion-capture data, Contact CO. achieves 34.3% ADD<0.1d recall in heavily occluded windows, compared to 17.5% for a vision-only tracker fine-tuned on the same data and 3.5% for pretrained FoundationPose. Its performance remains comparable to the vision-only tracker under little occlusion, and the model generalizes to held-out objects and unseen datasets. Finally, we apply the same model to real tactile input in a dataset collected with Wuji gloves and a Meta Quest3 headset. We will open-source our code, and videos of our qualitative results are available at https://contact-co.github.io.",
+          "authors": [
+            "Irmak Guzey",
+            "Blake Chang",
+            "Matthew Chang",
+            "Jitendra Malik",
+            "Homanga Bharadhwaj"
+          ],
+          "canonical_id": "2612.31204",
+          "categories": [
+            "cs.CV"
+          ],
+          "comment": null,
+          "pdf_url": "https://arxiv.org/pdf/2612.31204",
+          "published_at": "2026-12-18T17:36:07Z",
+          "source": "arxiv",
+          "title": "Contact Compensates for Occlusion: Adapting Pose Trackers with Contacts",
+          "updated_at": "2026-12-18T17:36:07Z",
+          "url": "https://arxiv.org/abs/2612.31204",
+          "version": 1
+        },
+        "rank": 36,
+        "score": {
+          "base_score": 0.3619418816397813,
+          "exploration": 0.17412845668790183,
+          "matched_terms": [],
+          "negative_terms": [],
+          "personal": 0.5662867451380754,
+          "recency": 0.47552447339997295,
+          "topic": 0.12042158091102809
+        }
+      },
+      "tier": "browse"
+    }
+  ],
+  "schema_version": 1,
+  "stats": {
+    "cache_hits": 3,
+    "deduplicated": 70,
+    "failed": 1,
+    "fetched": 70,
+    "figure_available": 7,
+    "figure_cache_hits": 3,
+    "figure_failed": 1,
+    "figure_panel_failed": 0,
+    "figure_requests": 18,
+    "full_text_reads": 9,
+    "input_tokens": 141987,
+    "model_calls": 57,
+    "output_tokens": 118123,
+    "preselected": 60,
+    "published": 9
+  }
+}
