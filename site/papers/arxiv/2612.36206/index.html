@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PlanSpan：为视觉-语言-动作模型学习自适应执行跨度</title>
+  <title>PlanSpan：为视觉-语言-动作模型学习自适应执行时域</title>
   <style>
     :root {
       --ink:#16211b; --muted:#5d6a62; --paper:#f3efe6; --card:#fffdfa;
@@ -160,7 +160,7 @@
 <main>
   <header class="page-header">
     <div class="masthead">
-      <span>AUTO RESEARCH DAILY · 2026-12-24 01:36</span>
+      <span>AUTO RESEARCH DAILY · 2026-12-25 01:28</span>
       <nav aria-label="站点导航">
         <a href="https://lusunn111.github.io/auto-research-daily/">今日</a><a href="https://lusunn111.github.io/auto-research-daily/daily/">每日日报</a>
         <a href="https://lusunn111.github.io/auto-research-daily/library/">长期论文库</a><a href="https://lusunn111.github.io/auto-research-daily/topics/">主题</a>
@@ -168,7 +168,7 @@
         <a href="https://lusunn111.github.io/auto-research-daily/search/">搜索</a><a href="https://lusunn111.github.io/auto-research-daily/feed.xml">订阅</a>
       </nav>
     </div>
-    <h1>PlanSpan：为视觉-语言-动作模型学习自适应执行跨度</h1>
+    <h1>PlanSpan：为视觉-语言-动作模型学习自适应执行时域</h1>
 <p class="lede">PlanSpan: Learning Adaptive Execution Horizons for Vision-Language-Action Models</p>  </header>
 
   <section class="detail-layout" aria-label="论文完整解读"><article
@@ -178,29 +178,35 @@
   data-topic="vla"
 >
 <div class="paper-card__cover">
-      <div class="paper-card__placeholder" aria-label="该论文暂未提取到可用原图">
-        <span>视觉语言动作（VLA）</span>
-        <strong>arXiv:2612.36206</strong>
-        <small>本期暂无可用论文原图</small>
-      </div>
+      <img
+        src="https://lusunn111.github.io/auto-research-daily/figures/arxiv/2612.36206/v1/fig1-panel1.png"
+        alt="Figure 1：At query k k , the frozen VLA policy π θ \pi_{\theta} proposes a chunk of H H actions. The PlanSpan horizon policy π ϕ \pi_{\phi} is trained to select an execution horizon h k ∈ { h min , … , h max } h_{k}\in\{h_{\min},\ldots,h_{\max}\} using the mean of the VLA’s projected image tokens, the full proposed action chunk, proprioception and the fraction of the episode remaining. The robot executes the first h k h_{k} actions unless the episode ends earlier and queries the VLA again if the episode continues."
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+        data-paper-figure
+        data-original-url="https://arxiv.org/html/2612.36206v1/planspan_controller.png"
+      >
+      <div class="figure-error" hidden data-figure-error>论文图暂时无法加载，可从原文查看。</div>
+      <p class="paper-card__cover-caption"><strong>Figure 1</strong> At query k k , the frozen VLA policy π θ \pi_{\theta} proposes a chunk of H H actions. The PlanSpan horizon policy π ϕ \pi_{\phi} is trained to select an execution horizon h k ∈ { h min , … , h max } h_{k}\in\{h_{\min},\ldots,h_{\max}\} using the mean of the VLA’s projected image tokens, the full proposed action chunk, proprioception and the fraction of the episode remaining. The robot executes the first h k h_{k} actions unless the episode ends earlier and queries the VLA again if the episode continues.</p>
   </div>
   <div class="paper-card__body">
     <div class="paper-card__rubric">
       <span class="topic-badge">视觉语言动作（VLA）</span>
-      <span>摘要级</span>
-      <span>相关性 8/10</span>
+      <span>全文级</span>
+      <span>相关性 10/10</span>
       <span>v1</span>
     </div>
 
-    <h3><a href="https://lusunn111.github.io/auto-research-daily/papers/arxiv/2612.36206/">PlanSpan：为视觉-语言-动作模型学习自适应执行跨度</a></h3>
+    <h3><a href="https://lusunn111.github.io/auto-research-daily/papers/arxiv/2612.36206/">PlanSpan：为视觉-语言-动作模型学习自适应执行时域</a></h3>
     <p class="original-title" lang="en">PlanSpan: Learning Adaptive Execution Horizons for Vision-Language-Action Models</p>
     <p class="authors">Aleksandar Krnjaic · Guodong Long · Dinh Dang Khoa Le · Dikai Liu</p>
 
 <div class="paper-card__takeaway">
       <p class="field-label">核心洞察</p>
-      <p>将执行跨度选择建模为半马尔可夫决策过程，每个决策跨越一段所选动作前缀的执行，并用轻量级跨度策略条件化于提议的动作序列、视觉特征和本体感知信息，从而在成功与查询次数之间取得更优权衡。</p>
+      <p>仅以任务成功为终端奖励训练时域策略，也可能自然学到减少 VLA 查询的调度：当新的预测更可能打断成功的动作序列而非纠正失败时，最大化成功率会偏好更长时域，即使查询本身没有惩罚项；作者通过可解析求解的 Horizon Wager 任务给出该直觉的证明</p>
     </div>
-    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>提供了一种在冻结 VLA 之上以轻量强化学习策略选择执行跨度的可迁移思路，并以明确成功率与查询次数权衡结果支撑，对关注 VLA 推理效率与真实机器人控制的读者具有参考价值。</p>
+    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>该文把执行时域选择转化为 Semi-MDP 强化学习问题并给出可解析理论支撑，方法轻量、可直接挂在冻结 VLA 之上，报告了成功率提升与 VLA 调用大幅减少的实证结果，对关注 VLA 部署效率、动作分块与重规划策略的研究者具有直接参考价值</p>
     <ul class="paper-tags" aria-label="研究标签">
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/efficient-inference/" data-tag-filter="efficient-inference">高效推理</a></li>
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/policy-learning/" data-tag-filter="policy-learning">策略学习</a></li>
@@ -216,38 +222,62 @@
       </summary>
 
       <div class="paper-details__meta">
-        <p><strong>模型细分主题：</strong>视觉-语言-动作模型的自适应执行跨度选择与推理效率优化</p>
-        <p><strong>模型原始标签：</strong>视觉-语言-动作模型、执行跨度、强化学习、半马尔可夫决策过程、推理效率、机器人操作</p>
-        <p><strong>第一单位：</strong>证据未提供</p>
-        <p><strong>通讯作者：</strong>证据未提供</p>
+        <p><strong>模型细分主题：</strong>视觉-语言-动作模型的执行时域自适应选择与推理查询效率</p>
+        <p><strong>模型原始标签：</strong>VLA、执行时域、强化学习、半马尔可夫决策过程、动作分块、推理效率、机器人操作、MetaWorld</p>
+        <p><strong>第一单位：</strong>悉尼科技大学工程与信息技术学院（Faculty of Engineering and Information Technology, University of Technology Sydney）</p>
+        <p><strong>通讯作者：</strong>Aleksandar Krnjaic</p>
         <p><strong>首次上传：</strong>2026-12</p>
         <p class="paper-links">
           <a href="https://arxiv.org/abs/2612.36206">arXiv 摘要 ↗</a>
-<a href="https://arxiv.org/pdf/2612.36206">PDF ↗</a>        </p>
+<a href="https://arxiv.org/pdf/2612.36206">PDF ↗</a><a href="https://arxiv.org/html/2612.36206v1">官方 HTML ↗</a>        </p>
       </div>
 
+      <div class="paper-figures">
+        <figure class="paper-figure">
+          <div class="paper-figure__media">
+            <img
+              src="https://lusunn111.github.io/auto-research-daily/figures/arxiv/2612.36206/v1/fig1-panel1.png"
+              alt="Figure 1：At query k k , the frozen VLA policy π θ \pi_{\theta} proposes a chunk of H H actions. The PlanSpan horizon policy π ϕ \pi_{\phi} is trained to select an execution horizon h k ∈ { h min , … , h max } h_{k}\in\{h_{\min},\ldots,h_{\max}\} using the mean of the VLA’s projected image tokens, the full proposed action chunk, proprioception and the fraction of the episode remaining. The robot executes the first h k h_{k} actions unless the episode ends earlier and queries the VLA again if the episode continues."
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-paper-figure
+              data-original-url="https://arxiv.org/html/2612.36206v1/planspan_controller.png"
+            >
+            <div class="figure-error" hidden data-figure-error>该论文图暂时无法加载，可从原文查看。</div>
+          </div>
+          <figcaption>
+            <strong>Figure 1.</strong> At query k k , the frozen VLA policy π θ \pi_{\theta} proposes a chunk of H H actions. The PlanSpan horizon policy π ϕ \pi_{\phi} is trained to select an execution horizon h k ∈ { h min , … , h max } h_{k}\in\{h_{\min},\ldots,h_{\max}\} using the mean of the VLA’s projected image tokens, the full proposed action chunk, proprioception and the fraction of the episode remaining. The robot executes the first h k h_{k} actions unless the episode ends earlier and queries the VLA again if the episode continues.
+            <a class="figure-source" href="https://arxiv.org/html/2612.36206v1#S1.F1">来源：论文官方 arXiv HTML ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="copyright">图片来自论文官方 arXiv 页面，仅用于论文导航与学术阅读；版权归论文作者或相关权利人所有。</p>
 
       <dl class="research-note">
-        <dt>Setting（研究设定）</dt><dd>冻结的 VLA 模型在机器人操作任务中每条动作序列选择执行动作前缀的长度，并在执行后重新观测；在 MetaWorld 的 50 个任务与两种 VLA 骨干网络上评估。</dd>
-        <dt>Motivation（研究动机）</dt><dd>VLA 模型的执行跨度决定了机器人执行多少动作后才融入新观测：短跨度便于及时纠错，长跨度可减少推理频率并实现更协调的运动，但给定执行跨度何时最大化任务成功仍是开放问题；现有自适应方法多依赖演示中的视觉或运动线索启发式。</dd>
-        <dt>Insight（核心洞察）</dt><dd>将执行跨度选择建模为半马尔可夫决策过程，每个决策跨越一段所选动作前缀的执行，并用轻量级跨度策略条件化于提议的动作序列、视觉特征和本体感知信息，从而在成功与查询次数之间取得更优权衡。</dd>
-        <dt>Challenge（技术挑战）</dt><dd><ul><li>执行跨度的长短存在纠错及时性与推理频率之间的权衡</li><li>现有自适应跨度方法依赖演示派生的视觉或运动线索启发式</li><li>需要在冻结 VLA 之外以轻量策略在线选择执行跨度</li></ul></dd>
-        <dt>Analyze（问题分析）</dt><dd>作者将跨度选择形式化为半马尔可夫决策过程，设计解析可解的 Horizon Wager 任务，并证明仅以成功为目标的策略在减少查询次数的同时优于最佳固定基线。</dd>
-        <dt>Method（方法）</dt><dd><ul><li>提出 PlanSpan：用强化学习训练的执行跨度策略，为冻结 VLA 提出的每条动作序列选择执行动作数量</li><li>将跨度选择建模为半马尔可夫决策过程，每个决策跨越所执行的动作前缀</li><li>以提议的动作序列、视觉特征和本体感知信息为条件训练轻量级跨度策略</li><li>使用单一未折扣的终止奖励进行训练</li><li>引入解析可解的 Horizon Wager 任务并给出相应证明</li></ul></dd>
-        <dt>Experiments（实验）</dt><dd><ul><li>在两种 VLA 骨干网络、50 个 MetaWorld 任务上评估</li><li>相比每个骨干网络最成功的基线，PlanSpan 成功率提高 7.9-10.5%，每回合 VLA 调用次数减少 71.4-74.1%</li><li>在 Horizon Wager 任务上证明仅优化成功的策略优于最佳固定基线且查询更少</li></ul></dd>
-        <dt>Limitations（局限）</dt><dd><ul><li>材料未说明</li></ul></dd>
-        <dt>与你的研究关系</dt><dd>直接涉及视觉-语言-动作模型的执行动作生成与推理效率：通过自适应执行跨度减少 VLA 调用，属于可执行动作生成与实时控制/系统效率优化方向，但未涉及世界模型或模型压缩。</dd>
+        <dt>Setting（研究设定）</dt><dd>在冻结的 VLA 模型之上，对每个预测动作块选择要执行的动作前缀长度，以决定何时重新观测和重新查询 VLA；在 50 个 MetaWorld 仿真操作任务上，对两个 VLA 骨干进行评估</dd>
+        <dt>Motivation（研究动机）</dt><dd>现有 VLA 的执行时域多采用固定值或基于演示启发式的视觉/运动线索，而何种执行时域能最大化任务成功率仍不明确；短时域便于及时纠正，长时域可保持协调运动并减少推理查询，二者存在权衡</dd>
+        <dt>Insight（核心洞察）</dt><dd>仅以任务成功为终端奖励训练时域策略，也可能自然学到减少 VLA 查询的调度：当新的预测更可能打断成功的动作序列而非纠正失败时，最大化成功率会偏好更长时域，即使查询本身没有惩罚项；作者通过可解析求解的 Horizon Wager 任务给出该直觉的证明</dd>
+        <dt>Challenge（技术挑战）</dt><dd><ul><li>执行时域对任务成功率的影响不确定，最优固定时域随任务变化</li><li>短时域与长时域之间存在及时纠错与协调运动、推理开销之间的权衡</li><li>需要从当前观测与 VLA 输出推断环境变化与预测错误的相对可能性</li><li>查询效率是否可仅由任务成功信号学习，而无需显式查询效率奖励</li></ul></dd>
+        <dt>Analyze（问题分析）</dt><dd>作者将时域选择建模为半马尔可夫决策过程（Semi-MDP），一次决策对应执行选定的动作前缀；并用 Horizon Wager 这一贝叶斯决策问题解析证明仅优化成功的策略可优于最佳固定基线且查询更少；随后在 MetaWorld 上跨两个 VLA 骨干比较固定时域、VLA-Corrector、PACE 等基线</dd>
+        <dt>Method（方法）</dt><dd><ul><li>冻结 VLA 作为动作块提议器，预测 H=50 个动作；PlanSpan 策略仅选择执行前缀长度</li><li>将时域选择形式化为 Semi-MDP，决策动作是执行前缀长度，转移跨多个机器人步，γ=1，使用单一无折扣终端奖励</li><li>轻量时域策略输入包括 VLA 提议动作序列、VLA 骨干池化得到的视觉特征、本体感知及剩余步数比例等回合上下文</li><li>策略对 h_min=5 到 h_max=50 的每个整数时域输出一个 logit，构成 46 类的分类分布；训练时采样，评估时取 argmax</li><li>提出 Horizon Wager 可解析任务并从理论上证明成功最大化策略可同时提升成功率与减少查询</li></ul></dd>
+        <dt>Experiments（实验）</dt><dd><ul><li>在两个 VLA 骨干（π0.5 与 SmolVLA）和 50 个 MetaWorld 任务上评估；PlanSpan 相对各自骨干下成功率最高的基线，成功率提升 7.9–10.5%，每回合 VLA 调用减少 71.4–74.1%</li><li>表 II 中 PlanSpan 在两个骨干上成功率分别为 73.11% 与 73.40%，平均 VLA 调用分别为 7.71 与 7.91；固定时域 h=5/10/25/50、VLA-Corrector 与 PACE 等基线成功率更低</li><li>与 π0.5 骨干下按任务事后选出最佳固定时域（70.53%）相比，PlanSpan 达到 73.11%</li><li>相对于固定 h=5，杠杆拉取任务成功率由 49.5% 提升至 83.5%，门锁任务由 74.5% 提升至 95.5%，同时每回合分别减少 34.13 与 23.96 次调用</li><li>SmolVLA 骨干下增益最大出现在五个 Very Hard 任务，PlanSpan 成功率 52.80%，次佳基线为 37.30%</li><li>仅使用终端结果训练即获得收益，支持作者两个假设</li></ul></dd>
+        <dt>Limitations（局限）</dt><dd><ul><li>评估仅覆盖一个仿真操作基准（MetaWorld）上的两个 VLA 骨干</li><li>PlanSpan 需要为每个任务在线采集 rollout 进行训练</li><li>未评估离策略训练（如 SERL、BRO）与跨任务共享时域策略，留作未来工作</li><li>评估时未获得 Pan 等人使用的 MetaWorld 微调检查点，也未找到 BCP 的公开实现或检查点用于比较</li><li>实验未单独隔离任务特定微调对 PACE 等基线的影响</li></ul></dd>
+        <dt>与你的研究关系</dt><dd>直接对应具身智能与 VLA 的可执行动作生成与实时控制：通过自适应执行时域在保证成功率的同时显著减少 VLA 推理调用，属于推理效率与系统优化的核心问题，也可为长时序动作执行与重规划调度提供方法启示</dd>
         <dt>证据与不确定性</dt>
         <dd>
-          <p>仅有标题与摘要，未提供全文；第一单位、通讯作者、具体基线名称、任务细节与作者自述局限均无法确认。</p>
-          <blockquote><strong>执行跨度决定机器人执行多少动作后才融入新观测，并在短跨度的及时纠错与长跨度的协调运动和较少推理之间权衡。：</strong>The execution horizon sets how many actions the robot takes before incorporating a new observation, resulting in a trade-off between timely corrections at short horizons and coordinated motion with less frequent inference at long horizons.</blockquote>
-          <blockquote><strong>PlanSpan 是训练用于为冻结 VLA 每条提议动作序列选择执行动作数量的强化学习跨度策略。：</strong>We introduce PlanSpan, a horizon policy trained with reinforcement learning to select how many actions to execute from each sequence proposed by a frozen VLA.</blockquote>
-          <blockquote><strong>跨度选择被建模为半马尔可夫决策过程，每个决策跨越所选动作前缀的执行。：</strong>We formulate horizon selection as a Semi-Markov decision process in which each decision spans the execution of a selected action prefix.</blockquote>
-          <blockquote><strong>轻量级跨度策略以提议动作序列、视觉特征和本体感知信息为条件，并用单一未折扣终止奖励训练。：</strong>We train a lightweight horizon policy conditioned on the proposed action sequence, visual features and proprioceptive information to select an optimal execution horizon, using a single undiscounted terminal reward.</blockquote>
-          <blockquote><strong>在两种 VLA 骨干网络和 50 个 MetaWorld 任务上，PlanSpan 相比各骨干最成功基线成功率提高 7.9-10.5%，每回合 VLA 调用次数减少 71.4-74.1%。：</strong>Across two VLA backbones on 50 MetaWorld tasks, PlanSpan achieves a 7.9-10.5% higher success rate with 71.4-74.1% fewer VLA calls per episode than the most successful baseline for each backbone.</blockquote>
+          <p>结论基于单一仿真基准 MetaWorld 与两个 VLA 骨干，真实机器人评测与跨任务共享策略尚未覆盖；部分基线缺少公开检查点导致比较条件有限，故向真实机器人场景的迁移性不确定</p>
+          <blockquote><strong>PlanSpan 用强化学习训练时域策略，为冻结 VLA 的每个动作序列选择执行多少动作：</strong>We introduce PlanSpan, a horizon policy trained with reinforcement learning to select how many actions to execute from each sequence proposed by a frozen VLA.</blockquote>
+          <blockquote><strong>时域选择被形式化为半马尔可夫决策过程：</strong>We formulate horizon selection as a Semi-Markov decision process in which each decision spans the execution of a selected action prefix.</blockquote>
+          <blockquote><strong>轻量时域策略以动作序列、视觉特征和本体感知为条件，使用单一无折扣终端奖励训练：</strong>We train a lightweight horizon policy conditioned on the proposed action sequence, visual features and proprioceptive information to select an optimal execution horizon, using a single undiscounted terminal reward.</blockquote>
+          <blockquote><strong>Horizon Wager 证明仅优化成功的策略可优于最佳固定基线且查询更少：</strong>We introduce the Horizon Wager, an analytically solvable task, and prove that a policy optimised for success alone outperforms the best fixed baseline while making fewer queries.</blockquote>
+          <blockquote><strong>在两个骨干、50 个 MetaWorld 任务上，成功率提升 7.9–10.5%，VLA 调用减少 71.4–74.1%：</strong>Across two VLA backbones on 50 MetaWorld tasks, PlanSpan achieves a 7.9–10.5% higher success rate with 71.4–74.1% fewer VLA calls per episode than the most successful baseline for each backbone.</blockquote>
+          <blockquote><strong>执行时域决定机器人执行多少动作后再引入新观测，在及时纠错与协调运动/减少推理之间权衡：</strong>The execution horizon sets how many actions the robot takes before incorporating a new observation, resulting in a trade-off between timely corrections at short horizons and coordinated motion with less frequent inference at long horizons.</blockquote>
+          <blockquote><strong>作者明确局限：评估覆盖两个骨干与一个仿真基准，且 PlanSpan 需要每任务在线 rollout：</strong>Our evaluation covers two VLA backbones on one simulated manipulation benchmark. PlanSpan requires online rollouts for each task.</blockquote>
+          <blockquote><strong>作者将离策略训练与共享时域策略留作未来工作：</strong>We leave the evaluation of off-policy training and shared horizon policies to future work.</blockquote>
         </dd>
       </dl>
-      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；仅依据标题与摘要。证据范围不足的内容不应视为全文结论。</p>
+      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；读取了全文节选。证据范围不足的内容不应视为全文结论。</p>
     </details>  </div>
 </article></section>
 </main>

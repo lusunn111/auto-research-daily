@@ -160,7 +160,7 @@
 <main>
   <header class="page-header">
     <div class="masthead">
-      <span>AUTO RESEARCH DAILY · 2026-12-24 01:36</span>
+      <span>AUTO RESEARCH DAILY · 2026-12-25 01:28</span>
       <nav aria-label="站点导航">
         <a href="https://lusunn111.github.io/auto-research-daily/">今日</a><a href="https://lusunn111.github.io/auto-research-daily/daily/">每日日报</a>
         <a href="https://lusunn111.github.io/auto-research-daily/library/">长期论文库</a><a href="https://lusunn111.github.io/auto-research-daily/topics/">主题</a>
@@ -193,8 +193,8 @@
   <div class="paper-card__body">
     <div class="paper-card__rubric">
       <span class="topic-badge">视觉语言动作（VLA）</span>
-      <span>全文级</span>
-      <span>相关性 9/10</span>
+      <span>摘要级</span>
+      <span>相关性 8/10</span>
       <span>v1</span>
     </div>
 
@@ -204,13 +204,11 @@
 
 <div class="paper-card__takeaway">
       <p class="field-label">核心洞察</p>
-      <p>当前带噪候选动作本身可作为预测后续动作的有用上下文；用动作参数化的正交算子按执行顺序复合形成前缀变换，可显式建模动作间依赖及其顺序，这比纯位置 RoPE、无前缀或可交换求和前缀更能反映机器人动作的时序结构。</p>
+      <p>应让位置编码随每一步动作而推进：每个当前含噪动作参数化一个正交算子，并按执行顺序组合这些算子，使两个 token 的前缀变换之差等于它们之间动作的复合；当步骤与动作无关时退化为 RoPE 式旋转，当算子可交换时退化为对顺序不敏感的前缀求和。</p>
     </div>
-    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>论文在四类 VLA/WAM 骨干上系统验证同一位置编码改造，兼具方法简洁性与跨范式可迁移性；其有序算子复合、顺序性消融与执行平滑性分析，对研究动作块时序建模、长时序预测和推理开销权衡的研究者有直接参考价值。</p>
+    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>它提供了一种结构简洁、可插入现有旋转注意力骨干的编码改造，跨四个 VLA/WAM 骨干一致有效，并针对长时序与分布偏移场景给出验证，对动作序列建模、长时序预测与真实策略部署前的方法选择有参考价值。</p>
     <ul class="paper-tags" aria-label="研究标签">
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/evaluation/" data-tag-filter="evaluation">评测与可靠性</a></li>
-      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/policy-learning/" data-tag-filter="policy-learning">策略学习</a></li>
-      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/robot-manipulation/" data-tag-filter="robot-manipulation">机器人操作</a></li>
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/vision-language/" data-tag-filter="vision-language">视觉语言</a></li>
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/world-modeling/" data-tag-filter="world-modeling">世界建模</a></li>
     </ul>
@@ -223,10 +221,10 @@
       </summary>
 
       <div class="paper-details__meta">
-        <p><strong>模型细分主题：</strong>生成式机器人策略中的动作条件位置编码与有序动作传输</p>
-        <p><strong>模型原始标签：</strong>视觉语言动作模型、世界动作模型、RoPE、动作块生成、旋转位置编码、扩散与流匹配、机器人操作</p>
-        <p><strong>第一单位：</strong>澳门大学</p>
-        <p><strong>通讯作者：</strong>Ka-Veng Yuen</p>
+        <p><strong>模型细分主题：</strong>生成式机器人策略中的动作序列位置编码与动作条件注意力建模</p>
+        <p><strong>模型原始标签：</strong>视觉语言动作模型、世界动作模型、旋转位置编码、动作分块、长时序任务、机器人策略、零样本鲁棒性</p>
+        <p><strong>第一单位：</strong>证据未提供</p>
+        <p><strong>通讯作者：</strong>证据未提供</p>
         <p><strong>首次上传：</strong>2026-12</p>
         <p class="paper-links">
           <a href="https://arxiv.org/abs/2612.37738">arXiv 摘要 ↗</a>
@@ -274,34 +272,25 @@
       <p class="copyright">图片来自论文官方 arXiv 页面，仅用于论文导航与学术阅读；版权归论文作者或相关权利人所有。</p>
 
       <dl class="research-note">
-        <dt>Setting（研究设定）</dt><dd>在生成式机器人策略（VLA 与 WAM）中，对长度为 H 的动作块进行联合细化与去噪，每个时间步对应一个未来动作 token，研究如何将这些 token 的表示与动作内容及执行顺序绑定。</dd>
-        <dt>Motivation（研究动机）</dt><dd>现有位置编码仅用 token 在序列中的位置或步距刻画动作 token 间关系，忽略了实际动作引起的运动以及动作的执行顺序；动作块质量同时取决于单个动作内容与其跨时间关系，这对任务完成和执行平滑性都很重要。</dd>
-        <dt>Insight（核心洞察）</dt><dd>当前带噪候选动作本身可作为预测后续动作的有用上下文；用动作参数化的正交算子按执行顺序复合形成前缀变换，可显式建模动作间依赖及其顺序，这比纯位置 RoPE、无前缀或可交换求和前缀更能反映机器人动作的时序结构。</dd>
-        <dt>Challenge（技术挑战）</dt><dd><ul><li>位置邻近不足以刻画动作间关系：相同的时序偏移可能对应差异很大的状态转移。</li><li>候选动作在迭代去噪中不断变化，而预期的执行顺序保持不变，需要编码随动作内容动态变化。</li><li>需在 VLA 与 WAM 两类不同生成范式及不同骨干上插入该机制而不改变原始训练目标。</li><li>算子在非交换时必须以执行顺序复合，简单求和或忽略前缀会丢失顺序信息。</li><li>需提升长时序任务与分布偏移下的鲁棒性，同时保持执行轨迹平滑且计算开销可接受。</li></ul></dd>
-        <dt>Analyze（问题分析）</dt><dd>作者分析了当前带噪候选动作是否可作为联合动作预测的有用上下文，并通过消融比较有序复合、无前缀与求和前缀等结构，用基于预测损失的注意力归因刻画所选预测依赖；还通过轨迹曲率和速度频谱的高频能量比例等指标分析执行行为。</dd>
-        <dt>Method（方法）</dt><dd><ul><li>提出 Action-Transport RoPE (AT-RoPE)：每一步的编码推进由一个旋转决定，该旋转由当前带噪动作参数化而非固定。</li><li>每个当前带噪动作参数化一个正交算子，这些算子按执行顺序复合，使两个 token 的前缀变换之差等于二者之间动作的复合。</li><li>说明 AT-RoPE 在步长与动作无关时退化 RoPE 式旋转，在算子可交换时退化为顺序不敏感的求和前缀。</li><li>对带旋转注意力的骨干，加入互补通路，使查询-键匹配进一步以所比较动作的内容为条件。</li><li>在 VLA 骨干（StarVLA-PIv3、π0.5）的动作专家中集成 AT-RoPE；在 WAM 骨干（Fast-WAM、OpenWAM）的视频生成与动作生成分支中都引入，同时保留原有世界建模分支与联合视频-动作目标。</li></ul></dd>
-        <dt>Experiments（实验）</dt><dd><ul><li>在四个 VLA 与 WAM 骨干上，AT-RoPE 在 LIBERO 与 RoboTwin 2.0 上对每个骨干都提升了成功率，并在长时序任务上取得一致增益。</li><li>在 LIBERO-Pro 与 LIBERO-Plus 上改善了零样本鲁棒性。</li><li>消融确认有序复合优于无前缀与求和前缀替代方案，且使用 AT-RoPE 的 rollout 更平滑。</li><li>在单个 A100-SXM4-80GB、batch size 1、十步去噪、BF16 骨干与 FP32 算子计算下，完整查询分别耗时 216 ms 与 69.9 ms（H=16 与 H=10），包含算子与前缀重算；Fast-WAM 使用并行前缀扫描，π0.5 使用顺序扫描；匹配的 Fast-WAM 训练比较每设备增加 33 分钟训练时间和 1.80 GiB 峰值预留内存。</li><li>选定的 rollout 分析显示末端执行器平均轨迹曲率更低，速度频谱中高频能量比例降低。</li><li>真实世界执行示例展示了顺序物体装箱、圆柱插入与动态物体操作；另有 Fast-WAM 案例研究生动轨迹曲率与高频能量，以及基于预测损失的注意力归因。</li></ul></dd>
-        <dt>Limitations（局限）</dt><dd><ul><li>提供的材料未明确陈述该方法的局限，未给出失败案例系统定量报告。</li></ul></dd>
-        <dt>与你的研究关系</dt><dd>直接对应视觉语言动作模型与世界动作模型中的可执行动作生成：AT-RoPE 为动作块生成提供显式动作条件、顺序敏感的时序关系编码，可迁移到动作块去噪/流匹配、长时序动作生成与实时控制骨干中；其执行平滑性分析也与真实机器人评测和系统开销评估相关。</dd>
+        <dt>Setting（研究设定）</dt><dd>在视觉语言动作模型（VLA）与世界动作模型（WAM）等生成式机器人策略中，对每个未来动作对应一个动作 token 的动作分块进行联合去噪生成，替换其 RoPE 位置编码以纳入动作本身及其执行顺序。</dd>
+        <dt>Motivation（研究动机）</dt><dd>现有位置编码主要按 token 在序列中的位置表达动作 token 之间的关系，忽略了这些动作所引发的运动以及它们被执行的顺序。</dd>
+        <dt>Insight（核心洞察）</dt><dd>应让位置编码随每一步动作而推进：每个当前含噪动作参数化一个正交算子，并按执行顺序组合这些算子，使两个 token 的前缀变换之差等于它们之间动作的复合；当步骤与动作无关时退化为 RoPE 式旋转，当算子可交换时退化为对顺序不敏感的前缀求和。</dd>
+        <dt>Challenge（技术挑战）</dt><dd><ul><li>如何在不破坏旋转注意力结构的前提下，把动作相关性与执行顺序注入位置编码</li><li>长时序任务中动作 token 间关系建模与零样本分布偏移下的鲁棒性</li><li>在多种 VLA/WAM 骨干上保持通用性与生成轨迹平滑性</li></ul></dd>
+        <dt>Analyze（问题分析）</dt><dd>材料未说明</dd>
+        <dt>Method（方法）</dt><dd><ul><li>提出 Action-Transport RoPE（AT-RoPE），每一步的编码推进由该步动作决定，而非固定旋转</li><li>用当前含噪动作参数化正交算子，并按执行顺序复合，使两个 token 的前缀变换之差对应其间动作的复合</li><li>在具备旋转注意力的骨干上，引入互补通路，使 query-key 匹配进一步以被比较动作作为条件</li></ul></dd>
+        <dt>Experiments（实验）</dt><dd><ul><li>在四个 VLA 与 WAM 骨干上进行评测，AT-RoPE 在 LIBERO 与 RoboTwin 2.0 上对每个骨干均提升成功率</li><li>在长时序任务上取得一致收益</li><li>在 LIBERO-Pro 与 LIBERO-Plus 上提升零样本鲁棒性</li><li>消融显示有序复合优于无前缀与求和前缀两种替代方案，且使用 AT-RoPE 的 rollout 更平滑</li></ul></dd>
+        <dt>Limitations（局限）</dt><dd><ul><li>材料未说明</li></ul></dd>
+        <dt>与你的研究关系</dt><dd>该工作直接面向具身智能中 VLA/WAM 的动作分块生成，通过动作条件与顺序敏感的位置编码改进动作序列建模，涉及可执行动作生成、长时序任务表现与策略鲁棒性，属于与当前研究主题直接相关的生成式策略方法。</dd>
         <dt>证据与不确定性</dt>
         <dd>
-          <p>输入为摘要与部分正文节选，未包含完整实验表格的具体数值、全部消融细节与作者对局限的完整讨论；真实世界结果仅见部分节选描述，无法据材料核实全部数字与设置。</p>
-          <blockquote><strong>现有位置编码主要按序列位置表示动作 token 关系，忽略了动作引起的运动与执行顺序。：</strong>However, existing positional encodings represent action-token relations primarily by their positions in the sequence, overlooking the motion induced by the actions are taken and in what order.</blockquote>
-          <blockquote><strong>AT-RoPE 每一步由一个动作决定的旋转推进编码，而非固定旋转。：</strong>We propose Action-Transport RoPE (AT-RoPE), which advances the encoding at each step by a rotation determined by the action rather than by a fixed one.</blockquote>
-          <blockquote><strong>各当前带噪动作参数化正交算子并按执行顺序复合，形成 token 前缀变换之差为中间动作复合。：</strong>Each current noisy action parameterizes an orthogonal operator, and these operators are composed in execution order, so that the prefix transformations of two tokens differ by the composition of the actions between them.</blockquote>
-          <blockquote><strong>在四个 VLA 与 WAM 骨干上，AT-RoPE 提升 LIBERO 与 RoboTwin 2.0 成功率并在长时序任务上一致增益。：</strong>Across four VLA and WAM backbones, AT-RoPE improves success on LIBERO and RoboTwin 2.0 for every backbone, with consistent gains on long-horizon tasks, and improves zero-shot robustness on LIBERO-Pro and LIBERO-Plus.</blockquote>
-          <blockquote><strong>消融确认有序复合优于无前缀与求和前缀替代方案，且 rollout 更平滑。：</strong>Ablations confirm that ordered composition outperforms prefix-free and summed-prefix alternatives, and rollouts with AT-RoPE are smoother.</blockquote>
-          <blockquote><strong>第一作者单位包含澳门大学。：</strong>Guanting Ye
-Affiliation:
-University of Macau</blockquote>
-          <blockquote><strong>Ka-Veng Yuen 被标注为通讯作者。：</strong>correspondence:
-Ka-Veng Yuen (
-kvyuen@um.edu.mo
-)
-†</blockquote>
+          <p>仅依据标题与摘要，无法确认具体作者单位、通讯作者、实验数值、任务细节以及摘要所述收益背后的机制解释与局限。</p>
+          <blockquote><strong>论文提出 AT-RoPE，使编码推进由动作决定的旋转产生，而非固定旋转：</strong>We propose Action-Transport RoPE (AT-RoPE), which advances the encoding at each step by a rotation determined by the action rather than by a fixed one.</blockquote>
+          <blockquote><strong>现有位置编码主要按序列位置表示动作 token 关系，忽视动作引发的运动及执行顺序：</strong>existing positional encodings represent action-token relations primarily by their positions in the sequence, overlooking the motion induced by the actions are taken and in what order.</blockquote>
+          <blockquote><strong>AT-RoPE 在四个 VLA 与 WAM 骨干上均在 LIBERO 与 RoboTwin 2.0 提升成功率：</strong>Across four VLA and WAM backbones, AT-RoPE improves success on LIBERO and RoboTwin 2.0 for every backbone, with consistent gains on long-horizon tasks, and improves zero-shot robustness on LIBERO-Pro and LIBERO-Plus.</blockquote>
+          <blockquote><strong>消融显示有序复合优于无前缀与求和前缀替代方案：</strong>Ablations confirm that ordered composition outperforms prefix-free and summed-prefix alternatives, and rollouts with AT-RoPE are smoother.</blockquote>
         </dd>
       </dl>
-      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；读取了全文节选。证据范围不足的内容不应视为全文结论。</p>
+      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；仅依据标题与摘要。证据范围不足的内容不应视为全文结论。</p>
     </details>  </div>
 </article></section>
 </main>
