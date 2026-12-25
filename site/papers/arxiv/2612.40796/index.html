@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ORIGIN-0：拥抱以动作为中心的物理人工智能预训练</title>
+  <style>
+    :root {
+      --ink:#16211b; --muted:#5d6a62; --paper:#f3efe6; --card:#fffdfa;
+      --green:#1f5c42; --green-soft:#e8f0e9; --line:#d8d2c5; --accent:#b44d2f;
+      --shadow:0 16px 42px rgba(34,42,36,.07);
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:16px/1.7 system-ui,-apple-system,"Noto Sans SC",sans-serif; }
+    button,input,select { font:inherit; }
+    button { color:inherit; }
+    a { color:var(--green); }
+    [hidden] { display:none !important; }
+    main { width:min(1440px,94vw); margin:0 auto; padding:34px 0 96px; }
+
+    .page-header { border-bottom:1px solid var(--line); padding-bottom:30px; }
+    .masthead { display:flex; justify-content:space-between; gap:20px; align-items:center; color:var(--muted); font-size:.83rem; letter-spacing:.03em; }
+    .masthead nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 16px; }
+    .masthead nav a { color:var(--muted); text-decoration:none; }
+    .masthead nav a:hover { color:var(--green); text-decoration:underline; }
+    h1 { max-width:1100px; margin:42px 0 20px; font:700 clamp(2.35rem,6vw,5.3rem)/1.04 Georgia,"Noto Serif SC",serif; overflow-wrap:anywhere; }
+    .lede { max-width:920px; color:var(--muted); font-size:1.08rem; }
+    .stats { display:grid; grid-template-columns:repeat(5,minmax(120px,1fr)); gap:12px; margin-top:30px; }
+    .stat { padding:14px 16px; border:1px solid var(--line); background:rgba(255,255,255,.45); }
+    .stat strong { display:block; color:var(--green); font-size:1.6rem; line-height:1.2; }
+
+    .gallery-intro { display:flex; justify-content:space-between; gap:30px; align-items:end; margin:50px 0 20px; }
+    .eyebrow { margin:0 0 5px; color:var(--accent); font-size:.78rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .gallery-intro h2 { margin:0; font:700 clamp(1.8rem,3vw,2.8rem)/1.15 Georgia,"Noto Serif SC",serif; }
+    .gallery-intro > p { max-width:620px; margin:0; color:var(--muted); }
+
+    .portal-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); gap:14px; }
+    .portal-card { min-height:178px; display:flex; flex-direction:column; padding:20px; color:var(--ink); border:1px solid var(--line); background:var(--card); text-decoration:none; box-shadow:var(--shadow); transition:.18s ease; }
+    .portal-card:hover { transform:translateY(-3px); border-color:var(--green); }
+    .portal-card strong { font:700 1.28rem/1.35 Georgia,"Noto Serif SC",serif; }
+    .portal-card p { margin:10px 0 18px; color:var(--muted); font-size:.9rem; }
+    .portal-card span { margin-top:auto; color:var(--green); font-weight:800; font-size:.84rem; }
+    .portal-section { margin-top:58px; padding-top:34px; border-top:1px solid var(--line); }
+    .portal-section h2 { margin:0 0 8px; font:700 2rem/1.2 Georgia,"Noto Serif SC",serif; }
+    .portal-section > p { margin:0 0 20px; color:var(--muted); }
+    .portal-subtitle { margin:28px 0 12px; font-size:1rem; }
+
+    .topic-shelves { display:grid; grid-template-columns:repeat(auto-fit,minmax(185px,1fr)); gap:10px; margin-bottom:18px; }
+    .topic-filter { min-height:96px; padding:14px 16px; text-align:left; border:1px solid var(--line); background:rgba(255,253,250,.7); cursor:pointer; transition:.18s ease; }
+    .topic-filter:hover { transform:translateY(-2px); border-color:var(--green); }
+    .topic-filter[aria-pressed="true"] { color:#fff; border-color:var(--green); background:var(--green); box-shadow:0 8px 18px rgba(31,92,66,.18); }
+    .topic-filter strong { display:block; line-height:1.35; }
+    .topic-filter span { display:block; margin-top:6px; color:var(--muted); font-size:.82rem; }
+    .topic-filter[aria-pressed="true"] span { color:rgba(255,255,255,.78); }
+
+    .explorer-controls { position:sticky; top:0; z-index:20; display:grid; grid-template-columns:minmax(220px,2fr) repeat(4,minmax(125px,1fr)) auto; gap:10px; padding:14px; border:1px solid var(--line); background:rgba(243,239,230,.95); box-shadow:0 10px 25px rgba(34,42,36,.06); backdrop-filter:blur(12px); }
+    .control { display:grid; gap:4px; color:var(--muted); font-size:.76rem; font-weight:700; }
+    .control input,.control select { width:100%; min-height:42px; padding:8px 10px; color:var(--ink); border:1px solid var(--line); border-radius:0; background:var(--card); }
+    .explorer-actions { display:flex; gap:6px; align-items:end; }
+    .explorer-actions button { min-height:42px; padding:8px 12px; border:1px solid var(--line); background:var(--card); cursor:pointer; white-space:nowrap; }
+    .explorer-actions button:hover { border-color:var(--green); color:var(--green); }
+    .explorer-status { display:flex; justify-content:space-between; gap:20px; align-items:center; margin:18px 0 10px; color:var(--muted); }
+    .explorer-status strong { color:var(--green); font-size:1.2rem; }
+    .active-tag { color:var(--green); font-weight:800; }
+    .noscript-notice,.empty-state { padding:20px; border:1px solid var(--line); background:var(--card); }
+
+    .tier-section { margin-top:36px; }
+    .tier-heading { display:flex; justify-content:space-between; align-items:end; gap:20px; margin-bottom:14px; border-bottom:1px solid var(--line); }
+    .tier-heading h2 { margin:0 0 8px; font-size:1.45rem; }
+    .tier-heading p { margin:0 0 8px; color:var(--muted); }
+    .paper-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:18px; align-items:start; }
+
+    .paper-card { min-width:0; overflow:hidden; border:1px solid var(--line); background:var(--card); box-shadow:var(--shadow); }
+    .paper-card__cover { position:relative; height:230px; display:grid; place-items:center; overflow:hidden; border-bottom:1px solid var(--line); background:#f7f7f2; }
+    .paper-card__cover > img { width:100%; height:100%; display:block; object-fit:contain; background:#fff; }
+    .paper-card__cover-caption { position:absolute; left:0; right:0; bottom:0; max-height:58px; overflow:hidden; margin:0; padding:9px 12px; color:#fff; background:linear-gradient(transparent,rgba(12,20,16,.88)); font-size:.76rem; line-height:1.35; }
+    .paper-card__placeholder { width:100%; height:100%; display:flex; flex-direction:column; justify-content:space-between; padding:22px; color:var(--green); background:linear-gradient(145deg,#edf3ed,#faf7ef 62%,#e8eee8); }
+    .paper-card__placeholder span { font-weight:800; }
+    .paper-card__placeholder strong { font:700 1.45rem/1.2 Georgia,serif; overflow-wrap:anywhere; }
+    .paper-card__placeholder small { color:var(--muted); }
+    .paper-card__body { display:flex; flex-direction:column; min-height:520px; padding:22px; }
+    .paper-card--compact .paper-card__body { min-height:285px; }
+    .paper-card__rubric { display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:12px; color:var(--muted); font-size:.74rem; }
+    .paper-card__rubric span { padding:2px 7px; border:1px solid var(--line); }
+    .paper-card__rubric .topic-badge { color:var(--green); border-color:var(--green); font-weight:800; }
+    .paper-card h3 { margin:0 0 8px; font-size:1.3rem; line-height:1.38; }
+    .paper-card h3 a { color:var(--ink); text-decoration:none; }
+    .paper-card h3 a:hover { color:var(--green); text-decoration:underline; }
+    .original-title { display:-webkit-box; overflow:hidden; margin:0 0 8px; color:var(--muted); font:italic .88rem/1.45 Georgia,serif; -webkit-box-orient:vertical; -webkit-line-clamp:2; }
+    .authors { overflow:hidden; margin:0 0 18px; color:var(--muted); font-size:.82rem; text-overflow:ellipsis; white-space:nowrap; }
+    .paper-card__takeaway { padding:14px; border-left:3px solid var(--green); background:var(--green-soft); }
+    .paper-card__takeaway p { margin:0; }
+    .paper-card__takeaway p:last-child { display:-webkit-box; overflow:hidden; -webkit-box-orient:vertical; -webkit-line-clamp:4; }
+    .field-label { margin-bottom:4px !important; color:var(--green); font-size:.75rem; font-weight:800; letter-spacing:.08em; }
+    .paper-card__recommendation { display:-webkit-box; overflow:hidden; margin:14px 0; color:var(--muted); font-size:.9rem; -webkit-box-orient:vertical; -webkit-line-clamp:3; }
+    .paper-card__recommendation strong { color:var(--ink); }
+    .paper-tags { display:flex; flex-wrap:wrap; gap:6px; margin:0 0 16px; padding:0; list-style:none; }
+    .paper-tags a { display:block; padding:3px 8px; color:var(--green); background:#edf3ed; font-size:.75rem; text-decoration:none; }
+    .paper-tags a:hover { text-decoration:underline; }
+
+    .paper-details { margin-top:auto; border-top:1px solid var(--line); }
+    .paper-details summary { display:flex; justify-content:space-between; gap:12px; align-items:center; padding:14px 0 0; color:var(--green); font-weight:800; cursor:pointer; list-style:none; }
+    .paper-details summary::-webkit-details-marker { display:none; }
+    .summary-close { display:none; }
+    .paper-details[open] .summary-open { display:none; }
+    .paper-details[open] .summary-close { display:inline; }
+    .paper-details[open] .summary-arrow { transform:rotate(180deg); }
+    .summary-arrow { transition:transform .2s ease; }
+    .paper-details__meta { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 18px; margin:22px 0; padding:16px; background:#f6f3ec; font-size:.9rem; }
+    .paper-details__meta p { margin:0; }
+    .paper-links { display:flex; flex-wrap:wrap; gap:14px; }
+    .research-note { display:grid; grid-template-columns:minmax(150px,210px) minmax(0,1fr); gap:10px 20px; margin:22px 0 0; }
+    .research-note dt { color:var(--muted); font-weight:800; }
+    .research-note dd { min-width:0; margin:0; }
+    .research-note ul { margin:0; padding-left:1.25rem; }
+    blockquote { margin:10px 0; padding:10px 14px; border-left:3px solid var(--green); background:#f2f5ef; }
+    .paper-figures { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr)); gap:14px; margin:22px 0 8px; }
+    .paper-figure { margin:0; border:1px solid var(--line); background:#f7f7f2; }
+    .paper-figure__media { min-height:180px; display:grid; place-items:center; background:#fff; overflow:hidden; }
+    .paper-figure img { display:block; width:100%; max-height:480px; object-fit:contain; }
+    .paper-figure figcaption { padding:11px 13px; color:var(--muted); font-size:.84rem; line-height:1.5; }
+    .figure-source { display:block; margin-top:5px; font-size:.8rem; }
+    .figure-error { padding:26px; color:var(--muted); text-align:center; }
+    .copyright,.analysis-scope { color:var(--muted); font-size:.78rem; }
+    .analysis-scope { margin-top:22px; padding-top:12px; border-top:1px solid var(--line); }
+    .detail-layout { margin-top:42px; }
+    .detail-layout .paper-card { width:min(1120px,100%); margin:0 auto; }
+    .detail-layout .paper-card__cover { height:min(520px,55vw); }
+    .detail-layout .paper-card__body { min-height:0; padding:clamp(24px,4vw,44px); }
+
+    .paper-card:has(.paper-details[open]) { grid-column:1/-1; }
+    .paper-card:has(.paper-details[open]) .paper-card__cover { display:none; }
+    .paper-card:has(.paper-details[open]) .paper-card__body { width:min(1120px,100%); min-height:0; margin:0 auto; padding:clamp(24px,4vw,44px); }
+    .paper-card:has(.paper-details[open]) .paper-card__takeaway p:last-child,
+    .paper-card:has(.paper-details[open]) .paper-card__recommendation { display:block; overflow:visible; }
+
+    @media (max-width:1100px) {
+      .stats { grid-template-columns:repeat(3,1fr); }
+      .explorer-controls { grid-template-columns:repeat(3,1fr); }
+      .control--query { grid-column:span 2; }
+    }
+    @media (max-width:760px) {
+      main { width:min(94vw,680px); padding-top:24px; }
+      .masthead,.gallery-intro,.explorer-status { align-items:flex-start; flex-direction:column; }
+      .masthead nav { justify-content:flex-start; }
+      h1 { margin-top:28px; font-size:clamp(1.85rem,9vw,2.5rem); }
+      .stats { grid-template-columns:repeat(2,1fr); }
+      .topic-shelves { display:flex; overflow-x:auto; padding-bottom:6px; scroll-snap-type:x proximity; }
+      .topic-filter { min-width:190px; scroll-snap-align:start; }
+      .explorer-controls { position:static; grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .control--query,.explorer-actions { grid-column:1/-1; }
+      .explorer-actions { flex-wrap:wrap; }
+      .paper-details__meta,.research-note { grid-template-columns:1fr; }
+      .research-note dt { margin-top:10px; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header class="page-header">
+    <div class="masthead">
+      <span>AUTO RESEARCH DAILY · 2026-12-26 01:24</span>
+      <nav aria-label="站点导航">
+        <a href="https://lusunn111.github.io/auto-research-daily/">今日</a><a href="https://lusunn111.github.io/auto-research-daily/daily/">每日日报</a>
+        <a href="https://lusunn111.github.io/auto-research-daily/library/">长期论文库</a><a href="https://lusunn111.github.io/auto-research-daily/topics/">主题</a>
+        <a href="https://lusunn111.github.io/auto-research-daily/tags/">标签</a><a href="https://lusunn111.github.io/auto-research-daily/archive/">发表归档</a>
+        <a href="https://lusunn111.github.io/auto-research-daily/search/">搜索</a><a href="https://lusunn111.github.io/auto-research-daily/feed.xml">订阅</a>
+      </nav>
+    </div>
+    <h1>ORIGIN-0：拥抱以动作为中心的物理人工智能预训练</h1>
+<p class="lede">ORIGIN-0: Embracing Action-Centric Physical AI Pretraining</p>  </header>
+
+  <section class="detail-layout" aria-label="论文完整解读"><article
+  class="paper-card"
+  data-paper-card
+  data-paper-id="arxiv:2612.40796:v1"
+  data-topic="wam"
+>
+<div class="paper-card__cover">
+      <img
+        src="https://lusunn111.github.io/auto-research-daily/figures/arxiv/2612.40796/v1/fig1-panel1.png"
+        alt="Figure 1：Intuitive breakdown of the RAW training objective. (a) Action Reconstruction ( ℒ action \mathcal{L}_{\mathrm{action}} ): Conditioned on the current latent state 𝐬 t \mathbf{s}_{t} and the posterior latent action 𝐚 t = g ψ ​ ( 𝐬 t , 𝐬 t + 1 ) \mathbf{a}_{t}=g_{\psi}(\mathbf{s}_{t},\mathbf{s}_{t+1}) , the action decoder grounds unified latent representations into executable physical control 𝐮 ^ t \hat{\mathbf{u}}_{t} matched against ground-truth actions 𝐮 t \mathbf{u}_{t} . (b) Latent State Prediction ( ℒ dynamics \mathcal{L}_{\mathrm{dynamics}} ): Given 𝐬 t \mathbf{s}_{t} and the posterior latent action 𝐚 t \mathbf{a}_{t} from g ψ g_{\psi} , the forward dynamics module predicts the next latent state 𝐬 ^ t + 1 \hat{\mathbf{s}}_{t+1} and aligns it with the stop-gradient target 𝐬 t + 1 \mathbf{s}_{t+1} purely in latent space. (c) Latent Action Prediction ( ℒ policy \mathcal{L}_{\mathrm{policy}} ): The latent action prior learns to predict 𝐚 ^ t \hat{\mathbf{a}}_{t} from 𝐬 t \mathbf{s}_{t} alone, distilling hindsight behavior extracted by the inverse dynamics encoder (stop-gradient 𝐚 t \mathbf{a}_{t} ) into deployable foresight. Crucially, while ℒ action \mathcal{L}_{\mathrm{action}} is supervised only on action-labeled trajectories, both ℒ dynamics \mathcal{L}_{\mathrm{dynamics}} and ℒ policy \mathcal{L}_{\mathrm{policy}} scale across all physical interaction corpora—including large-scale action-free videos. RAW also supports learning from failure experience by disabling ℒ policy \mathcal{L}_{\mathrm{policy}} while leveraging the remaining terms to ground the inverse dynamics and anticipate the outcomes of negative behavior."
+        loading="lazy"
+        decoding="async"
+        referrerpolicy="no-referrer"
+        data-paper-figure
+        data-original-url="https://arxiv.org/html/2612.40796v1/objective.png"
+      >
+      <div class="figure-error" hidden data-figure-error>论文图暂时无法加载，可从原文查看。</div>
+      <p class="paper-card__cover-caption"><strong>Figure 1</strong> Intuitive breakdown of the RAW training objective. (a) Action Reconstruction ( ℒ action \mathcal{L}_{\mathrm{action}} ): Conditioned on the current latent state 𝐬 t \mathbf{s}_{t} and the posterior latent action 𝐚 t = g ψ ​ ( 𝐬 t , 𝐬 t + 1 ) \mathbf{a}_{t}=g_{\psi}(\mathbf{s}_{t},\mathbf{s}_{t+1}) , the action decoder grounds unified latent representations into executable physical control 𝐮 ^ t \hat{\mathbf{u}}_{t} matched against ground-truth actions 𝐮 t \mathbf{u}_{t} . (b) Latent State Prediction ( ℒ dynamics \mathcal{L}_{\mathrm{dynamics}} ): Given 𝐬 t \mathbf{s}_{t} and the posterior latent action 𝐚 t \mathbf{a}_{t} from g ψ g_{\psi} , the forward dynamics module predicts the next latent state 𝐬 ^ t + 1 \hat{\mathbf{s}}_{t+1} and aligns it with the stop-gradient target 𝐬 t + 1 \mathbf{s}_{t+1} purely in latent space. (c) Latent Action Prediction ( ℒ policy \mathcal{L}_{\mathrm{policy}} ): The latent action prior learns to predict 𝐚 ^ t \hat{\mathbf{a}}_{t} from 𝐬 t \mathbf{s}_{t} alone, distilling hindsight behavior extracted by the inverse dynamics encoder (stop-gradient 𝐚 t \mathbf{a}_{t} ) into deployable foresight. Crucially, while ℒ action \mathcal{L}_{\mathrm{action}} is supervised only on action-labeled trajectories, both ℒ dynamics \mathcal{L}_{\mathrm{dynamics}} and ℒ policy \mathcal{L}_{\mathrm{policy}} scale across all physical interaction corpora—including large-scale action-free videos. RAW also supports learning from failure experience by disabling ℒ policy \mathcal{L}_{\mathrm{policy}} while leveraging the remaining terms to ground the inverse dynamics and anticipate the outcomes of negative behavior.</p>
+  </div>
+  <div class="paper-card__body">
+    <div class="paper-card__rubric">
+      <span class="topic-badge">世界动作模型（WAM）</span>
+      <span>全文级</span>
+      <span>相关性 9/10</span>
+      <span>v1</span>
+    </div>
+
+    <h3><a href="https://lusunn111.github.io/auto-research-daily/papers/arxiv/2612.40796/">ORIGIN-0：拥抱以动作为中心的物理人工智能预训练</a></h3>
+    <p class="original-title" lang="en">ORIGIN-0: Embracing Action-Centric Physical AI Pretraining</p>
+    <p class="authors">Zikang Zhou · Chantong Wang · Hongxin Chen · Liang Zhong · Yangxin Wu · Yiming Wan · Bin Zhang · Ruixiang Sun · Yi Sun · Kai Liang · Ruoyu Chen · Hua Hu · Xingtai Gui · Chuangrong Chen · Jianming Li · Hao Sun · Haokun Wang · Linjunhao Xiao · Lu Zhang · Wei Zhang · Zhaoyuan Zou · Zichao Guo · Peiliang Li · Xiaozhi Chen</p>
+
+<div class="paper-card__takeaway">
+      <p class="field-label">核心洞察</p>
+      <p>在物理交互序列上进行自监督的下一潜变量预测，同时只解码动作、不生成像素，可以让表示学习、世界建模和策略预训练在同一个潜空间目标下统一起来，这种范式被称为 Representation-Action-World（RAW）学习。这一目标需要一个物理原生架构：它要能在潜空间中直接建模空间、时间与动作，而不是受数字人工智能抽象方式的限制。</p>
+    </div>
+    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>这是非玩具、多领域的物理人工智能预训练范式与基础模型的系统研究，明确讨论了动作生成目标、潜空间世界建模、长时域预测误差如何随预测时域变化，以及跨具身架构设计。它为研究可执行动作生成、长时序预测、模型规模与真实机器人评测提供了可以借鉴的目标函数、架构与消融设计。</p>
+    <ul class="paper-tags" aria-label="研究标签">
+      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/action-prediction/" data-tag-filter="action-prediction">动作预测</a></li>
+      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/evaluation/" data-tag-filter="evaluation">评测与可靠性</a></li>
+      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/generalist-robotics/" data-tag-filter="generalist-robotics">通用机器人</a></li>
+      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/navigation/" data-tag-filter="navigation">具身导航</a></li>
+      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/physical-ai/" data-tag-filter="physical-ai">物理智能</a></li>
+    </ul>
+
+<details class="paper-details" open>
+      <summary>
+        <span class="summary-open">展开完整解读</span>
+        <span class="summary-close">收起完整解读</span>
+        <span aria-hidden="true" class="summary-arrow">↓</span>
+      </summary>
+
+      <div class="paper-details__meta">
+        <p><strong>模型细分主题：</strong>以动作为中心的物理人工智能预训练：统一表示学习、世界建模与策略预训练的基础模型</p>
+        <p><strong>模型原始标签：</strong>具身智能、物理人工智能、世界模型、动作预测、联合嵌入预测架构、跨具身、潜空间预测、基础模型、动作块生成、多模态预训练</p>
+        <p><strong>第一单位：</strong>证据未提供</p>
+        <p><strong>通讯作者：</strong>证据未提供</p>
+        <p><strong>首次上传：</strong>2026-12</p>
+        <p class="paper-links">
+          <a href="https://arxiv.org/abs/2612.40796">arXiv 摘要 ↗</a>
+<a href="https://arxiv.org/pdf/2612.40796">PDF ↗</a><a href="https://arxiv.org/html/2612.40796v1">官方 HTML ↗</a>        </p>
+      </div>
+
+      <div class="paper-figures">
+        <figure class="paper-figure">
+          <div class="paper-figure__media">
+            <img
+              src="https://lusunn111.github.io/auto-research-daily/figures/arxiv/2612.40796/v1/fig1-panel1.png"
+              alt="Figure 1：Intuitive breakdown of the RAW training objective. (a) Action Reconstruction ( ℒ action \mathcal{L}_{\mathrm{action}} ): Conditioned on the current latent state 𝐬 t \mathbf{s}_{t} and the posterior latent action 𝐚 t = g ψ ​ ( 𝐬 t , 𝐬 t + 1 ) \mathbf{a}_{t}=g_{\psi}(\mathbf{s}_{t},\mathbf{s}_{t+1}) , the action decoder grounds unified latent representations into executable physical control 𝐮 ^ t \hat{\mathbf{u}}_{t} matched against ground-truth actions 𝐮 t \mathbf{u}_{t} . (b) Latent State Prediction ( ℒ dynamics \mathcal{L}_{\mathrm{dynamics}} ): Given 𝐬 t \mathbf{s}_{t} and the posterior latent action 𝐚 t \mathbf{a}_{t} from g ψ g_{\psi} , the forward dynamics module predicts the next latent state 𝐬 ^ t + 1 \hat{\mathbf{s}}_{t+1} and aligns it with the stop-gradient target 𝐬 t + 1 \mathbf{s}_{t+1} purely in latent space. (c) Latent Action Prediction ( ℒ policy \mathcal{L}_{\mathrm{policy}} ): The latent action prior learns to predict 𝐚 ^ t \hat{\mathbf{a}}_{t} from 𝐬 t \mathbf{s}_{t} alone, distilling hindsight behavior extracted by the inverse dynamics encoder (stop-gradient 𝐚 t \mathbf{a}_{t} ) into deployable foresight. Crucially, while ℒ action \mathcal{L}_{\mathrm{action}} is supervised only on action-labeled trajectories, both ℒ dynamics \mathcal{L}_{\mathrm{dynamics}} and ℒ policy \mathcal{L}_{\mathrm{policy}} scale across all physical interaction corpora—including large-scale action-free videos. RAW also supports learning from failure experience by disabling ℒ policy \mathcal{L}_{\mathrm{policy}} while leveraging the remaining terms to ground the inverse dynamics and anticipate the outcomes of negative behavior."
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-paper-figure
+              data-original-url="https://arxiv.org/html/2612.40796v1/objective.png"
+            >
+            <div class="figure-error" hidden data-figure-error>该论文图暂时无法加载，可从原文查看。</div>
+          </div>
+          <figcaption>
+            <strong>Figure 1.</strong> Intuitive breakdown of the RAW training objective. (a) Action Reconstruction ( ℒ action \mathcal{L}_{\mathrm{action}} ): Conditioned on the current latent state 𝐬 t \mathbf{s}_{t} and the posterior latent action 𝐚 t = g ψ ​ ( 𝐬 t , 𝐬 t + 1 ) \mathbf{a}_{t}=g_{\psi}(\mathbf{s}_{t},\mathbf{s}_{t+1}) , the action decoder grounds unified latent representations into executable physical control 𝐮 ^ t \hat{\mathbf{u}}_{t} matched against ground-truth actions 𝐮 t \mathbf{u}_{t} . (b) Latent State Prediction ( ℒ dynamics \mathcal{L}_{\mathrm{dynamics}} ): Given 𝐬 t \mathbf{s}_{t} and the posterior latent action 𝐚 t \mathbf{a}_{t} from g ψ g_{\psi} , the forward dynamics module predicts the next latent state 𝐬 ^ t + 1 \hat{\mathbf{s}}_{t+1} and aligns it with the stop-gradient target 𝐬 t + 1 \mathbf{s}_{t+1} purely in latent space. (c) Latent Action Prediction ( ℒ policy \mathcal{L}_{\mathrm{policy}} ): The latent action prior learns to predict 𝐚 ^ t \hat{\mathbf{a}}_{t} from 𝐬 t \mathbf{s}_{t} alone, distilling hindsight behavior extracted by the inverse dynamics encoder (stop-gradient 𝐚 t \mathbf{a}_{t} ) into deployable foresight. Crucially, while ℒ action \mathcal{L}_{\mathrm{action}} is supervised only on action-labeled trajectories, both ℒ dynamics \mathcal{L}_{\mathrm{dynamics}} and ℒ policy \mathcal{L}_{\mathrm{policy}} scale across all physical interaction corpora—including large-scale action-free videos. RAW also supports learning from failure experience by disabling ℒ policy \mathcal{L}_{\mathrm{policy}} while leveraging the remaining terms to ground the inverse dynamics and anticipate the outcomes of negative behavior.
+            <a class="figure-source" href="https://arxiv.org/html/2612.40796v1#S3.F1">来源：论文官方 arXiv HTML ↗</a>
+          </figcaption>
+        </figure>
+        <figure class="paper-figure">
+          <div class="paper-figure__media">
+            <img
+              src="https://lusunn111.github.io/auto-research-daily/figures/arxiv/2612.40796/v1/fig2-panel1.png"
+              alt="Figure 2：Overview of the ORIGIN-0 architecture. Multimodal observations (video, proprioception, language, goal points, and navigation maps) are fused by the ViT-free World Transformer into unified latent state tokens 𝐬 t \mathbf{s}_{t} , while the generalist action interface decodes physical action chunks across diverse embodiments. (a) Training: given consecutive latent states ( 𝐬 t , 𝐬 t + 1 ) (\mathbf{s}_{t},\mathbf{s}_{t+1}) , the inverse dynamics encoder g ψ ​ ( 𝐬 t , 𝐬 t + 1 ) g_{\psi}(\mathbf{s}_{t},\mathbf{s}_{t+1}) infers a posterior latent action 𝐚 t \mathbf{a}_{t} , which conditions both the generalist action interface for physical action decoding and the forward dynamics predictor p θ ​ ( 𝐬 t + 1 ∣ 𝐬 t , 𝐚 t ) p_{\theta}(\mathbf{s}_{t+1}\mid\mathbf{s}_{t},\mathbf{a}_{t}) to predict the next latent state 𝐬 ^ t + 1 \hat{\mathbf{s}}_{t+1} . In parallel, the latent action prior p θ ​ ( 𝐚 t ∣ 𝐬 t ) p_{\theta}(\mathbf{a}_{t}\mid\mathbf{s}_{t}) predicts 𝐚 ^ t \hat{\mathbf{a}}_{t} from 𝐬 t \mathbf{s}_{t} alone to distill the posterior. (b) Inference: the inverse dynamics module is discarded at deployment. For single-chunk control ( solid arrows ), the latent action prior generates 𝐚 ^ t \hat{\mathbf{a}}_{t} from 𝐬 t \mathbf{s}_{t} , and the generalist action interface decodes physical actions directly. For multi-chunk planning ( dashed arrows ), the forward dynamics and the latent action predictor roll out future latent states 𝐬 ^ t + 1 \hat{\mathbf{s}}_{t+1} and latent actions 𝐚 ^ t \hat{\mathbf{a}}_{t} autoregressively in latent space without pixel-level rendering."
+              loading="lazy"
+              decoding="async"
+              referrerpolicy="no-referrer"
+              data-paper-figure
+              data-original-url="https://arxiv.org/html/2612.40796v1/architecture.png"
+            >
+            <div class="figure-error" hidden data-figure-error>该论文图暂时无法加载，可从原文查看。</div>
+          </div>
+          <figcaption>
+            <strong>Figure 2.</strong> Overview of the ORIGIN-0 architecture. Multimodal observations (video, proprioception, language, goal points, and navigation maps) are fused by the ViT-free World Transformer into unified latent state tokens 𝐬 t \mathbf{s}_{t} , while the generalist action interface decodes physical action chunks across diverse embodiments. (a) Training: given consecutive latent states ( 𝐬 t , 𝐬 t + 1 ) (\mathbf{s}_{t},\mathbf{s}_{t+1}) , the inverse dynamics encoder g ψ ​ ( 𝐬 t , 𝐬 t + 1 ) g_{\psi}(\mathbf{s}_{t},\mathbf{s}_{t+1}) infers a posterior latent action 𝐚 t \mathbf{a}_{t} , which conditions both the generalist action interface for physical action decoding and the forward dynamics predictor p θ ​ ( 𝐬 t + 1 ∣ 𝐬 t , 𝐚 t ) p_{\theta}(\mathbf{s}_{t+1}\mid\mathbf{s}_{t},\mathbf{a}_{t}) to predict the next latent state 𝐬 ^ t + 1 \hat{\mathbf{s}}_{t+1} . In parallel, the latent action prior p θ ​ ( 𝐚 t ∣ 𝐬 t ) p_{\theta}(\mathbf{a}_{t}\mid\mathbf{s}_{t}) predicts 𝐚 ^ t \hat{\mathbf{a}}_{t} from 𝐬 t \mathbf{s}_{t} alone to distill the posterior. (b) Inference: the inverse dynamics module is discarded at deployment. For single-chunk control ( solid arrows ), the latent action prior generates 𝐚 ^ t \hat{\mathbf{a}}_{t} from 𝐬 t \mathbf{s}_{t} , and the generalist action interface decodes physical actions directly. For multi-chunk planning ( dashed arrows ), the forward dynamics and the latent action predictor roll out future latent states 𝐬 ^ t + 1 \hat{\mathbf{s}}_{t+1} and latent actions 𝐚 ^ t \hat{\mathbf{a}}_{t} autoregressively in latent space without pixel-level rendering.
+            <a class="figure-source" href="https://arxiv.org/html/2612.40796v1#S4.F2">来源：论文官方 arXiv HTML ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="copyright">图片来自论文官方 arXiv 页面，仅用于论文导航与学术阅读；版权归论文作者或相关权利人所有。</p>
+
+      <dl class="research-note">
+        <dt>Setting（研究设定）</dt><dd>在一个统一的预训练框架中，使用涵盖驾驶、操作、导航和第一人称视角的28,000小时多域数据（包括遥操作、互联网视频与仿真），从零开始端到端预训练一个1B参数的模型，使其能够跨任务、跨具身迁移到自动驾驶与具身任务；不需要像素生成，也没有进行知识蒸馏。</dd>
+        <dt>Motivation（研究动机）</dt><dd>当前物理智能的研究路线在视觉-语言-动作模型、世界-动作模型和动作条件下的世界模型之间彼此割裂，而且通常是在继承的开源基础模型之上再加一个动作头。核心问题是，什么样的学习目标和模型架构才能使物理人工智能的规模扩展成为可能；语言中心的下一个token预测之所以能支撑多模态大模型，那么以动作为中心的学习是否也能为物理智能提供同样的基础性原理。</dd>
+        <dt>Insight（核心洞察）</dt><dd>在物理交互序列上进行自监督的下一潜变量预测，同时只解码动作、不生成像素，可以让表示学习、世界建模和策略预训练在同一个潜空间目标下统一起来，这种范式被称为 Representation-Action-World（RAW）学习。这一目标需要一个物理原生架构：它要能在潜空间中直接建模空间、时间与动作，而不是受数字人工智能抽象方式的限制。</dd>
+        <dt>Challenge（技术挑战）</dt><dd><ul><li>以语言为中心的预训练目标并没有为动作条件下的物理动力学建立学习目标。</li><li>视频生成目标会把大量模型容量花在与动作无关的外观细节上。</li><li>真实物理智能系统需要处理高分辨率、多视角的视频流，这些视频流的帧率、传感器布局和具身形式各不相同，而朴素架构只适配固定的相机配置或特定的动作空间。</li><li>固定窗口模型缺少处理长时序历史与长预测时域所需的灵活性。</li><li>跨具身预训练需要在任意维度和可变长度的动作块上进行建模。</li></ul></dd>
+        <dt>Analyze（问题分析）</dt><dd>作者通过概念对比表，把 RAW 与 VLA、WAM、JEPA-AC 在学习目标、是否生成像素、表示学习、世界建模、动作条件、动作原生、无动作视频训练、直接策略执行、轨迹展开与跨具身等方面逐项对照。论文还通过消融训练目标的实验，分析了条件设定（detach）与端到端策略损失等设计对动作重建和潜变量预测的影响；这些分析在相同架构和训练预算下进行，用来区分各个损失项的作用。</dd>
+        <dt>Method（方法）</dt><dd><ul><li>提出 Representation-Action-World（RAW）学习范式：对物理交互序列做自监督的下一潜变量预测，只解码动作、不生成像素，并在潜空间中统一表示学习、世界建模与策略预训练。</li><li>提出 World Transformer（WoT）骨架：采用空间–时间–动作结构，可对任意传感器配置进行原生4D建模；采用无ViT的多模态潜空间融合，以支持可扩展的token处理；并支持任意维度、可变长度的动作块生成，以适配异构机器人具身。</li><li>由此构建 ORIGIN-0：从零开始、单阶段、在完全端到端的模式下进行预训练，不做知识蒸馏。</li><li>建立通用数据协议与处理流程，统一28,000小时的驾驶、操作、导航和第一人称视角数据，用于联合预训练。</li><li>多目标训练：同一个批次中的观测窗口可以带有不同的动作标签；动作解码器分别查询每个目标，并在同一时间区间内共享潜状态与潜动作；不同具身和关节配置用共享的目标嵌入来区分。</li><li>动作重建损失会屏蔽无效坐标，并让每个带标签窗口具有相同权重；没有动作标签的窗口只参与潜状态与潜动作预测。</li><li>在驾驶场景中，模型用潜空间想象进行多块轨迹解码，并自回归地生成动作块，再把它们组合成轨迹。</li></ul></dd>
+        <dt>Experiments（实验）</dt><dd><ul><li>在 WOD-E2E 测试集上，ORIGIN-0 的整体 RFS 为8.22，在 spotlight 场景中为7.50，超过包括2025挑战赛冠军 Poutine 在内的对比模型；它还取得了相对人类偏好轨迹更低的预测误差，这一比较在开环测试中完成。</li><li>为了验证前向动力学模块预测的潜状态是否有信息量，作者比较了以下两种结果：一种是从潜空间展开中解码出多个动作块，另一种是把初始状态预测出的动作块重复十次。结果显示，随着预测时域变长，前者误差的下降幅度持续增大：1秒时平均位置误差降低0.10米，3秒时降低1.30米；到5秒时，端点误差从8.19米降到5.27米，降幅为35.7%。</li><li>AlpaSim 闭环节点端到端驾驶评测：使用官方441个场景的验证划分，让每个场景以10Hz的物理分辨率执行20秒；后训练数据不包含来自 AlpaSim 的驾驶场景，因此评估为零样本设定；只微调动作解码器；模型按1Hz进行重规划。</li><li>文中报告了模型在 LIBERO-Plus 上进行单臂操作时的分布外鲁棒性评测；在 RoboTwin 2.0 上针对相机参数输入做了消融实验，并在42个任务上评估了使用长时记忆条件的策略。</li><li>训练目标消融（前100k步、50个检查点中位数）：与 Full RAW 相比，设成 detach 动力学的输入后，操纵任务的 ADE 5秒为8.260（+1.64%），零样本驾驶的 ADE 5秒为7.043（+9.61%）；采用端到端策略后，对应为8.259（+1.63%）和6.640（+3.33%）；把解码器输入 detach 后，对应为10.406（+28.05%）和15.769（+145.39%）。</li></ul></dd>
+        <dt>Limitations（局限）</dt><dd><ul><li>材料未说明</li></ul></dd>
+        <dt>与你的研究关系</dt><dd>该工作直接面向当前研究主题：其中的动作中心预训练目标与具有动作生成能力的策略，都与世界模型和世界动作模型相关；同时涉及长时序的潜空间预测，以及跨具身、实时使用的动作块生成；它也是一个关于从零开始端到端预训练和系统级模型规模（1B）方面的系统与优化实践。</dd>
+        <dt>证据与不确定性</dt>
+        <dd>
+          <p>所给输入是摘要与全文节选，并非完整论文；作者单位、通讯作者信息缺失；部分实验数字与设定来自节选片段，未提供的细节（如完整局限、完整指标表、全部消融）无法判断。评分基于该预训练范式与当前生态主题的高度重合。</p>
+          <blockquote><strong>论文提出以动作为中心的学习作为物理智能的可扩展学习原则。：</strong>this research explores the same rationale for physical intelligence, i.e., action-centric learning.</blockquote>
+          <blockquote><strong>只解码动作、不生成像素的下一潜变量预测在潜空间中统一了表示学习、世界建模与策略预训练。：</strong>Through self-supervised next-latent prediction over physical interaction sequences while decoding actions alone without pixel generation, a self-contained objective unifies representation learning, world modeling, and policy pretraining in latent space</blockquote>
+          <blockquote><strong>论文提出 World Transformer 作为空间–时间–动作骨架，支持原生4D建模、无ViT的多模态潜空间融合以及可变长度动作块生成。：</strong>We introduce World Transformer (WoT), a space-time-action backbone featuring native 4D modeling across arbitrary sensors, ViT-free multimodal latent fusion towards scalable encoding, and arbitrary-dimensional, variable-length action chunk generation for heterogeneous embodiments.</blockquote>
+          <blockquote><strong>ORIGIN-0 以 1B 参数规模从零端到端预训练，并以 28,000 小时多域数据支撑。：</strong>powered by a universal data engine unifying 28,000 hours of driving, manipulation, navigation, and egocentric data</blockquote>
+          <blockquote><strong>论文声称这是首个在非玩具、多领域物理智能基准上达到前沿性能的端到端JEPA模型。：</strong>it is the first end-to-end Joint-Embedding Predictive Architecture (JEPA) to achieve frontier performance on non-toy, multi-domain Physical AI benchmarks</blockquote>
+        </dd>
+      </dl>
+      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；读取了全文节选。证据范围不足的内容不应视为全文结论。</p>
+    </details>  </div>
+</article></section>
+</main>
+<script>
+(() => {
+  const explorer = document.querySelector('[data-explorer]');
+  if (!explorer) return;
+  const source = explorer.querySelector('[data-paper-json]');
+  let records = [];
+  try { records = JSON.parse(source?.textContent || '[]'); } catch { return; }
+  const byId = new Map(records.map((record) => [record.id, record]));
+  const validTopics = new Set(records.map((record) => record.topic));
+  const validTags = new Set(records.flatMap((record) => record.tags || []));
+  const validTiers = new Set(['deep_read', 'browse', 'explore']);
+  const validScopes = new Set(['full_text', 'abstract']);
+  const validFigures = new Set(['yes', 'no']);
+  const validScores = new Set([0, 8, 9]);
+  const form = explorer.querySelector('[data-filter-form]');
+  const queryInput = explorer.querySelector('[data-filter-query]');
+  const tierInput = explorer.querySelector('[data-filter-tier]');
+  const scopeInput = explorer.querySelector('[data-filter-scope]');
+  const scoreInput = explorer.querySelector('[data-filter-score]');
+  const figureInput = explorer.querySelector('[data-filter-figure]');
+  const topicButtons = [...explorer.querySelectorAll('[data-topic-choice]')];
+  const normalize = (value) => value.normalize('NFKC').toLocaleLowerCase('zh-CN').replace(/\s+/gu, ' ').trim();
+  let state = { query:'', topic:'', tag:'', tier:'', scope:'', score:0, figure:'' };
+
+  const canonicalState = (candidate) => ({
+    query: candidate.query.trim().length <= 200 ? candidate.query.trim() : '',
+    topic: validTopics.has(candidate.topic) ? candidate.topic : '',
+    tag: validTags.has(candidate.tag) ? candidate.tag : '',
+    tier: validTiers.has(candidate.tier) ? candidate.tier : '',
+    scope: validScopes.has(candidate.scope) ? candidate.scope : '',
+    score: validScores.has(Number(candidate.score)) ? Number(candidate.score) : 0,
+    figure: validFigures.has(candidate.figure) ? candidate.figure : '',
+  });
+  const readUrl = () => {
+    const params = new URLSearchParams(location.search);
+    return canonicalState({ query:params.get('q') || '', topic:params.get('topic') || '', tag:params.get('tag') || '', tier:params.get('tier') || '', scope:params.get('scope') || '', score:params.get('score') || 0, figure:params.get('figure') || '' });
+  };
+  const writeUrl = () => {
+    const params = new URLSearchParams();
+    if (state.query) params.set('q', state.query);
+    if (state.topic) params.set('topic', state.topic);
+    if (state.tag) params.set('tag', state.tag);
+    if (state.tier) params.set('tier', state.tier);
+    if (state.scope) params.set('scope', state.scope);
+    if (state.score) params.set('score', String(state.score));
+    if (state.figure) params.set('figure', state.figure);
+    const query = params.toString();
+    history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+  };
+  const syncControls = () => {
+    queryInput.value = state.query; tierInput.value = state.tier; scopeInput.value = state.scope;
+    scoreInput.value = String(state.score); figureInput.value = state.figure;
+    topicButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.topicChoice === state.topic)));
+    const activeTag = explorer.querySelector('[data-active-tag]');
+    if (activeTag) {
+      const label = explorer.querySelector(`[data-tag-filter="${CSS.escape(state.tag)}"]`)?.textContent?.trim();
+      activeTag.textContent = state.tag ? `· 标签：${label || state.tag}` : '';
+    }
+  };
+  const render = () => {
+    state = canonicalState(state);
+    const query = normalize(state.query);
+    let visibleCount = 0;
+    explorer.querySelectorAll('[data-paper-card]').forEach((card) => {
+      const record = byId.get(card.dataset.paperId);
+      const visible = Boolean(record) && (!query || normalize(record.searchText).includes(query)) && (!state.topic || record.topic === state.topic) && (!state.tag || record.tags.includes(state.tag)) && (!state.tier || record.tier === state.tier) && (!state.scope || record.scope === state.scope) && record.score >= state.score && (!state.figure || (record.hasFigure ? 'yes' : 'no') === state.figure);
+      card.hidden = !visible;
+      if (visible) visibleCount += 1;
+    });
+    explorer.querySelectorAll('[data-tier-section]').forEach((section) => {
+      const count = [...section.querySelectorAll('[data-paper-card]')].filter((card) => !card.hidden).length;
+      section.hidden = count === 0;
+      const counter = section.querySelector('[data-tier-count]');
+      if (counter) counter.textContent = String(count);
+    });
+    explorer.querySelector('[data-result-count]').textContent = String(visibleCount);
+    explorer.querySelector('[data-no-results]').hidden = visibleCount !== 0;
+    syncControls(); writeUrl();
+  };
+
+  state = readUrl(); syncControls(); render();
+  form?.addEventListener('input', () => { state = { ...state, query:queryInput.value, tier:tierInput.value, scope:scopeInput.value, score:Number(scoreInput.value), figure:figureInput.value }; render(); });
+  form?.addEventListener('submit', (event) => event.preventDefault());
+  form?.addEventListener('reset', () => queueMicrotask(() => { state = canonicalState({ query:'', topic:'', tag:'', tier:'', scope:'', score:0, figure:'' }); render(); }));
+  topicButtons.forEach((button) => button.addEventListener('click', () => { state.topic = button.dataset.topicChoice || ''; render(); }));
+  explorer.querySelectorAll('[data-tag-filter]').forEach((link) => link.addEventListener('click', (event) => { event.preventDefault(); state.tag = link.dataset.tagFilter || ''; render(); form?.scrollIntoView({ behavior:'smooth', block:'start' }); }));
+  explorer.querySelector('[data-expand-visible]')?.addEventListener('click', () => { explorer.querySelectorAll('[data-paper-card]:not([hidden]) .paper-details').forEach((details) => { details.open = true; }); });
+  explorer.querySelector('[data-collapse-visible]')?.addEventListener('click', () => { explorer.querySelectorAll('.paper-details[open]').forEach((details) => { details.open = false; }); });
+})();
+
+document.querySelectorAll('[data-paper-figure]').forEach((image) => {
+  const fail = () => {
+    const original = image.dataset.originalUrl;
+    if (original && image.dataset.remoteFallback !== 'used' && image.src !== original) { image.dataset.remoteFallback = 'used'; image.src = original; return; }
+    image.hidden = true; image.parentElement?.querySelector('[data-figure-error]')?.removeAttribute('hidden');
+  };
+  image.addEventListener('error', fail);
+  if (image.complete && image.naturalWidth === 0) fail();
+});
+</script>
+</body>
+</html>
