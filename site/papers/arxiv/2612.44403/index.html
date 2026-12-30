@@ -160,7 +160,7 @@
 <main>
   <header class="page-header">
     <div class="masthead">
-      <span>AUTO RESEARCH DAILY · 2026-12-30 02:18</span>
+      <span>AUTO RESEARCH DAILY · 2026-12-31 02:05</span>
       <nav aria-label="站点导航">
         <a href="https://lusunn111.github.io/auto-research-daily/">今日</a><a href="https://lusunn111.github.io/auto-research-daily/daily/">每日日报</a>
         <a href="https://lusunn111.github.io/auto-research-daily/library/">长期论文库</a><a href="https://lusunn111.github.io/auto-research-daily/topics/">主题</a>
@@ -193,7 +193,7 @@
   <div class="paper-card__body">
     <div class="paper-card__rubric">
       <span class="topic-badge">视觉语言动作（VLA）</span>
-      <span>全文级</span>
+      <span>摘要级</span>
       <span>相关性 9/10</span>
       <span>v1</span>
     </div>
@@ -204,15 +204,15 @@
 
 <div class="paper-card__takeaway">
       <p class="field-label">核心洞察</p>
-      <p>执行长度选择与推理启动时间选择是顺序依赖的两个决策，可由当前预测中的风险证据先固定交接边界，再在该边界内按延迟经验调度推理启动；整个框架无需训练，并保持预训练策略与解码器不变。</p>
+      <p>动作分块长度选择与推理启动时机是顺序依赖的两个决策；可从单条流匹配去噪轨迹的中间状态提取动作尾部活性，并在固定执行边界后以非对称经验时序代价优化推理启动时刻。</p>
     </div>
-    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>提供了无需训练、可叠加在现有 VLA 策略上的动作分块与异步推理调度方案，兼具风险感知的分块选择与延迟感知的启动调度，并在仿真与真实机器人上给出加速与成功率证据，对实时控制、推理效率与系统调度研究者有直接参考价值。</p>
+    <p class="paper-card__recommendation"><strong>为什么值得看：</strong>该工作针对 VLA 实时部署中的动作分块与异步推理调度耦合问题提出免训练、可直接迁移的方法，并在仿真与真实机器人上报告加速与成功率结果，对关注实时控制、推理效率与真实机器人评测的研究者具有参考价值。</p>
     <ul class="paper-tags" aria-label="研究标签">
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/action-prediction/" data-tag-filter="action-prediction">动作预测</a></li>
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/efficient-inference/" data-tag-filter="efficient-inference">高效推理</a></li>
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/policy-learning/" data-tag-filter="policy-learning">策略学习</a></li>
-      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/robot-manipulation/" data-tag-filter="robot-manipulation">机器人操作</a></li>
       <li><a href="https://lusunn111.github.io/auto-research-daily/tags/simulation/" data-tag-filter="simulation">仿真与生成</a></li>
+      <li><a href="https://lusunn111.github.io/auto-research-daily/tags/vision-language/" data-tag-filter="vision-language">视觉语言</a></li>
     </ul>
 
 <details class="paper-details" open>
@@ -223,9 +223,9 @@
       </summary>
 
       <div class="paper-details__meta">
-        <p><strong>模型细分主题：</strong>视觉-语言-动作（VLA）策略的实时异步执行与自适应动作分块调度</p>
-        <p><strong>模型原始标签：</strong>视觉-语言-动作模型、自适应动作分块、异步推理、实时控制、流匹配、延迟调度、机器人操作</p>
-        <p><strong>第一单位：</strong>证据未提供（材料仅列出 Unix AI、Xi’an Jiaotong University、University of Sydney、Shanghai Jiao Tong University 等机构，未明确各机构与作者的一一对应及第一单位）</p>
+        <p><strong>模型细分主题：</strong>视觉-语言-动作（VLA）模型的异步推理与自适应动作分块</p>
+        <p><strong>模型原始标签：</strong>VLA、动作分块、异步推理、流匹配、推理延迟、实时控制、免训练框架</p>
+        <p><strong>第一单位：</strong>证据未提供</p>
         <p><strong>通讯作者：</strong>证据未提供</p>
         <p><strong>首次上传：</strong>2026-12</p>
         <p class="paper-links">
@@ -256,28 +256,27 @@
       <p class="copyright">图片来自论文官方 arXiv 页面，仅用于论文导航与学术阅读；版权归论文作者或相关权利人所有。</p>
 
       <dl class="research-note">
-        <dt>Setting（研究设定）</dt><dd>冻结预训练 VLA 策略（含 Flow Matching 动作解码）的实时机器人操作任务，策略按观测预测长度为 H 的动作序列并连续执行；系统需在线决定执行多少动作以及何时发起下一次推理，以重叠计算与执行。</dd>
-        <dt>Motivation（研究动机）</dt><dd>动作分块长度同时决定机器人无新反馈的执行时长和用于隐藏下一次异步推理延迟的时间窗口；分块过长降低对环境变化与执行偏差的响应性，过短则增加重规划开销。选定分块后，推理启动时机也需权衡：过早导致观测陈旧与结果提前到达而被缓冲，过晚则造成交接处等待、拖慢机器人执行。</dd>
-        <dt>Insight（核心洞察）</dt><dd>执行长度选择与推理启动时间选择是顺序依赖的两个决策，可由当前预测中的风险证据先固定交接边界，再在该边界内按延迟经验调度推理启动；整个框架无需训练，并保持预训练策略与解码器不变。</dd>
-        <dt>Challenge（技术挑战）</dt><dd><ul><li>动作分块长度在连续性与响应性之间的固有权衡</li><li>异步推理中过早启动造成陈旧观测与结果缓冲、过晚启动造成交接等待的时序两难</li><li>单次预测轨迹内缺乏显式的执行长度估计信号</li><li>交接时新旧预测的动作对齐与已执行动作的一致性</li><li>动态环境变化可能使进行中的预测失效并干扰异步推理</li></ul></dd>
-        <dt>Analyze（问题分析）</dt><dd>作者将问题形式化为顺序依赖的两个决策：先用单条 Flow Matching 去噪轨迹的中间状态提取动作级尾部活动，并在累积风险预算内选择最长可执行前缀；再在固定执行窗口内，基于近期延迟样本与动作时长测量最小化非对称经验时序代价，以平衡迟到等待与提前缓冲。</dd>
-        <dt>Method（方法）</dt><dd><ul><li>从单条 Flow Matching 去噪轨迹的中间状态提取动作级尾部活动（tail activity）</li><li>在累积风险预算下选择最长可行执行前缀，固定交接边界</li><li>在固定执行窗口内最小化非对称经验时序代价，融合在线延迟与动作时长测量以决定下一次推理启动时间</li><li>交接时移除已过期动作位置，对新预测的剩余后缀重新评估风险并与已执行动作对齐</li><li>全程保持预训练策略、去噪流程与动作解码器不变（training-free）</li></ul></dd>
-        <dt>Experiments（实验）</dt><dd><ul><li>仿真基准：端到端加速 1.30–1.57×，同时保持可比的成功率</li><li>LIBERO 上相对 Fixed-5 达到 1.57× 加速（材料提及每回合 34.34 s，未给出对应成功率数值）</li><li>RoboCasa365 上达到 1.30× 加速</li><li>三个真实世界任务上相对 π0.5 平均成功率提升 6 个百分点，端到端加速 1.66×</li></ul></dd>
-        <dt>Limitations（局限）</dt><dd><ul><li>动态环境对可靠 VLA 执行仍具挑战性，意外的环境变化可能使进行中的预测失效并干扰运行时异步推理</li></ul></dd>
-        <dt>与你的研究关系</dt><dd>直接面向视觉-语言-动作模型的实时执行效率与延迟隐藏，涉及可执行动作生成的长度决策、异步推理调度、流匹配去噪轨迹的中间状态利用以及真实机器人评测，属于具身智能与系统优化的核心交叉方向。</dd>
+        <dt>Setting（研究设定）</dt><dd>实时视觉-语言-动作模型的机器人执行场景，需在无新反馈的执行时长与隐藏下一次异步推理延迟的时间窗口之间进行调度。</dd>
+        <dt>Motivation（研究动机）</dt><dd>动作分块长度既决定机器人无新反馈执行多久，也决定可隐藏下一次异步推理延迟的时间窗口；推理启动过早会使用过期观测并产生缓冲的过早结果，启动过晚则可能延迟下一预测并导致机器人执行停滞。</dd>
+        <dt>Insight（核心洞察）</dt><dd>动作分块长度选择与推理启动时机是顺序依赖的两个决策；可从单条流匹配去噪轨迹的中间状态提取动作尾部活性，并在固定执行边界后以非对称经验时序代价优化推理启动时刻。</dd>
+        <dt>Challenge（技术挑战）</dt><dd><ul><li>动作分块长度与异步推理启动时机之间存在顺序依赖</li><li>推理启动过早导致观测过期与结果过早缓冲</li><li>推理启动过晚导致下一预测延迟与机器人执行停滞</li><li>交接时需将新预测与已执行动作对齐且不破坏预训练策略与解码器</li></ul></dd>
+        <dt>Analyze（问题分析）</dt><dd>作者将问题拆解为两个顺序依赖的决策：先基于单条流匹配去噪轨迹的中间状态提取动作级尾部活性，在累计风险预算内选择最长执行前缀；再在执行边界固定后，基于近期延迟样本最小化非对称经验时序代价，以平衡晚到等待与过早结果缓冲。</dd>
+        <dt>Method（方法）</dt><dd><ul><li>提出免训练框架 ACA，用于 VLA 异步推理的自适应动作分块</li><li>从单条流匹配去噪轨迹的中间状态提取动作级尾部活性</li><li>在累计风险预算内选择最长执行前缀以确定执行边界</li><li>在执行边界固定后，基于近期延迟样本最小化非对称经验时序代价以调度推理启动时间</li><li>在交接时将新预测与已执行动作对齐，同时保留预训练策略及其解码器</li></ul></dd>
+        <dt>Experiments（实验）</dt><dd><ul><li>仿真中实现 1.30–1.57 倍端到端加速，同时保持可比的成功率</li><li>真实世界实验中，相较 π0.5 平均成功率提升 6 个百分点，并实现 1.66 倍端到端加速</li></ul></dd>
+        <dt>Limitations（局限）</dt><dd><ul><li>材料未说明</li></ul></dd>
+        <dt>与你的研究关系</dt><dd>直接涉及 VLA 的可执行动作生成、推理效率与实时控制，通过自适应动作分块和异步推理调度减少延迟对机器人执行的影响，并提供真实机器人评测结果，与具身智能和系统优化主题高度相关。</dd>
         <dt>证据与不确定性</dt>
         <dd>
-          <p>材料为摘要加全文节选，缺少完整实验表格、算法细节、超参数与消融；第一单位与通讯作者无法从节选确定；摘要中的成功率与加速比均为作者自述，未提供逐任务细节。</p>
-          <blockquote><strong>ACA 是无训练框架，处理分块长度与推理启动时间两个顺序依赖决策：</strong>We present ACA, a training-free framework for Adaptive Action Chunking for VLA Asynchronous Inference that addresses these two sequentially dependent decisions.</blockquote>
-          <blockquote><strong>分块长度通过单条流匹配去噪轨迹的中间状态提取尾部活动并在累积风险预算内选择最长执行前缀：</strong>ACA first extracts action-level tail activity from intermediate states of a single flow matching denoising trajectory and selects the longest execution prefix within a cumulative risk budget.</blockquote>
-          <blockquote><strong>推理启动时间通过最小化对称经验时序代价在迟到等待与提前缓冲间平衡：</strong>With the execution boundary fixed, it then minimizes an asymmetric empirical timing cost over recent latency samples to balance late-arrival waiting against early-result buffering.</blockquote>
-          <blockquote><strong>交接时对齐新预测与已执行动作且保留预训练策略与解码器：</strong>At handover, ACA aligns the new prediction with executed actions while preserving the pretrained policy and its decoder.</blockquote>
-          <blockquote><strong>仿真中实现 1.30–1.57× 端到端加速并保持可比成功率：</strong>In simulation, ACA achieves $1.30$--$1.57\times$ end-to-end speedups while maintaining comparable success rates.</blockquote>
-          <blockquote><strong>真实世界实验中平均成功率提升 6 个百分点并相对 π0.5 获得 1.66× 加速：</strong>In real-world experiments, ACA improves average success by 6 percentage points and achieves a $1.66\times$ end-to-end speedup over $\pi_{0.5}$.</blockquote>
-          <blockquote><strong>作者明确指出动态环境下的局限：</strong>Dynamic environments remain challenging for reliable VLA execution, as unexpected environmental changes can invalidate ongoing predictions and disrupt asynchronous inference at runtime.</blockquote>
+          <p>仅能依据标题与摘要，未提供全文，因此无法确认具体风险预算定义、时序代价形式、实验平台、基线设置及统计显著性等细节。</p>
+          <blockquote><strong>ACA 是面向 VLA 异步推理的自适应动作分块免训练框架：</strong>We present ACA, a training-free framework for Adaptive Action Chunking for VLA Asynchronous Inference that addresses these two sequentially dependent decisions.</blockquote>
+          <blockquote><strong>ACA 从单条流匹配去噪轨迹的中间状态提取动作级尾部活性，并在累计风险预算内选择最长执行前缀：</strong>ACA first extracts action-level tail activity from intermediate states of a single flow matching denoising trajectory and selects the longest execution prefix within a cumulative risk budget.</blockquote>
+          <blockquote><strong>在固定执行边界后，ACA 基于近期延迟样本最小化非对称经验时序代价以平衡晚到等待与过早结果缓冲：</strong>With the execution boundary fixed, it then minimizes an asymmetric empirical timing cost over recent latency samples to balance late-arrival waiting against early-result buffering.</blockquote>
+          <blockquote><strong>交接时 ACA 将新预测与已执行动作对齐，同时保留预训练策略与解码器：</strong>At handover, ACA aligns the new prediction with executed actions while preserving the pretrained policy and its decoder.</blockquote>
+          <blockquote><strong>仿真中 ACA 实现 1.30–1.57 倍端到端加速并保持可比成功率：</strong>In simulation, ACA achieves $1.30$--$1.57\times$ end-to-end speedups while maintaining comparable success rates.</blockquote>
+          <blockquote><strong>真实世界实验中 ACA 相较 π0.5 平均成功率提升 6 个百分点并实现 1.66 倍端到端加速：</strong>In real-world experiments, ACA improves average success by 6 percentage points and achieves a $1.66\times$ end-to-end speedup over $\pi_{0.5}$.</blockquote>
         </dd>
       </dl>
-      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；读取了全文节选。证据范围不足的内容不应视为全文结论。</p>
+      <p class="analysis-scope">本条由 deepseek-v4-flash 分析；仅依据标题与摘要。证据范围不足的内容不应视为全文结论。</p>
     </details>  </div>
 </article></section>
 </main>

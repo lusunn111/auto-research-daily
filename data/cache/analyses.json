@@ -5373,6 +5373,87 @@
       "reading_scope": "full_text"
     }
   },
+  "0403d0e4ab9ec43b7141665abf2513267aabc5b9d82dc339581bf6e3079670c7": {
+    "analysis": {
+      "analysis": "作者将触觉对控制的作用拆分为持续性上下文与选择性局部细化两条路径，并指出现有同时启用两条路径的训练方式未显式训练仅上下文支持控制的能力，因此设计路由感知预训练来覆盖不同触觉路径组合。",
+      "challenges": [
+        "视觉单独难以分辨接触状态",
+        "触觉信息对控制的影响需要选择性与非均匀性",
+        "仅在完整触觉路径下训练会导致上下文表征无法在无细化时支持控制",
+        "接触丰富操作的真实机器人评测与长时序控制"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "接触丰富操作依赖触觉分辨视觉难以揭示的接触状态，且触觉不应统一影响控制。",
+          "location": "abstract",
+          "quote": "Contact-rich robotic manipulation depends on touch to resolve contact states that vision alone may fail to reveal. Yet tactile information should not influence control uniformly."
+        },
+        {
+          "claim": "作者区分持续触觉上下文与选择性触觉驱动局部动作细化，并通过共享编码器的两条触觉接口实现。",
+          "location": "abstract",
+          "quote": "Persistent tactile context can represent contact state and interaction progress, whereas tactile-driven local action refinement should be applied selectively. We present TCR-ARM, a vision-language-action policy that realizes this distinction through two tactile interfaces derived from a shared encoder."
+        },
+        {
+          "claim": "紧凑触觉表征支持未来隐状态预测并提供持久VLM上下文；稠密触觉特征通过门控更新腕部视觉token。",
+          "location": "abstract",
+          "quote": "Compact tactile representations support future latent prediction and provide persistent VLM context for action generation, while spatially dense tactile features adaptively update wrist visual tokens through a learned gate to support local action refinement."
+        },
+        {
+          "claim": "提出路由感知触觉预训练，采样无触觉、仅上下文与完整触觉路径。",
+          "location": "abstract",
+          "quote": "We therefore introduce route-aware tactile pretraining (RAT), which samples no-tactile, context-only, and full-tactile routes to train tactile context representations with and without tactile-driven action refinement, retaining context whenever refinement is enabled."
+        },
+        {
+          "claim": "在六个真实世界任务上达到70.3%平均成功率，并优于最强基线15.9个百分点；RAT相比仅完整触觉训练提升10.9个百分点。",
+          "location": "abstract",
+          "quote": "After pretraining on 1,500 hours of tactile manipulation data and post-training with 100 demonstrations per task, TCR-ARM achieves 70.3% average success across six real-world contact-rich robotic manipulation tasks, outperforming the strongest evaluated baseline by 15.9 percentage points. RAT further improves average success by 10.9 percentage points over full-tactile-only training."
+        }
+      ],
+      "experiments": [
+        "在1,500小时触觉操作数据上预训练",
+        "每个任务使用100条示范进行后训练",
+        "在六个真实世界接触丰富机器人操作任务上取得70.3%平均成功率，比最强评测基线高15.9个百分点",
+        "RAT相比仅完整触觉训练平均成功率提升10.9个百分点"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "触觉应分为两条共享编码器的接口：紧凑触觉表征用于未来隐状态预测并提供持久VLM上下文；空间稠密触觉特征通过可学习门控自适应更新腕部视觉token，用于局部动作细化。同时需要训练路由感知的触觉表征，使上下文在不启用细化时仍可支持控制。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "构建共享编码器，并从中导出两条触觉接口",
+        "紧凑触觉表征：支持未来隐状态预测，并为动作生成提供持久VLM上下文",
+        "空间稠密触觉特征：通过可学习门控自适应更新腕部视觉token，支持局部动作细化",
+        "路由感知触觉预训练（RAT）：采样无触觉、仅上下文、完整触觉三种路径，训练触觉上下文表征在有/无触觉驱动动作细化时的能力，并在启用细化时保留上下文"
+      ],
+      "motivation": "接触丰富操作依赖触觉分辨视觉难以揭示的接触状态，但触觉信息不应以统一方式影响控制；需要区分持续触觉上下文与选择性的局部动作细化。",
+      "primary_topic": "接触丰富机器人操作中的触觉增强视觉语言动作策略",
+      "relation_to_research": "该工作属于具身智能与视觉语言动作模型方向，聚焦触觉增强的动作生成与真实机器人接触丰富操作；其双路径触觉接口和路由感知预训练思路可迁移到多模态策略设计、长时序接触控制与推理/控制效率优化。",
+      "relevance_score": 8,
+      "setting": "真实世界接触丰富的机器人操作任务，采用类VLA策略，结合触觉与视觉语言输入生成动作。",
+      "tags": [
+        "触觉感知",
+        "视觉语言动作模型",
+        "机器人操作",
+        "动作细化",
+        "多模态预训练",
+        "实时控制"
+      ],
+      "title_zh": "TCR-ARM：面向接触丰富机器人操作触觉上下文表征与动作细化",
+      "uncertainty": "仅基于标题与摘要，缺少全文中的网络结构细节、门控机制实现、任务定义、基线列表、统计显著性与失败案例分析；第一单位和通讯作者信息未提供。",
+      "why_recommended": "对关注可执行动作生成、多模态VLA策略、真实机器人评测及接触丰富操作的研究者具有直接参考价值；其区分持续上下文与选择性细化的设计及路由感知训练提供了可迁移的方法论。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:43.468533Z",
+      "input_hash": "92d512cfcb2765d22bbbd5f43bf92eb18453f6bce3929ae015b0742286941abd",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "0404f1ae652b0fe8bdc47bbe02ff3000ed2850973ef1160f902fa4437e80c973": {
     "analysis": {
       "analysis": "材料未说明；摘要仅给出问题设定与实验结论，未展开对问题机理的分析。",
@@ -13502,6 +13583,103 @@
       "reading_scope": "abstract"
     }
   },
+  "0a14b8791f5e2c554ed974f32ee0051854c2c066939ab2330dadb0f497529d7e": {
+    "analysis": {
+      "analysis": "材料未说明作者如何具体分析问题；摘要仅陈述问题来源与所提方法。",
+      "challenges": [
+        "多源轨迹噪声大、未对齐，限制预训练质量",
+        "纯语言接口与规划智能体隔离，难以分层协作",
+        "无状态或线性增长的历史机制在长时域下失效",
+        "部分可观测条件下的闭环成功率下降",
+        "安全执行需要在线不确定性监控"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "现有策略受限于噪声大且未对齐的多源轨迹、封闭纯语言接口以及无状态或线性增长的历史机制",
+          "location": "abstract",
+          "quote": "Existing policies remain constrained by noisy, unaligned multi-source trajectories that cap pretraining quality, closed language-only interfaces isolated from planning agents, and stateless or linearly growing history mechanisms that break down over extended horizons."
+        },
+        {
+          "claim": "方法将视觉语言主干与几何感知流匹配动作专家结合，并采用两阶段预训练",
+          "location": "abstract",
+          "quote": "We propose AlphaBrain 2.0, an embodied foundation model pairing a vision-language backbone with a geometry-aware flow-matching action expert via two-stage pretraining."
+        },
+        {
+          "claim": "数据管线将异构演示对齐为统一跨具身状态-动作空间",
+          "location": "abstract",
+          "quote": "an end-to-end data pipeline cleans, finely annotates, and aligns heterogeneous robot, handheld, egocentric, and simulation demonstrations into a unified cross-embodiment state-action space with statistics-guided mixing."
+        },
+        {
+          "claim": "条件化接口原生接受子任务指令、空间目标与视觉子目标，支持分层协作与异步干预",
+          "location": "abstract",
+          "quote": "Harness-friendly conditioning natively accepts diverse prompts (subtask instructions, spatial goals, and visual subgoals) for hierarchical collaboration and asynchronous intervention."
+        },
+        {
+          "claim": "SynapMem 以固定大小状态压缩交互历史，每步严格 O(1) 代价，并配合在线不确定性监控",
+          "location": "abstract",
+          "quote": "we introduce SynapMem, a decoupled fast-weight episodic memory that compresses interaction history into a fixed-size state for ultra-long-horizon memory at strictly $O(1)$ per-step cost, paired with online uncertainty monitoring for safe execution."
+        },
+        {
+          "claim": "从单一预训练检查点微调且不改架构，并在多个基准与真实任务上取得结果",
+          "location": "abstract",
+          "quote": "Fine-tuned from a single pretrained checkpoint without architectural changes, AlphaBrain 2.0 achieves state-of-the-art manipulation performance, ranking first on RoboTwin 2.0 (93.2%), RoboCasa365 (64.7%), and RoboDojo (46.8% success, 50.87 score) as of December 23, 2026."
+        },
+        {
+          "claim": "SynapMem 在部分可观测下将闭环成功率提升至无记忆基线的 2.43 倍且运行代价持平",
+          "location": "abstract",
+          "quote": "while SynapMem lifts closed-loop success under partial observability to 2.43x over a memoryless baseline at flat runtime cost."
+        }
+      ],
+      "experiments": [
+        "在 RoboTwin 2.0 上排名第一，成功率 93.2%",
+        "在 RoboCasa365 上排名第一，成功率 64.7%",
+        "在 RoboDojo 上排名第一，成功率 46.8%，得分 50.87（截至 2026 年 12 月 23 日）",
+        "在 LIBERO 上达到 98.3%",
+        "在真实世界 AlphaBot 2 任务上平均成功率 77.50%",
+        "SynapMem 在部分可观测条件下将闭环成功率提升至无记忆基线的 2.43 倍，且运行时间代价基本持平"
+      ],
+      "first_affiliation": "AI2 Robotics XLab",
+      "insight": "通过两阶段预训练，将视觉语言主干与几何感知的流匹配动作专家结合；用统一跨具身状态-动作空间提升预训练上限，用解耦的快权重情景记忆以固定大小状态和严格 O(1) 每步代价压缩交互历史，并配合在线不确定性监控实现安全执行。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "两阶段预训练：视觉语言主干加几何感知流匹配动作专家",
+        "端到端数据管线：清洗、细粒度标注并对异构机器人、手持、第一视角与仿真演示进行对齐，构建统一跨具身状态-动作空间，并采用统计引导的混合",
+        "Harness 友好条件化：原生接受子任务指令、空间目标与视觉子目标等多种提示，支持分层协作与异步干预",
+        "SynapMem：解耦快权重情景记忆，将交互历史压缩为固定大小状态，每步严格 O(1) 代价",
+        "在线不确定性监控用于安全执行",
+        "从单一预训练检查点微调，无需改动架构"
+      ],
+      "motivation": "将通用视觉语言动作基础模型扩展到多样机器人与长时序真实任务，不能只靠增加数据量；现有策略受限于噪声大且未对齐的多源轨迹、与规划智能体隔离的封闭纯语言接口、以及无状态或线性增长的历史机制，在长时域下会失效。",
+      "primary_topic": "具身视觉语言动作基础模型（VLA）与超长时序记忆及安全控制",
+      "relation_to_research": "直接对应具身智能与视觉语言动作模型方向：涉及可执行动作生成（流匹配动作专家）、长时序预测与超长时域记忆、跨具身数据对齐、分层规划协作与安全控制；O(1) 每步记忆代价与运行时代价结论与系统优化、实时控制关注点相关。",
+      "relevance_score": 9,
+      "setting": "面向多种机器人与长时序真实世界任务的具身基础模型预训练与闭环控制，覆盖机器人、手持、第一视角与仿真演示数据，并在仿真基准与真实机器人任务上评测。",
+      "tags": [
+        "具身智能",
+        "视觉语言动作模型",
+        "超长时序记忆",
+        "安全控制",
+        "跨具身数据对齐",
+        "流匹配动作专家",
+        "分层规划协作"
+      ],
+      "title_zh": "AlphaBrain 2.0：具有超长记忆与安全控制的大脑启发式具身基础模型",
+      "uncertainty": "仅依据标题与摘要，未提供全文；作者信息、通讯作者、具体分析过程与局限未给出；基准排名与性能数字为摘要自述，未经独立核验；摘要未给出记忆与安全监控的细节实现与失败案例。",
+      "why_recommended": "该工作同时给出数据管线、动作专家、记忆机制与安全监控的完整系统组合，并在多个操作基准与真实机器人任务上报告结果，可作为 VLA 长时序记忆与分层协作设计的参考；其 O(1) 记忆与异步干预接口对实时控制与规划-策略协同具有可迁移价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:09.495379Z",
+      "input_hash": "5de5315a93029c5a79f516295d92e603018a2617c62ee798e7eb5d9372064df9",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "0a1827bfc5a115965952f4ea8e72de0a028c857b92807800983f274614ce5b57": {
     "analysis": {
       "analysis": "摘要指出失败率随条件变化，但先验估计与观测之间的差异可能在相关机动间重复出现；据此将问题形式化为预算化智能体验证，并设计以动作级校正而非直接失败率迁移为核心的跨会话经验更新机制。材料未说明更具体的分析过程。",
@@ -18893,6 +19071,100 @@
       "reading_scope": "abstract"
     }
   },
+  "0f0eb1527793fac50d70ab4f48b0ab6846cae7406823c645390652a64c123341": {
+    "analysis": {
+      "analysis": "作者通过构建最大规模具身 CoT 语料并进行广泛实验，分析不同 CoT 形式对控制效果的影响，指出语义相似观察上的不一致标注会破坏监督，并通过改进标注流程、对不稳定 grounding 任务稀疏监督以及设计推理 dropout 缓解该问题",
+      "challenges": [
+        "高层语义推理单独使用收益有限",
+        "显式 CoT 作为自回归动作前缀在推理阶段产生累积误差，扩展不可靠",
+        "稠密 grounding 标注受检测器误差、标定偏差与遮挡影响",
+        "长时序操作需要子目标记忆与失败恢复，涉及推理何时动态刷新仍未知"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "有效的具身CoT需将高层语义理解落到具体语言动作指导上，高层推理单独使用收益有限",
+          "location": "abstract",
+          "quote": "we show that effective CoT must ground high-level semantic understaning in concrete linguistic action guidance -- such as end-effector movement and image-space trajectories -- whereas high-level reasoning alone yields marginal gains."
+        },
+        {
+          "claim": "显式CoT作为自回归动作前缀会因推理时累积误差而无法可靠扩展",
+          "location": "abstract",
+          "quote": "we identify that explicit CoT does not scale reliably as an autoregressive action prefix, suffering from compounding errors during inference."
+        },
+        {
+          "claim": "ERVLA通过CoT-dropout在训练中利用推理轨迹并在推理时直接预测动作",
+          "location": "abstract",
+          "quote": "ERVLA is trained using a CoT-dropout strategy, allowing the model to leverage rich reasoning traces during training while predicting actions directly without CoT during inference to bypass autoregressive instability."
+        },
+        {
+          "claim": "ERVLA在LIBERO-Plus与VLABench上报告了成功率",
+          "location": "abstract",
+          "quote": "ERVLA achieves state-of-the-art results on LIBERO-Plus with an 86.9\\% success rate and reaches 53.2\\% on VLABench, showcasing superior performance in out-of-distribution settings."
+        },
+        {
+          "claim": "推理预训练的效果受推理基底质量限制",
+          "location": "supplied_full_text",
+          "quote": "the value of reasoning pre-training is bounded by the quality of the reasoning substrate."
+        },
+        {
+          "claim": "研究主要将推理作为离线预训练信号",
+          "location": "supplied_full_text",
+          "quote": "Our study also treats reasoning primarily as an offline pre-training signal."
+        }
+      ],
+      "experiments": [
+        "在 LIBERO-Plus 上达到 86.9% 成功率，在 VLABench 上达到 53.2%，展示分布外设置下的表现",
+        "真实机器人实验在语义歧义与长时序任务上优于对比的最先进基线",
+        "真实任务分为基础、干扰物、语义与长时序四个难度层级，每个层级含 5 条指令共 20 个任务，每任务 20 次试验并报告平均成功率与进度分数",
+        "表 5 中 ERVLA 在基础、干扰物、语义、长时序层级上的平均成功率为 24%、34%、37%、？，对应平均进度为 35、47、50、？；其中 ？表示所给节选不完整",
+        "论文摘要称该方法使可靠的扩展随预训练数据增加成为可能"
+      ],
+      "first_affiliation": "Department of Computer Science and Technology, BNRist, Institute for Embodied Intelligence and Robotics, Tsinghua University",
+      "insight": "有效的具身 CoT 必须将高层语义理解落到具体语言动作指导上；而显式 CoT 作为自回归动作前缀在推理时存在误差累积，难以可靠扩展。核心结论是：具身 CoT 应被视为重塑从感知到动作表征空间的训练信号，而非测试时的强制语言输出通道",
+      "limitations": [
+        "推理预训练的价值受推理基底质量限制；目标、计划、运动描述、物体框、夹爪位置与点轨迹等结构化字段可靠性不一致",
+        "推理 dropout 与知识截断只能减轻不完美监督的损害，不能消除对更好标注质量的需求",
+        "研究主要将推理视为离线预训练信号，推理在推理执行过程中应多频繁地动态刷新仍待探索",
+        "未来系统还需决定何时语音化、何时内化、何时直接行动"
+      ],
+      "method": [
+        "整理最大规模具身 CoT 语料，包含 978,743 条轨迹、226.3M 样本与 2592.5 小时数据",
+        "采用混合 transformer 架构：VLM 处理视觉观察与文本指令，扩散 transformer 通过流匹配生成连续机器人动作",
+        "DiT 以机器人状态与 VLM 的 KV cache 为条件，使动作生成直接访问推理模型的语义表示",
+        "通过 query token 对 VLM 施加辅助动作回归损失，对齐高层推理与底层动作生成",
+        "对动作查询 token 的 KV cache 进行截断，避免流匹配中的捷径复制",
+        "用下一 token 预测在具身 CoT 轨迹上监督 VLM 骨干网络",
+        "训练时对推理监督随机 dropout，并用显式开关信号指示是否激活推理；推理时可直接预测动作而无需 CoT",
+        "采用知识截断 KV 条件化、辅助动作查询与推理 dropout，将推理内化为动作感知的 VLM 表征"
+      ],
+      "motivation": "具身思维链旨在连接语言推理与机器人控制，但其有效形式与集成方式仍缺乏系统理解；同时 VLA 模型在需先思考再执行的复杂分布外场景中往往表现不佳",
+      "primary_topic": "视觉语言动作模型中的具身思维链与推理-动作耦合",
+      "relation_to_research": "该工作直接面向VLA与具身智能中可执行动作生成与推理效率问题：它分析具身CoT作为动作前缀的失败模式，并提出训练期推理监督、推理期无CoT预测的策略，同时涉及连续动作生成、KV cache条件化与模型表征优化",
+      "relevance_score": 9,
+      "setting": "大规模具身思维链预训练与机器人操作策略学习，并在仿真基准 LIBERO-Plus、VLABench 与真实机器人多难度任务上评测",
+      "tags": [
+        "视觉语言动作模型",
+        "具身思维链",
+        "推理预训练",
+        "CoT dropout",
+        "流匹配动作生成",
+        "机器人操作"
+      ],
+      "title_zh": "重新审视面向可泛化机器人操作的具身思维链",
+      "uncertainty": "输入材料为全文节选，真实机器人表格中的部分数值在节选处被截断，且通信作者未明确标注；对部分实验细节、超参数与完整结果无法确认",
+      "why_recommended": "为研究VLA中语言推理如何有效服务机器人控制、如何避免测试时自回归CoT的延迟与误差累积提供了系统分析与可迁移方法，尤其适用于关注动作生成、推理效率与真实机器人评测的研究者"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:08:48.758725Z",
+      "input_hash": "8fd3f7d4c72c004bd0ce20989cac1074c1af2f81267ab953e783cfd8654d3788",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "full_text"
+    }
+  },
   "0f27da73ece440aa7f04d80601e8dd58894b1d5c20477887c2b80423b46e8c19": {
     "analysis": {
       "analysis": "材料未说明",
@@ -21888,6 +22160,98 @@
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
+    }
+  },
+  "117f3e43af1559f8eb6dc79230c0adf44a96bc4d6cc4a738b8e3f1d8d101b659": {
+    "analysis": {
+      "analysis": "作者从飞行动作表示与监督信号构造两方面分析现有行为克隆的不足，并在此基础上结合CAD2RL的图像网格到空间射线几何映射与RECAST的语义与安全联合代价图思路，将二者从二维地面或单一避障值扩展到双视角可见的三维球面动作空间。",
+      "challenges": [
+        "如何在不额外交互或人工标注的前提下，为视野内未被执行的动作构造稠密监督信号",
+        "如何同时刻画候选动作的任务进展与其三维飞行段的碰撞风险",
+        "如何将稠密动作监督转化为满足视野与净空约束的闭环决策"
+      ],
+      "corresponding_authors": [
+        "Lei Jin"
+      ],
+      "evidence": [
+        {
+          "claim": "现有空中导航VLA多以行为克隆训练，仅监督专家执行的动作",
+          "location": "abstract",
+          "quote": "Most vision-language-action (VLA) models for aerial navigation are trained by behavioral cloning."
+        },
+        {
+          "claim": "方法通过相机几何把图像块映射为包含三维位移与偏航旋转的块动作",
+          "location": "abstract",
+          "quote": "Using camera geometry, we map each image patch in the front and downward views to a"
+        },
+        {
+          "claim": "训练时用前瞻点与同步深度分别构造进展图与净空图",
+          "location": "abstract",
+          "quote": "we construct a Progress Map from a lookahead point on the expert trajectory and a Clearance Map from synchronized depth observations."
+        },
+        {
+          "claim": "推理时仅输入两路RGB与指令并单次前向并行预测",
+          "location": "abstract",
+          "quote": "At inference, the model takes only the two RGB views and a language instruction and predicts both maps and the probability of arrival in parallel in a single forward pass."
+        },
+        {
+          "claim": "报告了Seen、Unseen Object、Unseen Map上的闭环导航成功率",
+          "location": "abstract",
+          "quote": "On the Seen, Unseen Object, and Unseen Map splits of UAV-Need-Help, Patch2Fly achieves closed-loop navigation success rates of 77.79%, 74.88%, and 59.29%, respectively, with the last rising to 66.18% after clearance scale calibration."
+        },
+        {
+          "claim": "所用专家演示包含同步RGB与深度及语言指令",
+          "location": "supplied_full_text",
+          "quote": "Each demonstration includes the expert’s flight trajectory, synchronized RGB images and depth maps captured along the route by the front and downward cameras, and the language instruction at each step."
+        },
+        {
+          "claim": "目前所有实验均在仿真中进行",
+          "location": "supplied_full_text",
+          "quote": "All experiments to date have been conducted in simulation. We have yet to evaluate Patch2Fly’s navigation performance under real flight conditions."
+        }
+      ],
+      "experiments": [
+        "在UAV-Need-Help的Seen、Unseen Object、Unseen Map划分上进行闭环导航评测",
+        "Seen、Unseen Object、Unseen Map上的闭环导航成功率分别为77.79%、74.88%、59.29%，Unseen Map经净空尺度校准后升至66.18%",
+        "在仅使用离线专家演示训练的行为克隆方法中取得最高成功率",
+        "消融研究考察稠密进展监督、净空监督与净空过滤各自的作用，并测量推理效率"
+      ],
+      "first_affiliation": "北京邮电大学",
+      "insight": "借助相机几何将每个图像块映射为固定长度的三维位移与偏航旋转构成的块动作，从而建立视觉令牌与候选飞行动作的一一对应，使单个专家演示能够监督视野内所有候选动作的任务进展与碰撞风险。",
+      "limitations": [
+        "目前所有实验均在仿真中进行，尚未在真实飞行条件下评估导航性能",
+        "作者计划验证机载推理能否满足无人机实时性要求，并在光照变化、图像抖动与飞行控制误差下开展飞行测试",
+        "作者提及未来拟采用变步长的动作表示以支持更精细的飞行控制"
+      ],
+      "method": [
+        "利用相机几何将前视与下视图像中的每个图像块映射为块动作，包含固定长度三维位移与对应偏航旋转",
+        "训练时由专家轨迹上的前瞻点构造Progress Map，由同步深度观测构造Clearance Map，为视野内每个候选动作提供进展与碰撞风险标签",
+        "通过PaliGemma 2 3B的双向前缀注意力融合两路视觉令牌与指令令牌，共享预测头从视觉令牌最终隐状态读出每个位置的进展与净空预测，并有独立分支判断到达",
+        "推理时单次前向并行预测两张地图与到达概率，控制器在视野与净空约束下进行闭环决策，并采用视野边界主动再观测与连续多步到达确认"
+      ],
+      "motivation": "传统行为克隆在每个决策步只监督专家实际执行的动作，未能充分利用专家后续轨迹隐含的局部导航意图与同步观测中的场景几何信息。",
+      "primary_topic": "空中视觉语言动作导航中的稠密动作监督",
+      "relation_to_research": "与视觉语言动作模型及具身智能中的动作生成与监督直接相关：它将视觉令牌与三维飞行动作对齐，提供稠密动作价值监督，并涉及单次前向并行预测与闭环控制，对具身导航中的长时序决策与实时推理效率研究有可迁移价值。",
+      "relevance_score": 8,
+      "setting": "无人机基于前视与下视两路RGB图像及自然语言指令，在三维环境中进行语言引导的目标搜索与闭环导航；仅在离线专家演示上训练，推理时不输入深度。",
+      "tags": [
+        "视觉语言动作模型",
+        "空中导航",
+        "行为克隆",
+        "稠密动作监督",
+        "碰撞风险监督",
+        "闭环控制"
+      ],
+      "title_zh": "Patch2Fly：面向空中视觉语言导航的视觉令牌与动作空间对齐",
+      "uncertainty": "相关性评分为8：论文核心是空中导航的视觉语言动作监督与闭环控制，与具身智能、VLA动作生成直接相关，但未直接涉及世界模型、长时序轨迹预测建模或模型压缩。作者信息来自全文节选中标注为通讯作者的行；真实机器人评测缺失是作者明确陈述的局限。",
+      "why_recommended": "该方法展示了如何用单个专家演示监督整个可见动作空间而非仅监督执行动作，其对任务进展与碰撞风险的双地图监督以及无需深度输入的闭环控制策略，可为具身导航中的动作表示、监督信号构造与部署效率设计提供参考。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:08:58.413506Z",
+      "input_hash": "85f946a43e34f1e6e455899a89069302da68ddb22e096153cf09fa1c8b0232ed",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "full_text"
     }
   },
   "11980f8fe0d5859d1b4fe0d5d3998dc05e40f10f622e0022ab91a2574f9e9098": {
@@ -47207,6 +47571,80 @@
       "reading_scope": "abstract"
     }
   },
+  "28f5a42a826d0047ae614a153848dd65176845440e3c35329866fb53c0c3f2c3": {
+    "analysis": {
+      "analysis": "材料未说明",
+      "challenges": [
+        "真实机器人交互学习过程缓慢",
+        "多任务适应使学习与模型选择资源成倍增加",
+        "在离线条件下为元强化学习收集数据并评估策略"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "论文提出面向真实机器人的离线元强化学习框架。",
+          "location": "abstract",
+          "quote": "we propose an offline framework for real robot Meta RL"
+        },
+        {
+          "claim": "方法聚焦近似贝叶斯最优，以学习尽可能快的适应。",
+          "location": "abstract",
+          "quote": "By focusing on a (approximately) Bayes-optimal approach, our method learns the fastest adaptation possible, solving new tasks in a handful of attempts."
+        },
+        {
+          "claim": "该方法通过数据收集和离线策略评估实现一次采集数据、无需额外机器人时间选择策略检查点。",
+          "location": "abstract",
+          "quote": "By designing novel data collection and offline policy evaluation techniques, our method allows to collect data once, and select a well-performing policy checkpoint without any additional robot time."
+        },
+        {
+          "claim": "论文在仿真和真实机器人插销任务中展示结果。",
+          "location": "abstract",
+          "quote": "We demonstrate promising results in simulation and on a challenging real robot peg insertion task."
+        }
+      ],
+      "experiments": [
+        "在仿真中展示有前景的结果",
+        "在具有挑战性的真实机器人插销任务中展示有前景的结果",
+        "项目页面提供视频 rollout"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "聚焦近似贝叶斯最优策略，使方法能够学习尽可能快的适应过程，并在少量尝试内解决新任务；同时通过离线数据收集与离线策略评估，达到一次采集数据、无需额外机器人时间即可选择表现良好的策略检查点。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出面向真实机器人的离线元强化学习框架",
+        "以近似贝叶斯最优方法学习尽可能快的任务适应",
+        "设计新的数据收集技术，以支持离线元强化学习",
+        "设计离线策略评估技术，一次收集数据后无需额外机器人时间即可选择策略检查点"
+      ],
+      "motivation": "真实机器人上的强化学习因交互学习过程缓慢而困难；即使借助离线数据、示范或先验知识学习单任务，适应多种可能任务仍会成倍增加学习与模型选择所需的资源。",
+      "primary_topic": "面向真实机器人的离线元强化学习框架",
+      "relation_to_research": "该论文直接面向真实机器人操的强化学习适应与离线策略选择，与具身智能中的真实机器人评测和系统优化相关；其离线数据采集与策略检查点选择机制可为减少真实机器人交互时间提供参考，但不直接涉及视觉语言动作模型、世界模型或长时序预测。",
+      "relevance_score": 8,
+      "setting": "真实机器人强化学习需要在多任务间快速适应，论文提出离线元强化学习框架，使机器人能够基于预先收集的数据学习近似贝叶斯最优的快速适应策略。",
+      "tags": [
+        "元强化学习",
+        "离线强化学习",
+        "机器人操作",
+        "贝叶斯最优",
+        "真实机器人评测",
+        "策略选择"
+      ],
+      "title_zh": "RoBOReL：面向机器人操作的贝叶斯最优离线元强化学习",
+      "uncertainty": "仅提供标题与摘要，未提供第一单位、通讯作者、具体方法细节、实验数字与作者明确陈述的局限；相关性判断仅基于摘要所述任务与方法。",
+      "why_recommended": "论文聚焦于真实机器人上多任务快速适应和无需额外机器人时间的策略选择，对具身智能中降低真实交互成本、开展真实机器人操作评测具有明确参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:27.554790Z",
+      "input_hash": "e0727316f9dfdef5ba64f33d972a97cf408ce4273b9374918adc1598c4fc6e0a",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "28f730732fc2c3a5e56fdb88ff0b2039e111ef72d36d6f0e91759a1e5ce0b52f": {
     "analysis": {
       "analysis": "作者通过干预（intervention）测量对注意力头及后续层激活状态的影响（influence）以及对答案的影响（importance），并在每个 prompt 下构建编辑前与编辑后的两个线性响应映射，用其中一个头的变化预测后续头的响应，从而分析任务上下文如何改变组件角色",
@@ -51909,6 +52347,88 @@
     "provenance": {
       "analyzed_at": "2026-09-09T09:07:49.246929Z",
       "input_hash": "5483fbdcae26b6b32523f12e8d63060f162da67b3b3a3742a6087cd5be13cd62",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "2cb2c1a1f49999df77751e3e1bd790017d1e979f3e4fbdcf5902efc0c47334b1": {
+    "analysis": {
+      "analysis": "作者通过统计裁剪前后夹爪事件被截断或丢弃的比例，比较保留与移除空闲帧两种导出在开环回放和 UR12e 机械臂试点中的表现，来分析裁剪对夹爪事件学习的影响。",
+      "challenges": [
+        "空闲帧与夹爪事件在时间上高度耦合，简单按暂停裁剪会误删事件",
+        "已有保护窗口（夹爪变化后 1 秒）仍未能覆盖事件开始处，导致事件被截断或丢弃",
+        "裁剪后的数据导致策略预测受影响夹爪事件的能力显著下降，并在真实机械臂上表现为任务失败或夹爪长时间保持"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "按暂停规则移除空闲帧会在夹爪事件处截断示范，即使保护夹爪变化后的 1 秒",
+          "location": "abstract",
+          "quote": "Operators stop the arm before a gripper event, so a pause rule cuts the demonstration right at the event, even when, as in our exporter, it protects the second after each gripper change."
+        },
+        {
+          "claim": "裁剪导出中大量夹爪事件被截断或丢弃，重导出后比例显著下降",
+          "location": "abstract",
+          "quote": "In our stacking and pouring exports, 49% and 29% of gripper events began within three rows of a cut or were dropped, against 5.6% and 3.1% after re-exporting without pause removal."
+        },
+        {
+          "claim": "裁剪数据微调的 π0.5 在开环回放中预测受影响事件的比例远低于重导出数据",
+          "location": "abstract",
+          "quote": "$\\pi_{0.5}$ models fine-tuned on the trimmed exports predicted far fewer of the affected events in open-loop replay (pouring closes 45% vs. 97%; stacking releases 53% vs. 95%)."
+        },
+        {
+          "claim": "UR12e 机械臂试点中裁剪模型表现明显更差，且存在长时间保持方块的情况",
+          "location": "abstract",
+          "quote": "In a pilot on a UR12e arm, the trimmed pouring model never lifted the can (0/5; re-exported 5/10), and the trimmed stacking model released the block over the target in 1/5 trials (re-exported 4/5), holding it for 46 s or more."
+        },
+        {
+          "claim": "提出训练前审计与保护窗口规则，但该规则尚未在训练中测试",
+          "location": "abstract",
+          "quote": "We give an audit that runs on the exported data before training, and a protected-window rule, not yet tested in training, that keeps 1 s on each side of each gripper event while still removing 76-90% of the pause time."
+        }
+      ],
+      "experiments": [
+        "裁剪导出中，堆叠与倒水分别有 49% 和 29% 的夹爪事件开始于切口附近三条记录内或被丢弃；不移除暂停帧重导出后分别为 5.6% 和 3.1%",
+        "在裁剪导出上微调的 π0.5 模型在开环回放中预测受影响事件的数量远低于重导出模型：倒水夹爪闭合为 45% 对 97%；堆叠释放为 53% 对 95%",
+        "UR12e 试点中，裁剪版倒水模型 0/5 次抬起罐子，重导出版为 5/10；裁剪版堆叠模型 1/5 次在目标上方释放方块，重导出版为 4/5，裁剪版存在保持方块 46 秒以上的情况"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "在遥操作中，夹爪动作往往发生在“暂停”附近，因此按运动量或暂停规则裁剪空闲帧会把夹爪事件从示范中抹掉，即使导出器保护夹爪变化后的 1 秒也不足以避免。",
+      "limitations": [
+        "作者明确指出保护窗口规则尚未在训练中测试"
+      ],
+      "method": [
+        "识别并统计导出数据中夹爪事件位于切口附近三条记录内或被丢弃的比例",
+        "在不移除暂停帧的情况下重新导出数据作为对照",
+        "对比在裁剪导出与重导出数据上微调的 π0.5 模型的开环回放事件预测",
+        "在 UR12e 机械臂上进行倒水与堆叠任务的试点评测",
+        "提出可在训练前运行的导出数据审计，以及尚未在训练中测试的保护窗口规则（每个夹爪事件两侧各保留 1 秒，同时仍移除 76–90% 的暂停时间）"
+      ],
+      "motivation": "空闲帧移除是 VLA 微调的常规起点，但作者发现操作员常在夹爪事件前暂停机械臂，导致基于暂停规则的裁剪恰好切在夹爪事件处，删除策略学习何时开合夹爪所需的关键片段。",
+      "primary_topic": "视觉语言动作（VLA）策略微调中的遥操作示范数据预处理与夹爪事件保真问题",
+      "relation_to_research": "直接关系到 VLA 真实机器人示范数据的质量与预处理，影响可执行动作生成、夹爪时序预测和真实机械臂评测；审计与保护窗口规则属于训练流水线/数据导出层面的系统优化。",
+      "relevance_score": 9,
+      "setting": "对遥操作示范进行 VLA 策略微调时，在训练前移除机械臂几乎不动的空闲帧；摘要报告了堆叠与倒水两类导出的开环回放及 UR12e 机械臂试点实验。",
+      "tags": [
+        "视觉语言动作模型",
+        "数据预处理",
+        "空闲帧移除",
+        "夹爪事件",
+        "遥操作示范",
+        "数据导出",
+        "真实机器人评测",
+        "数据审计"
+      ],
+      "title_zh": "移除空闲帧可能抹除夹爪事件：视觉语言动作微调中的数据导出陷阱",
+      "uncertainty": "仅依据标题与摘要，未提供作者单位、通讯作者、完整实验细节（如数据集规模、训练配置、统计显著性）以及保护窗口规则训练效果；相关判断限于摘要所述。",
+      "why_recommended": "该文揭示了一个容易被忽视但影响显著的数据导出陷阱，并给出可迁移到自身 VLA 数据流水线的审计方法与保护窗口建议，对真实机器人数据质量控制和评测设计有直接参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:48.519933Z",
+      "input_hash": "8ce0e5be34176ed3d753bd490aae93a3caf9e943c3f22b53500d1911fe64e1f8",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
@@ -64831,6 +65351,104 @@
       "reading_scope": "abstract"
     }
   },
+  "387ab0b0832b38528570f004945a2185902fba06160f863ff788cefa470c94f6": {
+    "analysis": {
+      "analysis": "材料未说明作者对问题的具体分析过程；摘要仅给出方法设计与实验结论，未展开理论或误差分析细节。",
+      "challenges": [
+        "迭代采样导致的推理延迟影响闭环响应",
+        "顺序采样依赖难以通过减少评估次数或缓存消除",
+        "视频与动作两种模态采样不一致如何影响最终动作偏差",
+        "并行精化在加速同时保持与顺序采样相当的任务性能",
+        "真实机器人操作中的性能-延迟权衡"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "WAM 迭代采样带来显著推理延迟，限制闭环响应能力",
+          "location": "abstract",
+          "quote": "World Action Models (WAMs) offer a promising approach to robot learning, but iterative sampling incurs substantial inference latency, limiting closed-loop responsiveness."
+        },
+        {
+          "claim": "现有快速采样器与缓存方法通常保留顺序采样依赖",
+          "location": "abstract",
+          "quote": "Fast samplers and caching methods reduce the number or cost of model evaluations but typically retain sequential sampling dependencies."
+        },
+        {
+          "claim": "DASH 是免训练框架，通过并行轨迹精化与动作感知接受准则加速预训练 WAM",
+          "location": "abstract",
+          "quote": "We present DASH, a training-free framework that accelerates pretrained WAMs through parallel trajectory refinement with action-aware acceptance."
+        },
+        {
+          "claim": "使用联合视频-动作速度外推初始化去噪状态，并以 Picard 迭代并行精化多位置",
+          "location": "abstract",
+          "quote": "DASH initializes denoising states using joint video-action velocity extrapolation from the last accepted state and refines multiple positions concurrently through Picard iteration, reducing sequential execution depth."
+        },
+        {
+          "claim": "接受准则基于离线校准的敏感性估计两模态采样不一致对最终动作偏差的贡献",
+          "location": "abstract",
+          "quote": "Its acceptance criterion uses offline-calibrated sensitivities to estimate how sampling inconsistencies in both modalities contribute to final-action deviation from sequential sampling."
+        },
+        {
+          "claim": "接受满足位置相关预算的连续前缀以决定采样窗口推进",
+          "location": "abstract",
+          "quote": "It accepts a contiguous prefix whose cumulative estimated contribution satisfies position-dependent budgets, determining how far the sampling window advances."
+        },
+        {
+          "claim": "在 RoboTwin 2.0 上取得 1.89-2.66 倍加速并保持可比任务性能",
+          "location": "abstract",
+          "quote": "Our approach achieves $1.89$-$2.66\\times$ wall-clock speedups on RoboTwin 2.0 and $1.75$-$2.04\\times$ on LIBERO-Plus over sequential sampling across multiple WAMs, while maintaining comparable task performance."
+        },
+        {
+          "claim": "三项真实世界操作任务上呈现良好的性能-延迟权衡",
+          "location": "abstract",
+          "quote": "Evaluation on three real-world manipulation tasks of increasing difficulty demonstrates a favorable performance-latency trade-off."
+        }
+      ],
+      "experiments": [
+        "在 RoboTwin 2.0 上相较顺序采样取得 1.89-2.66 倍墙钟加速，并在多个 WAM 上保持可比任务性能",
+        "在 LIBERO-Plus 上取得 1.75-2.04 倍墙钟加速，并保持可比任务性能",
+        "在三项难度递增的真实世界操作任务上评估，显示良好的性能-延迟权衡"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "可借助联合视频-动作速度外推初始化去噪状态，并用 Picard 迭代并行精化多个时间位置，从而压缩顺序执行深度；同时利用离线校准的敏感性估计两种模态采样不一致对最终动作偏差的贡献，以位置相关预算控制可接受的前缀长度与采样窗口推进。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出免训练框架 DASH，用于加速预训练 WAM，无需重新训练模型",
+        "基于上一个被接受状态的联合视频-动作速度外推来初始化去噪状态",
+        "通过 Picard 迭代并行精化多个位置，降低顺序执行深度",
+        "接受准则使用离线校准的敏感性，估计视频与动作两模态采样不一致对最终动作相对顺序采样偏差的贡献",
+        "接受满足位置相关预算的累计估计贡献的连续前缀，从而决定采样窗口推进距离"
+      ],
+      "motivation": "WAM 通过迭代采样生成动作，但迭代采样带来显著推理延迟，限制闭环响应能力；现有快速采样器与缓存方法虽减少模型评估次数或代价，却通常保留顺序采样依赖，无法降低串行执行深度。",
+      "primary_topic": "世界动作模型（WAM）测试时推理加速与并行轨迹精化",
+      "relation_to_research": "直接面向世界动作模型（WAM）的推理效率与实时控制问题，涉及测试时加速、并行轨迹精化与真实机器人操作评测，与具身智能、动作生成、长时序采样效率及系统优化研究高度相关。",
+      "relevance_score": 9,
+      "setting": "对预训练的世界动作模型（WAM）进行免训练（training-free）测试时推理加速，应用于机器人操作任务闭环控制；覆盖 RoboTwin 2.0、LIBERO-Plus 仿真基准以及三项真实世界操作任务。",
+      "tags": [
+        "世界动作模型",
+        "测试时加速",
+        "并行采样",
+        "轨迹精化",
+        "视觉动作",
+        "实时控制",
+        "真机操作"
+      ],
+      "title_zh": "通过并行采样加速世界动作模型的测试时推理",
+      "uncertainty": "仅基于标题与摘要，第一单位、通讯作者、方法细节（如敏感性校准方式、超参数）与局限均未提供；实验数字为摘要陈述的区间，未给出具体任务级细节与统计显著性。",
+      "why_recommended": "该方法为免训练、可直接嫁接于预训练 WAM 的测试时加速方案，提供了并行精化加动作感知接受准则的设计思路，并在仿真基准与真实操作任务上报告了加速与性能权衡，对关注实时闭环控制与 WAM 部署效率的研究者具有直接参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:08.265992Z",
+      "input_hash": "3d9b95e6f328f858aec0bc50ea0df9d178b22d000f5c6e87c226b26a632288c0",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "387b4da7b31444f007e0442097f28efc888902b9f8604c584f15315bbe1e50fc": {
     "analysis": {
       "analysis": "作者通过控制逻辑谬误的源标签条件，隔离了源标签对推理质量的影响，并通过在线研究和LLM对比实验进行分析。",
@@ -65156,6 +65774,99 @@
     "provenance": {
       "analyzed_at": "2026-10-12T16:49:50.118482Z",
       "input_hash": "a75c7e12cf06b4b5c80c41c256c59b9212f094a61909ce9781c781852d0cffde",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "38ac3d0a8e3df50af1a19afaca63ae79de1c7a93b22db5cb71492860e112305d": {
+    "analysis": {
+      "analysis": "作者通过反事实指令基准（LIBERO-CF Spatial）隔离“仅改变指令”这一变量，对比同策略在直接输入指令与Deixis两点指代两种接口下的成功率差异；并在VLABench上考察首个抓取物体是否为指令所指，以及在否定指令、两个候选碗、中文与德文翻译指令等条件下重新训练指针模型的效果。",
+      "challenges": [
+        "微调后的VLA策略对演示数据形成先验偏置，忽略语言指令",
+        "如何在保持策略权重固定的情况下，使指令信息有效传递到动作策略",
+        "指代点的选取是否准确，直接决定下游策略能否选中正确物体",
+        "否定指令（negation）与翻译指令（跨语言）等分布变化下的鲁棒性问题",
+        "仅靠两点指代可能丢失指令中的语义细节，读入具体词语的效果因模型而异"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "现有VLA模型在微调后常忽略指令，存在反事实指令失败",
+          "location": "abstract",
+          "quote": "Vision-language-action models fine-tuned on robot demonstrations often ignore the instruction. Asked to pick up a ramekin where they were trained to move a bowl, they move the bowl."
+        },
+        {
+          "claim": "Deixis通过两点将指令信息传递给策略",
+          "location": "abstract",
+          "quote": "Deixis, named after words like \"this\" that refer by pointing, passes the instruction to the policy only as two points."
+        },
+        {
+          "claim": "指针模型由微调的视觉语言模型给出目标与放置点，策略只看以点为中心或掩码的图像和固定提示",
+          "location": "abstract",
+          "quote": "A fine-tuned vision-language model, the pointer, reads instruction and image and marks the object to pick and the place to put it. The policy sees the image centred on or masked around these points, under a fixed prompt."
+        },
+        {
+          "claim": "LIBERO-CF Spatial上反事实指令成功率显著提升",
+          "location": "abstract",
+          "quote": "On LIBERO-CF Spatial, which changes only the instruction, success rises from 7% to 53% for X-VLA and from 20% to 61% for $\\pi_{0.5}$ over the same policy fine-tuned with the instruction."
+        },
+        {
+          "claim": "VLABench上抓取目标更常正确，但只有π0.5完成更多任务，X-VLA在原始指令上受损",
+          "location": "abstract",
+          "quote": "On VLABench, the first object grasped is more often the instructed one, but only $\\pi_{0.5}$ completes more tasks, and X-VLA loses success on the original instructions."
+        },
+        {
+          "claim": "固定策略权重重训指针可提升否定与翻译指令表现",
+          "location": "abstract",
+          "quote": "With policy weights fixed, retraining the pointer on negation raises success on negated instructions, with two candidate bowls, from about one to about eight in ten, and retraining it on translated instructions raises success in Chinese and German."
+        },
+        {
+          "claim": "直接读入词语的效果因模型与条件而异",
+          "location": "abstract",
+          "quote": "Also reading the words changes little on LIBERO-CF Spatial, helps X-VLA with grocery items and hurts $\\pi_{0.5}$ under negation."
+        }
+      ],
+      "experiments": [
+        "LIBERO-CF Spatial上：X-VLA成功率从7%提升到53%，π0.5从20%提升到61%（相对同一用指令微调的策略）",
+        "VLABench上：首个抓取物体更常是指令所指的目标，但仅π0.5完成更多任务，X-VLA在原始指令上成功率下降",
+        "固定策略权重、在否定指令上重训指针后，在有两个候选碗的否定指令场景下成功率从约一成提升到约八成",
+        "在翻译指令上重训指针后，中文与德文指令均获得提升",
+        "直接读入词语（原始指令文本）在LIBERO-CF Spatial上变化很小；对X-VLA在杂货物品上有帮助，但在否定条件下对π0.5有害"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "将指令理解与动作生成解耦：由一个微调的视觉语言模型充当“指针”，从指令与图像中输出两个指代点（要拿的物体、要放的位置），再让动作策略仅以这两个点为中心裁剪或掩码的图像、配合固定提示词来执行，从而让策略通过“指”而非“词”来遵循指令。",
+      "limitations": [
+        "材料未提供作者明确陈述的局限；摘要间接显示：仅π0.5在VLABench上完成更多任务，X-VLA在原始指令上成功率下降，读入词语对π0.5在否定条件下有害，表明方法对策略模型具有选择性依赖"
+      ],
+      "method": [
+        "训练一个微调的视觉语言模型作为“指针”，输入指令与图像，输出两个点：要抓取的目标物体与放置位置",
+        "动作策略接收以这两个点为中心裁剪或在点周围掩码的图像，并配合固定提示词，不使用原始指令文本",
+        "策略权重保持固定，仅重新训练指针模型以适配新指令形式（否定、翻译）"
+      ],
+      "motivation": "作者观察到在机器人演示微调后的VLA模型常常忽略指令，例如被要求拿小烤盅时仍按训练习惯移动碗；因此需要一种机制迫使策略关注指令所指的目标与位置。",
+      "primary_topic": "视觉语言动作模型中的指令遵循与任务接地（通过指代点解耦指令理解与动作策略）",
+      "relation_to_research": "直接涉及视觉语言动作模型的指令遵循与可执行动作生成，属于具身智能核心议题。两点指代式的条件接口为世界动作模型/WAM的指令条件化、以及解耦语言理解与动作执行的系统设计提供了可迁移的方案；方法本身较轻量，对推理效率无额外重工程负担，且包含真实/仿真机器人基准评测。",
+      "relevance_score": 8,
+      "setting": "在机器人演示数据上微调的视觉语言动作模型（VLA）执行操作任务时，面对仅改变指令的反事实设定（如把“拿碗”改为“拿小烤盅”），测试模型是否真正遵循语言指令。",
+      "tags": [
+        "视觉语言动作模型",
+        "指令遵循",
+        "反事实指令",
+        "指代接地",
+        "机器人操作",
+        "策略微调",
+        "模型解耦"
+      ],
+      "title_zh": "Deixis：通过两点遵循反事实机器人指令",
+      "uncertainty": "仅有标题与摘要，未提供全文；无法确认第一单位、通讯作者、具体数据集规模、指针模型结构与训练细节、以及失败模式的定量分析；评分依据摘要中报告的结果与主题相关度。",
+      "why_recommended": "该工作提出一种简洁的“语言理解—动作执行”解耦接口，用两个指代点替代完整指令文本，直观且易于在现有VLA/WAM策略上插拔；摘要报告了显著的反事实指令成功率提升，并系统考察了否定与跨语言指令等泛化情形，对研究指令接地、模型模块化与可迁移条件接口的研究者具有直接参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:10.096812Z",
+      "input_hash": "9b6f7a3039d430799569a646efe0b682eebc164e1f9565722d0179963703cdc7",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
@@ -65903,6 +66614,97 @@
     "provenance": {
       "analyzed_at": "2026-10-11T16:28:29.374169Z",
       "input_hash": "934b6085c76a7e851a5d94d374b4e99a909c4a129074feec57f5c1a8e116f0e3",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "3932ad09b90453356bdaa8ddfd3fe522a2d3db7ca9e901ff13bc04efc4c635dd": {
+    "analysis": {
+      "analysis": "材料未说明",
+      "challenges": [
+        "从图像规划难以捕捉毫米级接触细节",
+        "接触力信息通常在动作失败后才被观测",
+        "难以在未见的接触刚度下校准力尺度",
+        "需要以低延迟评估局部动作扰动",
+        "需要决定何时让反事实引导修改提议动作"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "PreAct是基于力增强世界动作模型的反事实物理推理工具，为LLM规划器提供执行前物理前瞻",
+          "location": "abstract",
+          "quote": "We introduce PreAct, a counterfactual physical reasoning tool built on a force-enhanced world action model that equips an LLM planner with physical foresight before acting."
+        },
+        {
+          "claim": "PreAct预测接触力与物理结果相对于保持静止的变化",
+          "location": "abstract",
+          "quote": "Given a proposed motion, PreAct predicts how contact forces and physical outcomes (such as jamming, slip, or obstructed motion) will change relative to holding still"
+        },
+        {
+          "claim": "预训练使用1000小时人类演示的视觉触觉先验，并采用尺度归一化目标训练双臂模型",
+          "location": "abstract",
+          "quote": "We pre-train visuo-tactile priors on 1,000 h of human demonstrations and transfer them into a single task-agnostic dual-arm model trained with scale-normalized objectives that prevent action-ignoring shortcuts."
+        },
+        {
+          "claim": "推理时进行低延迟局部动作扰动评估、在线力尺度校准和不确定性门控",
+          "location": "abstract",
+          "quote": "At inference time, PreAct evaluates local action perturbations at low latency, calibrates force scale online to unseen contact stiffnesses, and uses uncertainty gating to regulate when counterfactual guidance modifies a proposed action."
+        },
+        {
+          "claim": "在RoboDojo五个接触丰富双臂任务上平均阶段进度从20.8提升到42.2",
+          "location": "abstract",
+          "quote": "Across five contact-rich bimanual tasks in RoboDojo, an LLM agent equipped with PreAct more than doubles average stage progress over vision alone (20.8 to 42.2 out of 100)"
+        },
+        {
+          "claim": "在真实双臂机器人上任务成功率从30%提升到70%",
+          "location": "abstract",
+          "quote": "on a physical dual-arm robot, it lifts task success from 30% to 70% over vision alone"
+        }
+      ],
+      "experiments": [
+        "在RoboDojo的五个接触丰富双臂任务中，配备PreAct的LLM智能体平均阶段进度从仅视觉的20.8提升到42.2（满分100），超过两倍",
+        "同一设置下优于反应式力反馈的24.1，领先18.1分",
+        "在真实双臂机器人上，任务成功率从仅视觉的30%提升到70%"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "可以在执行前用反事实物理推理评估候选动作相对于保持静止的接触力和物理结果变化，从而在失败发生前识别卡滞、滑动或运动受阻等失效模式并修正动作",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "构建基于力增强世界动作模型的反事实物理推理工具PreAct，为LLM规划器提供执行前的物理前瞻",
+        "给定提议运动，预测接触力与物理结果（如卡滞、滑动或运动受阻）相对于保持静止的变化",
+        "在1000小时人类演示上预训练视觉触觉先验，并迁移到单个任务无关的双臂模型",
+        "使用尺度归一化目标训练，防止模型走动作忽略的捷径",
+        "推理时以低延迟评估局部动作扰动",
+        "在线校准力尺度以适配未见接触刚度",
+        "使用不确定性门控调节反事实引导何时修改提议动作"
+      ],
+      "motivation": "精细操作常由毫米级差异决定，但基于大语言模型的机器人智能体主要依赖图像规划，且只在动作失败后才观察接触力，缺乏执行前的物理前瞻能力",
+      "primary_topic": "面向机器人操作的力增强世界动作模型与反事实物理推理工具，用于在执行前进行物理前瞻并修正动作",
+      "relation_to_research": "直接涉及具身智能中的可执行动作生成与执行前物理推理，采用世界动作模型进行接触力与物理结果预测，并关注推理延迟、在线校准与真实机器人评测，与 WAM、世界模型和系统优化方向高度相关",
+      "relevance_score": 9,
+      "setting": "将基于大语言模型的机器人使用智能体与力增强世界动作模型结合，在动作执行前预测接触力和物理结果，并在双臂接触丰富任务及真实双臂机器人上进行评测",
+      "tags": [
+        "具身智能",
+        "世界动作模型",
+        "反事实推理",
+        "视觉触觉先验",
+        "力反馈",
+        "双臂操作",
+        "LLM规划智能体",
+        "动作修正"
+      ],
+      "title_zh": "PreAct：用反事实物理推理工具增强机器人使用智能体",
+      "uncertainty": "仅提供标题与摘要，无法确认第一单位、通讯作者、具体模型架构、训练细节、任务定义、基线设置、延迟数值及局限陈述；相关性判断基于摘要所述方法与评测",
+      "why_recommended": "该工作展示了将力增强世界动作模型作为反事实推理工具嵌入LLM规划器的具体方案，包含防止动作忽略的尺度归一化训练、低延迟扰动评估、在线力尺度校准和不确定性门控，并在仿真与真实双臂机器人上给出提升，对动作生成、物理前瞻与实时机器人控制研究有直接参考价值"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:13.691675Z",
+      "input_hash": "6629275cac84d8019fea2d8c9423be80006a0e0b415320170a1fdc047d0decd8",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
@@ -67842,6 +68644,96 @@
       "reading_scope": "full_text"
     }
   },
+  "3af4e9d5170b638981f0b8ff26d1c7771e3626e3e282ee5741ea97697eab44e5": {
+    "analysis": {
+      "analysis": "材料未说明作者如何分析问题；摘要仅给出了动机性判断（扩散模型隐式学习物理一致性、视觉语言模型可直接建模物理规律）与方法框架，未提供具体问题分析过程。",
+      "challenges": [
+        "视频扩散模型对物理一致性的隐式学习不足以支撑长时序交互中的因果合理性",
+        "需要把视觉语言模型的符号化物理推理转化为可引导扩散生成的结构化中间表示",
+        "关键帧与物体轨迹需与扩散模型推理过程对齐并作为软约束有效整合",
+        "在不增加训练与监督的前提下保持高感知视频质量"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "现有扩散视频方法难以产生物理一致且因果合理的动态，尤其在长时序交互中",
+          "location": "abstract",
+          "quote": "existing methods still struggle to produce videos with physically consistent and causally plausible dynamics, especially in scenarios involving long-horizon interactions"
+        },
+        {
+          "claim": "局限源于视频扩散模型主要隐式学习物理一致性，而视觉语言模型可直接建模物理规律",
+          "location": "abstract",
+          "quote": "video diffusion models primarily learn physical consistency implicitly, while vision-language models can directly model physical laws"
+        },
+        {
+          "claim": "CausalMotion 是无训练框架，通过结构化中间表示注入显式物理推理",
+          "location": "abstract",
+          "quote": "we propose \\textbf{CausalMotion}, a training-free framework that injects explicit physical reasoning into video generation through structured intermediate representations"
+        },
+        {
+          "claim": "核心思想是用视觉语言模型将文本提示分解为因果一致的关键帧序列与以物体为中心的运动轨迹",
+          "location": "abstract",
+          "quote": "decompose a text prompt into a sequence of causally consistent keyframes and object-centric motion trajectories"
+        },
+        {
+          "claim": "这些表示被对齐并作为软约束在推理阶段引导预训练视频扩散模型",
+          "location": "abstract",
+          "quote": "These representations are then aligned and integrated as soft constraints to guide a pretrained video diffusion model during inference."
+        },
+        {
+          "claim": "无需额外训练或监督即可显式建模物体动态与因果转换",
+          "location": "abstract",
+          "quote": "This design enables explicit modeling of object dynamics and causal transitions without requiring additional training or supervision."
+        },
+        {
+          "claim": "实验显示物理合理性与时序连贯性提升，尤其在动力学密集场景，同时保持高感知质量",
+          "location": "abstract",
+          "quote": "Extensive experiments show that our method consistently improves physical plausibility and temporal coherence, particularly in dynamics-intensive scenarios, while maintaining high perceptual video quality."
+        }
+      ],
+      "experiments": [
+        "摘要报告广泛实验显示该方法持续提升物理合理性与时序连贯性，尤其在动力学密集场景中，同时保持较高的感知视频质量；未给出具体数值、基线或数据集细节。"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "将物理推理与视频生成解耦：由视觉语言模型把文本提示分解为因果一致的关键帧序列与以物体为中心的运动轨迹，再将这些结构化表示对齐并作为软约束注入预训练视频扩散模型的推理过程，从而在无需额外训练的情况下显式建模物体动态与因果转换。",
+      "limitations": [
+        "材料未说明作者明确陈述的局限；仅可从摘要推断该方法依赖视觉语言模型分解质量与推理阶段软约束引导，但未给出证据。"
+      ],
+      "method": [
+        "提出 CausalMotion 无训练框架，通过结构化中间表示把显式物理推理注入视频生成",
+        "利用视觉语言模型将文本提示分解为因果一致的关键帧序列",
+        "同时生成以物体为中心的运动轨迹表示",
+        "将关键帧与轨迹对齐并作为软约束，在推理阶段引导预训练视频扩散模型",
+        "不引入额外训练或监督即可显式建模物体动态与因果转换"
+      ],
+      "motivation": "现有扩散视频生成方法虽提升了视觉质量与短期时序连贯性，但仍难以产生物理一致、因果上合理的动态，尤其在长时序交互中；原因在于视频扩散模型主要隐式学习物理一致性，而视觉语言模型能够直接建模物理规律。",
+      "primary_topic": "面向因果物理一致性的无训练视频扩散生成",
+      "relation_to_research": "与具身智能、世界模型和物理人工智能相关：其核心是让生成模型具备因果与物理一致的长时序动态，采用视觉语言模型提供结构化先验并在推理时约束扩散模型，这一“推理—生成解耦 + 推理时约束”思路可迁移到世界模型的物理一致性约束与长时序预测；但不直接涉及可执行动作生成、VLA/WAM 策略、模型压缩或真实机器人评测，故相关性为中等。",
+      "relevance_score": 5,
+      "setting": "文本到视频生成，重点针对长时序交互及动力学密集场景；在推理阶段用视觉语言模型的结构化中间表示引导预训练视频扩散模型，不新增训练或监督。",
+      "tags": [
+        "视频扩散模型",
+        "物理一致性",
+        "因果推理",
+        "视觉语言模型",
+        "关键帧",
+        "物体运动轨迹",
+        "无训练推理时引导"
+      ],
+      "title_zh": "CausalMotion：将结构化物理推理作为关键帧与轨迹引导的无训练视频生成",
+      "uncertainty": "仅提供标题与摘要，未提供全文，因此无法核实第一单位、通讯作者、具体实验设置与数值、方法细节（如如何对齐关键帧与轨迹）以及作者明确陈述的局限；相关性评分基于摘要推断，可能与全文实际内容存在偏差。",
+      "why_recommended": "对关注世界模型物理一致性与长时序动态的研究者有参考价值：它展示了用视觉语言模型产生关键帧与物体轨迹作为软约束、无训练地提升扩散模型因果合理性的系统设计，可作为物理先验注入与推理时引导的对照方案。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:27.157576Z",
+      "input_hash": "c68bbb469d9441a5bb68aa65a57ddc8f9e62ea1b7ec94af643eab5a09d6f34ca",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "3b15f524f0b0469b4bff681a197a18ff61bc0114865ebb7b88e599352c5d4e5b": {
     "analysis": {
       "analysis": "摘要指出问题在于既有推理模型将中间决策压缩为单一表示，隐藏了可被选择或修改的备选方案；并通过对原生动作分布做同样引导无可靠增益，来对比说明显式计划分布的作用。",
@@ -68252,6 +69144,92 @@
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "full_text"
+    }
+  },
+  "3bb76fd7c37a98920f716e376501275a689d2227cf5b38e4ba11a9c49a3c1a7a": {
+    "analysis": {
+      "analysis": "材料未说明：摘要仅给出设计观察与分层架构，未展开问题分析过程。",
+      "challenges": [
+        "移动与物体操作的持续协调",
+        "跨多样任务和环境学习",
+        "大规模全身示范采集成本高",
+        "在单一去噪过程中让全身运动生成受交互相位引导而非直接依赖视觉上下文"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "论文提出面向人形机器人全身移动操作的由粗到细世界-动作模型 γ₀。",
+          "location": "abstract",
+          "quote": "we present $\\gamma_0$, a coarse-to-fine world-action model for humanoid whole-body loco-manipulation."
+        },
+        {
+          "claim": "核心观察是同一手-物交互可由不同全身运动实现，从而可用人类交互先验指导全身运动生成。",
+          "location": "abstract",
+          "quote": "Our approach builds on the observation that the same hand-object interaction can be realized through different whole-body motions."
+        },
+        {
+          "claim": "模型以三层抽象运行，分别预测高层意图、生成全身运动并转化为底层电机指令。",
+          "location": "abstract",
+          "quote": "$\\gamma_0$ operates at three levels of abstraction."
+        },
+        {
+          "claim": "System 1 在单次去噪过程中仅通过 System 2 演化的交互状态访问视觉上下文。",
+          "location": "abstract",
+          "quote": "Within a single denoising process, interaction-mediated asymmetric attention gives System 1 access to visual context only through the evolving interaction states of System 2."
+        },
+        {
+          "claim": "训练使用超过 11,000 小时、运动标注程度不一的第一人称操作示范。",
+          "location": "abstract",
+          "quote": "We train $\\gamma_0$ on over 11,000 hours of egocentric manipulation demonstrations with varying levels of motion annotation."
+        },
+        {
+          "claim": "真实机器人实验中 γ₀ 优于所有被评估基线。",
+          "location": "abstract",
+          "quote": "In real-world experiments on the physical robot, $\\gamma_0$ outperforms all evaluated baselines"
+        }
+      ],
+      "experiments": [
+        "在 LocoManiLab 与 HumanoidArena 上进行广泛评测，γ₀ 在多样人形移动操作任务上表现有竞争力，尤其是在需要移动与物体操作持续协调的任务上。",
+        "在真实机器人实验中，γ₀ 优于所有被评估基线，展示其在日常环境中跨连续交互协调全身运动的能力。"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "同一手-物交互可以由不同的全身运动实现，因此可从大规模第一人称人类示范中学习交互先验，并用其指导人形机器人全身运动生成。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出由粗到细的世界-动作模型 γ₀，以三层抽象运行：System 2 联合预测未来第一人称视频与交互轨迹，表示高层意图。",
+        "System 1 根据高层意图生成人形机器人协调的全身运动，以实现预期交互。",
+        "System 0 通过高频全身人形控制器将运动转化为底层电机指令。",
+        "在单次去噪过程中使用交互介导的非对称注意力，使 System 1 仅通过 System 2 不断演化的交互状态访问视觉上下文。",
+        "使用超过 11,000 小时、运动标注程度不一的第一人称操作示范进行训练。"
+      ],
+      "motivation": "人形机器人全身移动操作需要持续协调移动与物体交互，但收集大规模全身示范成本高，因此需要利用较便宜的第一人称人类交互示范来学习交互先验并指导全身运动生成。",
+      "primary_topic": "人形机器人全身移动操作的世界-动作模型与分层动作生成",
+      "relation_to_research": "直接涉及具身智能中的世界-动作模型、长时序视频与交互轨迹预测、分层动作生成与实时全身控制，且包含真实人形机器人评测，与当前关注的世界模型、视觉语言动作模型及系统优化方向高度一致。",
+      "relevance_score": 9,
+      "setting": "人形机器人在多样化任务与环境中完成全身移动操作，输入来自大规模第一人称视角人类操作示范，输出为高频全身运动控制指令。",
+      "tags": [
+        "世界-动作模型",
+        "人形机器人",
+        "全身移动操作",
+        "由粗到细建模",
+        "分层动作生成",
+        "异步注意力",
+        "真实机器人评测"
+      ],
+      "title_zh": "Gamma-Zero（γ₀）：面向人形机器人全身移动操作由粗到细的世界-动作模型",
+      "uncertainty": "仅依据标题与摘要，未提供第一单位、通讯作者、具体实验数字、消融结果与局限性；对方法细节和性能优势的判断受摘要概述限制。",
+      "why_recommended": "该工作将世界模型预测与动作生成统一到三层结构中，并以交互介导的非对称注意力衔接视觉上下文与运动生成，同时利用大规模第一人称示范缓解全身示范稀缺问题；其分层设计与真实机器人评测对具身智能、世界动作模型和实时控制研究具有直接参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:37.483157Z",
+      "input_hash": "9af234af77e1263be07ee4deb29f91770b2a6d900caebe0770a2285338496e48",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
     }
   },
   "3bc138a9484040977f9adb386ef82eeb32a1a773c7b7a7e1d13f73639b7bde90": {
@@ -72502,6 +73480,97 @@
     "provenance": {
       "analyzed_at": "2026-10-19T10:11:13.253961Z",
       "input_hash": "7ff802c4e09188352d604967493125d300d5b9f4104814c54dceaf1a24468417",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "3fa78834b8b54d363ff05dfc0047c705aa6a2b9b01089d356a793b5b5ce3b4b2": {
+    "analysis": {
+      "analysis": "摘要说明作者通过消融实验分析时间变化条件化相对于完整状态预测和无变化基线在 PDMS 上的表现，但未给出更详细的问题分析过程。",
+      "challenges": [
+        "如何在预训练模型自身的视觉空间中学习场景演化表示，而不依赖外部视觉教师",
+        "如何在推理时不使用未来观测，仍通过轻量规划头生成连续轨迹",
+        "如何桥接未来监督的前瞻表示与可部署规划之间的差异",
+        "如何超越轨迹模仿，优化安全性、前进性与舒适性"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "论文提出使用紧凑、多时间尺度的变化 token 来把前瞻聚焦于场景演化。",
+          "location": "abstract",
+          "quote": "We introduce AlterVLA, a vision-language-action framework that uses compact, multi-horizon change tokens to focus foresight on scene evolution and provide complementary information for trajectory planning."
+        },
+        {
+          "claim": "在预训练模型自身的视觉空间中学习这些表示，避免依赖外部视觉教师。",
+          "location": "abstract",
+          "quote": "Learning these representations in the pretrained model's own visual space avoids reliance on an external visual teacher."
+        },
+        {
+          "claim": "预测变化在共享骨干中作为直接规划条件，并通过轻量头生成连续轨迹，推理时不使用未来观测。",
+          "location": "abstract",
+          "quote": "Predicted changes serve as direct planning conditions within a shared backbone, enabling continuous trajectory generation through a lightweight head without requiring future observations at inference."
+        },
+        {
+          "claim": "论文采用四阶段训练流程，并用强化学习精炼策略。",
+          "location": "abstract",
+          "quote": "Accordingly, a four-stage training pipeline is developed to bridge future-supervised foresight and deployable planning."
+        },
+        {
+          "claim": "使用单前视相机在 NAVSIM v1 与 NAVSIM v2 上取得所报告指标。",
+          "location": "abstract",
+          "quote": "Using a single front-view camera, AlterVLA achieves 88.53 PDMS on NAVSIM v1 and 87.82 EPDMS on NAVSIM v2 under supervised fine-tuning."
+        },
+        {
+          "claim": "强化微调后在 NAVSIM v1 上达到 90.94 PDMS。",
+          "location": "abstract",
+          "quote": "With reinforcement fine-tuning, it achieves 90.94 PDMS on NAVSIM v1."
+        },
+        {
+          "claim": "消融实验显示时间变化条件化优于完整状态预测和无变化基线。",
+          "location": "abstract",
+          "quote": "Ablations show that temporal-change conditioning outperforms full-state prediction and the no-change baseline in PDMS."
+        }
+      ],
+      "experiments": [
+        "在监督微调下，使用单前视相机在 NAVSIM v1 上达到 88.53 PDMS，在 NAVSIM v2 上达到 87.82 EPDMS",
+        "使用强化微调后在 NAVSIM v1 上达到 90.94 PDMS",
+        "消融实验显示，时间变化条件化在 PDMS 上优于完整状态预测和无变化基线"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "使用紧凑的多时间尺度变化 token，在预训练模型自身的视觉空间中学习这些表示，从而避免依赖外部视觉教师，并让预测变化直接作为共享骨干中的规划条件。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "引入紧凑、多时间尺度的变化 token，聚焦场景演化而非完整未来表示",
+        "在预训练模型自身的视觉空间中学习变化表示，不依赖外部视觉教师",
+        "将预测变化作为共享骨干中的直接规划条件，通过轻量头生成连续轨迹，推理时不使用未来观测",
+        "采用四阶段训练流程：先用 oracle changes 学习规划接口，再在引入预测变化时保持该接口，随后通过强化学习精炼策略",
+        "使用强化学习优化安全性、前进性与舒适性"
+      ],
+      "motivation": "预测完整未来表示可能把建模容量浪费在当前观测中已存在的视觉内容上，作者希望把前瞻聚焦于场景变化，并为轨迹规划提供互补信息。",
+      "primary_topic": "视觉-语言-动作模型与自动驾驶中的未来场景变化预测",
+      "relation_to_research": "该工作属于具身智能中视觉-语言-动作模型与长时序预测的相邻方向，关注可执行轨迹生成、未来场景演化表示以及通过强化学习进行策略优化，其变化 token 与前置预测条件化思路可迁移到具身智能规划与世界模型研究。",
+      "relevance_score": 8,
+      "setting": "仅使用单前视相机的自动驾驶规划任务，在NAVSIM v1 与 NAVSIM v2 基准上评估，推理时不使用未来观测。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "自动驾驶",
+        "时间变化预测",
+        "轨迹规划",
+        "强化学习",
+        "长时序预测"
+      ],
+      "title_zh": "AlterVLA：面向自动驾驶的潜在时间变化预测视觉-语言-动作模型",
+      "uncertainty": "仅提供标题与摘要，无法确认第一单位、通讯作者、具体视觉语言模型骨干、训练细节与局限，也无法核实实验设置和消融的完整统计信息。",
+      "why_recommended": "论文提供了在预训练模型视觉空间内学习紧凑时间变化表示、并将其直接作为规划条件的设计，以及未来监督与强化学习结合的阶段化训练流程，对动作生成、长时序预测和真实机器人评测相关研究具有方法启发。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:32.121023Z",
+      "input_hash": "4edfa02883026baeb25cfdc3ffba37363a559f1765ccc60c6cc00fa5e9cc74b2",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
@@ -77629,6 +78698,85 @@
       "reading_scope": "abstract"
     }
   },
+  "43bc0828c9de82e4d3cbf83ad54d905efe3ad1d25ce8d45abe80d7ad2fc05557": {
+    "analysis": {
+      "analysis": "摘要说明作者通过带区域标注的机器人演示训练眼动教师，针对同一帧用抓取提示与放置提示引导教师关注夹爪尖端、物体及放置目标，并生成离线热图来监督骨干网络的文本到视觉注意力；具体问题分析细节材料未说明。",
+      "challenges": [
+        "单条指令下不同阶段需要关注不同空间关系，视觉注意需要随任务提示变化",
+        "跨模态（视觉-语言骨干到动作专家）条件化信息的有效传递",
+        "在训练中引入监督而不增加推理时的额外教师开销"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "模型采用逐层跨塔条件化，将骨干八个全注意力层的键和值提供给动作专家对应块",
+          "location": "abstract",
+          "quote": "Each of the vision-language backbone's eight full-attention layers supplies keys and values from the observation prefix to a corresponding block in a flow-matching action expert."
+        },
+        {
+          "claim": "眼动教师离线生成热图监督骨干的文本到视觉注意力，推理时无需教师",
+          "location": "abstract",
+          "quote": "The teacher generates heatmaps offline to supervise the backbone's text-to-visual attention during training. The policy requires no gaze teacher at inference time."
+        },
+        {
+          "claim": "在LIBERO与RoboCasa Panda上取得明确成功率并超过π0.5",
+          "location": "abstract",
+          "quote": "LongcheerVLA-1 achieves mean success rates of 98.30% on LIBERO and 68.2% on RoboCasa Panda, exceeding the published results for $\\pi_{0.5}$ by 1.45 and 6.1 percentage points, respectively."
+        },
+        {
+          "claim": "长时序任务LIBERO-10上取得95.8%成功率",
+          "location": "abstract",
+          "quote": "The largest gain across the four LIBERO suites occurs on LIBERO-10, where our policy achieves 95.8% success on long-horizon tasks compared with 92.4% for $\\pi_{0.5}$."
+        }
+      ],
+      "experiments": [
+        "在LIBERO上平均成功率为98.30%，在RoboCasa Panda上为68.2%",
+        "相较已发表的π0.5结果分别高出1.45和6.1个百分点",
+        "四个LIBERO套件中最大提升出现在LIBERO-10，长时序任务成功率95.8%，对比π0.5的92.4%",
+        "预训练模型权重已公开"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "将视觉-语言骨干全部八个全注意力层的键和值按层提供给流匹配动作专家的对应模块，并用离线眼动教师生成的热图监督骨干的文本到视觉注意力，从而在推理时不依赖眼动教师。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "构建视觉-语言-动作模型，视觉-语言骨干的八个全注意力层逐层向流匹配动作专家的对应块提供来自观测前缀的键和值",
+        "在带选定帧区域标注的机器人演示上训练眼动教师",
+        "同一帧下，抓取提示引导教师关注夹爪尖端和物体，放置提示还聚焦目标位置",
+        "教师离线生成热图，用于训练时监督骨干网络的文本到视觉注意力",
+        "推理时策略不需要眼动教师",
+        "在13,284小时人类与机器人演示数据上预训练，并在两个仿真基准上分别微调"
+      ],
+      "motivation": "机器人在执行单条指令时，需要在抓取、搬运和放置等不同阶段跟踪不同的空间关系；作者希望通过任务提示引导的视觉注意监督，使策略在不同任务阶段关注正确区域。",
+      "primary_topic": "视觉-语言-动作（VLA）模型预训练与跨塔条件化",
+      "relation_to_research": "论文直接涉及视觉-语言-动作模型预训练、具身智能中的动作生成与长时序任务评测，属于当前研究画像的核心主题；其跨塔条件化与训练期眼动监督设计可为推理效率与真实机器人评测提供参考。",
+      "relevance_score": 9,
+      "setting": "研究机器人视觉-语言-动作模型，在人类与机器人演示数据上预训练，并分别在两个仿真基准（LIBERO 与 RoboCasa Panda）上微调评测。",
+      "tags": [
+        "VLA",
+        "具身智能",
+        "机器人学习",
+        "跨塔条件化",
+        "眼动监督",
+        "流匹配",
+        "长时序任务",
+        "预训练"
+      ],
+      "title_zh": "LongcheerVLA-1：用于视觉-语言-动作预训练的眼动正则化跨塔条件化方法",
+      "uncertainty": "仅有标题与摘要，第一单位、通讯作者、具体局限、真实机器人实验细节及方法实现细节均未提供；评测均为仿真基准，真实机器人泛化能力无法判断。",
+      "why_recommended": "该方法在推理阶段不引入眼动教师，同时通过分层跨塔条件化提升长时序任务表现，并给出了仿真基准上与π0.5的明确对比，适合关注VLA预训练、条件化设计及长时序预测的研究者阅读。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:48.682433Z",
+      "input_hash": "31a867be44e8b17c1b17ac3a569992eb3257391fd4aad15ee6331e88fdd2e1ff",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "43c79d6a52afde972c4a3ae0c7783e476891784a137081e5cd7afb59988a80a5": {
     "analysis": {
       "analysis": "作者将失败原因分析为两点：（1）生成模型缺少面向真实机器人执行的显式物理感知目标，从而产生物理幻觉；（2）该问题在OOD用户输入下会被放大。据此提出用物理引导生成提高可执行性，并用显式风险指标驱动的多阶段安全门控来过滤不安全或不可执行的生成结果。",
@@ -79631,6 +80779,97 @@
     "provenance": {
       "analyzed_at": "2026-09-04T09:04:15.141852Z",
       "input_hash": "558a472713365629814e2491579a7e6b4f223fddd293575e691d0834b9066917",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "458e5ae273ae4228964daf4eb70bc5337850709fc309275b5710ab69c9ba2827": {
+    "analysis": {
+      "analysis": "作者通过比较有指令与无指令时初始去噪速度的差异来估计语言敏感性，并据此判断应施加何种引导：差异小时触发短暂的视觉与速度联合引导，差异大时仅使用速度引导，直到通过本体感知检测到抬升后让原生策略恢复控制。",
+      "challenges": [
+        "视觉捷径导致策略忽略语言指令",
+        "持续反事实引导带来的计算成本上升",
+        "过度引导可能破坏抓取或放置",
+        "需在不知道任务正确完成时刻的情况下决定何时停止引导"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "现有反事实引导持续施加会增加计算成本并可能干扰操作",
+          "location": "abstract",
+          "quote": "Existing counterfactual action guidance (CAG) makes actions more responsive to language, but sustained guidance increases computational cost and may disrupt grasping or placement."
+        },
+        {
+          "claim": "作者发现对中间视觉表征的短暂编辑可纠正错误伸手，速度引导有助于完成操作",
+          "location": "abstract",
+          "quote": "We find that brief edits to intermediate visual representations can redirect incorrect reaches, while velocity guidance can help complete manipulation."
+        },
+        {
+          "claim": "路由器依据有指令与无指令时的初始去噪速度估计语言敏感性",
+          "location": "abstract",
+          "quote": "We propose a training-free router that estimates language sensitivity from initial denoising velocities with and without the instruction."
+        },
+        {
+          "claim": "差异较小时触发短暂的视觉与速度联合引导",
+          "location": "abstract",
+          "quote": "Small differences trigger brief joint visual and velocity guidance."
+        },
+        {
+          "claim": "差异较大时仅触发速度引导，直到通过本体感知检测到抬升后恢复原生策略",
+          "location": "abstract",
+          "quote": "Larger differences trigger velocity guidance alone until the robot detects a lift through proprioception. The native policy then resumes control."
+        },
+        {
+          "claim": "在 LIBERO-CF 上相对两种全时域 CAG 提升忠实成功率并减少 VLM 调用",
+          "location": "abstract",
+          "quote": "On LIBERO-CF, we improve faithful success by 11.6 and 10.0 percentage points over full-horizon action- and velocity-space CAG, respectively, with 23.4% and 29.0% fewer vision-language model calls."
+        },
+        {
+          "claim": "方法也在 WidowX-250S 上进行了测试",
+          "location": "abstract",
+          "quote": "We also test our method on a WidowX-250S."
+        }
+      ],
+      "experiments": [
+        "在 LIBERO-CF 上，相比全时域动作空间反事实动作引导，忠实成功率提升 11.6 个百分点，视觉语言模型调用减少 23.4%",
+        "在 LIBERO-CF 上，相比全时域速度空间反事实动作引导，忠实成功率提升 10.0 个百分点，视觉语言模型调用减少 29.0%",
+        "在 WidowX-250S 上也进行了测试"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "对中间视觉表征的短暂编辑可以纠正错误伸手，而速度引导有助于完成操作；因此引导应被“路由”到恰当的表示空间与时间窗口，而非全程施加。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出免训练路由器，从有指令与无指令条件下的初始去噪速度估计语言敏感性",
+        "语言敏感性差异较小时，触发短暂的视觉表征与速度联合引导",
+        "语言敏感性差异较大时，仅触发速度引导",
+        "通过本体感知检测到抬升后停止引导，恢复原生 VLA 策略控制"
+      ],
+      "motivation": "VLA 策略可能因学到的视觉捷径而在被要求操作不同物体时仍抓取熟悉物体；现有反事实动作引导虽能提升语言响应性，但持续引导会增加计算成本，并可能干扰抓取或放置。",
+      "primary_topic": "视觉语言动作（VLA）策略的免训练推理时引导与计算开销控制",
+      "relation_to_research": "直接面向具身智能中的视觉语言动作策略可执行动作生成，通过推理时引导缓解语言—动作错配，并通过路由与停止准则降低推理开销、避免干扰真实操作，与实时控制和系统优化相关。",
+      "relevance_score": 8,
+      "setting": "视觉语言动作策略在语言条件下执行操作任务时的推理时干预：在去噪轨迹中决定何时、在哪个空间施加引导，并在检测到机器人完成抬升后恢复原生策略控制。",
+      "tags": [
+        "VLA",
+        "反事实动作引导",
+        "免训练路由",
+        "双空间引导",
+        "推理效率",
+        "机器人操作",
+        "语言敏感性"
+      ],
+      "title_zh": "在何处与何时进行引导：面向视觉语言动作策略的免训练双空间引导",
+      "uncertainty": "仅依据标题与摘要，缺少全文；路由器阈值、语言敏感性度量的具体形式、WidowX-250S 实验细节与结果、以及作者明确陈述的局限均未提供。",
+      "why_recommended": "提供了一种免训练、低侵入的推理时干预思路：用语言敏感性决定引导空间，用本体感知事件决定停止时机，在提升指令忠实度的同时减少模型调用，对 VLA 部署效率与真实机器人评测有可迁移价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:41.413092Z",
+      "input_hash": "4a82b81ca7108ad3829f8cff053e34769983b1c7797469a72e2613c5ea8d126d",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
@@ -84866,6 +86105,111 @@
       "reading_scope": "abstract"
     }
   },
+  "49b7e25a5ec0b390a99735e7b726481e9f91764f9e050bf7d4c0188801972d92": {
+    "analysis": {
+      "analysis": "作者先通过对比展示动作退化现象（如InstructVLA-G在九个设置上平均53.0%成功，低于其专门教师InstructVLA-E的56.0%），再据此提出以历史模型状态为内在教师的双教师自适应蒸馏与双层数据剪枝，并设计细粒度VLA Score对推理、意图、动作与对齐进行解耦评估；实验上在SimplerEnv九个设置与八个多模态基准上做对比，并构建自回归变体验证可迁移性。",
+      "challenges": [
+        "推理后训练导致专门VLA的动作执行精度下降（动作退化）",
+        "传统硬标签监督稀疏且粗粒度，难以同时传递动作精度与逻辑连贯性",
+        "带推理标注的训练数据中冗余具身推理内容会干扰动作学习",
+        "机器人操作成功率单一指标难以区分理解错误、目标选择错误与控制信号不准确等失败模式",
+        "蒸馏需要额外的教师前向计算，增加训练开销"
+      ],
+      "corresponding_authors": [
+        "Feng Zhao"
+      ],
+      "evidence": [
+        {
+          "claim": "推理VLA相对专门VLA出现动作性能下降（动作退化）",
+          "location": "abstract",
+          "quote": "However, we observe that the resulting reasoning VLA exhibits degraded action performance compared to the specialist VLA before fine-tuning. We define this phenomenon as action degeneration."
+        },
+        {
+          "claim": "DualVLA以历史模型状态作为内在教师进行双教师自适应蒸馏",
+          "location": "abstract",
+          "quote": "DualVLA introduces a dual-teacher adaptive distillation strategy that treats historical model states as intrinsic teachers, assigning domain-specific supervision to enhance action generation without sacrificing reasoning."
+        },
+        {
+          "claim": "双层数据剪枝过滤冗余具身推理并带来20.4%推理速度提升",
+          "location": "abstract",
+          "quote": "we propose a dual-layer data pruning method to filter redundant embodied reasoning, alleviating interference with action learning while achieving a 20.4% increase in inference speed."
+        },
+        {
+          "claim": "DualVLA在SimplerEnv九个设置上平均60.9%成功率",
+          "location": "abstract",
+          "quote": "In a single SimplerEnv run, DualVLA averaged 60.9% success across nine settings, compared with 53.0% for InstructVLA-G on the same settings."
+        },
+        {
+          "claim": "VLA Score将性能解耦为推理、意图、动作与对齐四个维度",
+          "location": "abstract",
+          "quote": "we present VLA Score, a fine-grained metric that decouples performance into reasoning, intention, action, and alignment."
+        },
+        {
+          "claim": "双教师蒸馏与选择性推理监督在九个SimplerEnv设置上较InstructVLA-G提高7.9个百分点",
+          "location": "supplied_full_text",
+          "quote": "Dual-teacher distillation and selective reasoning supervision improved mean manipulation success over InstructVLA-G by 7.9 percentage points across nine SimplerEnv settings."
+        },
+        {
+          "claim": "单次运行无法确定差异在不同随机种子下的变化",
+          "location": "supplied_full_text",
+          "quote": "The single run does not establish how this difference varies across seeds."
+        },
+        {
+          "claim": "蒸馏需要训练时额外的教师前向计算",
+          "location": "supplied_full_text",
+          "quote": "Distillation also requires additional teacher forward passes during training."
+        }
+      ],
+      "experiments": [
+        "SimplerEnv九个设置：DualVLA平均60.9%成功率，较InstructVLA-G高7.9个百分点、较InstructVLA-E高4.9个百分点、较ThinkACT高3.8个百分点",
+        "八个多模态基准：DualVLA平均65.4分",
+        "双层数据剪枝带来20.4%的推理速度提升",
+        "自回归变体OpenVLA-Dual在动作指标上超过动作教师OpenVLA（29.8 vs. 27.2），在推理指标上超过推理教师ECoT（7.2 vs. 4.9）",
+        "评测设置：在Google Robot的Open/Close Drawer、Pick Can、Move Near（VM与VA）以及WidowX的Put Spoon、Put Carrot、Stack Blocks上进行；DualVLA仅报告单次运行结果"
+      ],
+      "first_affiliation": "MoE Key Laboratory of Brain-inspired Intelligent Perception and Cognition, University of Science and Technology of China",
+      "insight": "作者将推理VLA的构建视为一种马尔可夫式演化过程，性能取决于从先前状态有效继承知识：专门VLA（SVLA）提供执行精度，推理VLM（RVLM）提供认知深度；以这两个“历史状态”作为内在教师提供软标签监督，可克服传统硬标签稀疏、粗粒度的监督不足，并需在数据层面过滤冗余具身推理以减轻对动作学习的干扰。",
+      "limitations": [
+        "单次运行无法确定该差异在不同随机种子下的变化",
+        "在Pick Can (VA)与Stack Blocks上成功率下降",
+        "蒸馏在训练时需要额外的教师前向计算",
+        "VLA Score依赖所检索示例与多模态裁判的质量，裁判分数需结合任务结果与轨迹检查解读",
+        "未来需要测试对不同裁判与知识库的敏感性，尤其是迁移到所研究之外的机器人与任务时"
+      ],
+      "method": [
+        "后训练框架DualVLA：将VLA发展建模为马尔可夫式演化过程，同时保留执行精度与认知深度",
+        "双教师自适应蒸馏策略：将专门VLA与推理VLM等历史模型状态视为内在教师，按领域（机器人数据与推理数据）分配差异化软标签监督",
+        "双层数据剪枝：过滤冗余具身推理数据，减轻其对动作学习的干扰并提升推理速度",
+        "VLA Score细粒度指标：将性能解耦为推理、意图、动作与对齐四个维度",
+        "检索增强的VLM裁判：构建100条多样化轨迹与专家精修的VLA知识库，通过任务检索与场景检索提供少样本上下文指导评分",
+        "自回归变体OpenVLA-Dual：将双教师蒸馏应用于OpenVLA与ECoT以验证可迁移性"
+      ],
+      "motivation": "作者观察到：先在机器人演示上训练专门VLA、再混入带标注机器人数据与多模态数据以恢复推理后，所得推理VLA的动作表现相比微调前的专门VLA出现退化，作者将其定义为“动作退化”。动机是在不牺牲推理能力的前提下恢复并提升动作执行精度。",
+      "primary_topic": "推理型视觉-语言-动作（VLA）模型的后训练与动作执行保持",
+      "relation_to_research": "该论文直接针对推理型VLA的动作执行退化问题，提出后训练蒸馏与数据剪枝方案，兼顾可执行动作生成精度与推理能力，并报告推理速度提升与细粒度动作/意图/对齐指标，与具身智能、VLA模型、动作生成与系统效率方向高度相关；但未涉及世界模型、长时序预测或模型压缩等主题。",
+      "relevance_score": 9,
+      "setting": "在机器人操作数据与多模态数据混合的VLA后训练场景中，保留专门动作模型的执行精度同时恢复或维持多模态推理能力；评测基于SimplerEnv九个设置与八个多模态基准。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "动作退化",
+        "双教师蒸馏",
+        "数据剪枝",
+        "多模态推理",
+        "机器人操作",
+        "推理效率"
+      ],
+      "title_zh": "DualVLA：面向推理视觉-语言-动作模型鲁棒动作执行的双教师蒸馏",
+      "uncertainty": "证据仅含标题、摘要与正文节选，方法细节（如蒸馏损失形式、剪枝具体规则）未完整呈现；期刊/会议与部分实验表格细节未提供；SimplerEnv结果为单次运行且部分设置成功率下降，外推需谨慎。",
+      "why_recommended": "对关注VLA后训练、动作执行鲁棒性、推理与动作能力平衡、训练/推理效率以及机器人评测指标设计的研究者有直接参考价值；双教师蒸馏思想与VLA Score评测框架可迁移到其他VLA与具身系统研究。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:08:43.865027Z",
+      "input_hash": "04bb4227718dee9128191a917bdd4f1df57326cac732abd03cc31ab234ac9b22",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "full_text"
+    }
+  },
   "49ba8d991315beaece4220f326af7105b94e381f9b3fed46469c2ef57bd1977d": {
     "analysis": {
       "analysis": "作者分析了世界模型预测质量与 rollout 成功率之间的相关性，以提供对WAM性能和改进方向的见解。",
@@ -86259,6 +87603,85 @@
     "provenance": {
       "analyzed_at": "2026-09-03T09:08:40.380879Z",
       "input_hash": "162501354885936c941529ee2fc30899322be7bde74bd93218266e895b498c7b",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "4b3f1b4d1a66d68f2df3908d242189b6aa34faf54adcd9994aae34bd00b6c458": {
+    "analysis": {
+      "analysis": "摘要指出主流方法与现有记忆增强方法将记忆置于策略侧外部上下文，未进入 VLA 推理的潜在嵌入空间；作者据此提出将记忆原生地重建为潜在 token 并直接交织进推理序列的思路。材料未说明更具体的分析过程。",
+      "challenges": [
+        "长时序任务中的时间依赖建模",
+        "记忆表示与 VLA 原生潜在空间不兼容",
+        "检索与压缩历史经验的效率与上下文长度约束",
+        "短期与长期记忆的协调组织"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "主流 VLA 模型基于马尔可夫假设从当前观测预测动作，难以处理长时序、时间依赖任务。",
+          "location": "abstract",
+          "quote": "Mainstream Vision-Language-Action (VLA) models predict actions primarily from the current observation under a Markovian assumption, thus struggling with long-horizon, temporally dependent tasks."
+        },
+        {
+          "claim": "现有记忆增强 VLA 将记忆留在 VLA 推理的原生潜在嵌入空间之外。",
+          "location": "abstract",
+          "quote": "However, they leave memory outside the native latent embedding space of VLA reasoning, preventing historical experience from being fluidly interleaved with multimodal reasoning and action formation."
+        },
+        {
+          "claim": "LaMem-VLA 将历史经验重建为潜在记忆 token 并与 VLA 推理直接交织。",
+          "location": "abstract",
+          "quote": "we introduce LaMem-VLA, a latent-memory-native framework that reconstructs historical experience into latent memory tokens and directly interweaves them with VLA reasoning."
+        },
+        {
+          "claim": "方法包含 curator、seeker、condenser 与 weaver 四个协同组件。",
+          "location": "abstract",
+          "quote": "At its core, LaMem-VLA introduces four coordinated components: (i) a curator that organizes historical experience into two complementary short-term and long-term memory vaults; (ii) a seeker that queries both vaults using the multimodal cognition to retrieve context-relevant evidence; (iii) a condenser that reconstructs the retrieved evidence into compact short-term and long-term latent memory tokens; and (iv) a weaver that injects these memory tokens with the current observation and instruction into one continuous embedding sequence."
+        },
+        {
+          "claim": "方法在 SimplerEnv 与 LIBERO 上评估并报告优越性。",
+          "location": "abstract",
+          "quote": "Extensive experiments on SimplerEnv and LIBERO demonstrate the superiority of our LaMem-VLA."
+        }
+      ],
+      "experiments": [
+        "在 SimplerEnv 和 LIBERO 上开展实验，摘要称实验证明了 LaMem-VLA 的优越性；未提供具体数值结果"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "将历史经验表示为紧凑的短期与长期潜在记忆 token，并在同一连续潜在空间中与当前观测和指令拼接、参与 VLA 推理，从而在有限上下文下让记忆直接引导动作生成。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "构建潜在记忆原生框架 LaMem-VLA，将历史经验重建为潜在记忆 token 并与 VLA 推理直接交织",
+        "curator：将历史经验组织为短期和长期两个互补记忆库",
+        "seeker：利用多模态认知查询两个记忆库以检索上下文相关证据",
+        "condenser：将检索到的证据重建为紧凑的短期与长期潜在记忆 token",
+        "weaver：将记忆 token 与当前观测、指令注入同一连续嵌入序列"
+      ],
+      "motivation": "主流 VLA 模型主要基于当前观测在马尔可夫假设下预测动作，难以处理长时序、时间依赖的任务；现有记忆增强 VLA 或扩展观测窗口，或从记忆库检索历史作为策略侧辅助上下文，使记忆游离于 VLA 推理的原生潜在嵌入空间之外，无法与多模态推理和动作形成流畅交织。",
+      "primary_topic": "面向视觉-语言-动作模型的潜在记忆机制",
+      "relation_to_research": "该论文直接涉及具身智能中的视觉-语言-动作模型，通过潜在记忆机制缓解长时序任务中的马尔可夫局限，与可执行动作生成、多模态推理交织及长时序依赖建模密切相关；其潜在 token 压缩与检索思路也可为系统效率与上下文管理提供参考。",
+      "relevance_score": 9,
+      "setting": "该研究面向长时序、时间依赖型任务中的视觉-语言-动作（VLA）模型，在 SimplerEnv 与 LIBERO 仿真环境中评估方法。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "潜在记忆",
+        "长时序任务",
+        "多模态推理",
+        "动作生成",
+        "真实机器人评测相关"
+      ],
+      "title_zh": "面向视觉-语言-动作模型的双源潜在记忆编织",
+      "uncertainty": "仅有标题与摘要，未提供第一单位、通讯作者、具体实验数字、方法细节与作者明确陈述的局限；相关性判断基于摘要所述框架与设定。",
+      "why_recommended": "它提供了一种将历史经验以潜在记忆 token 形式融入 VLA 推理的设计，区别于外部窗口扩展或策略侧检索，对长时序动作生成与多模态推理融合具有直接借鉴价值，且包含仿真基准评估。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:53.895435Z",
+      "input_hash": "0e5da0acd9ad25c4d3b5e0bc01aeebb17c0fb53a816e61153b699dff48b61e3f",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
@@ -98273,6 +99696,98 @@
       "reading_scope": "full_text"
     }
   },
+  "53e6a406d3e358a88d6df4f0cb05f62bbe0a5d42dc7e25ddab7a04761869f0d6": {
+    "analysis": {
+      "analysis": "材料未说明",
+      "challenges": [
+        "建立统一4D物理表示，使预测结果与实际结果可在同一物理标准下比较",
+        "在执行前预测动作后果并在执行后验证实际后果",
+        "区分执行失败与预测误差",
+        "仅在程序无法自行解决违反约束时才调用LLM以控制成本",
+        "将执行经验转化为跨回合、跨任务可复用的技能与知识"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "机器人使用智能体缺乏可靠方式预判和验证动作的物理后果。",
+          "location": "abstract",
+          "quote": "Robot-use agents (RUAs) express task knowledge as editable programs, but they lack a reliable way to anticipate and verify the physical consequences of their actions."
+        },
+        {
+          "claim": "核心挑战是建立统一4D物理表示，使预测结果与实际结果能在同一物理标准下评估。",
+          "location": "abstract",
+          "quote": "The key challenge is to establish a unified 4D physical representation in which the predicted and the actual outcomes can be evaluated under the same physical criteria."
+        },
+        {
+          "claim": "E5prit以4D世界动作模型同时生成动作并预测场景的4D状态，且与实际状态处于同一度量空间。",
+          "location": "abstract",
+          "quote": "We present E5prit, a 4D-aware RUA framework that addresses this challenge with a 4D world action model (WAM). The 4D WAM jointly generates an action and predicts the resulting 4D state of the scene, in the same metric space as the actual state reached after execution."
+        },
+        {
+          "claim": "4D契约定义每步需满足的物理标准，Critic在执行前后分别检查预测结果与实际结果。",
+          "location": "abstract",
+          "quote": "On this shared representation, we define the 4D contract, a set of physical criteria that each step of the program must satisfy. A Critic checks the contract on the predicted outcome before execution and on the actual outcome afterward"
+        },
+        {
+          "claim": "仅当程序无法自行解决违反约束时才调用LLM。",
+          "location": "abstract",
+          "quote": "The LLM is thus invoked only when the program cannot resolve a violation on its own."
+        },
+        {
+          "claim": "违反约束的经验驱动递归自我改进，使经验转化为跨回合与跨任务的可复用技能和知识。",
+          "location": "abstract",
+          "quote": "These violations further drive recursive self-improvement (RSI), through which E5prit turns the experience gained from task execution into reusable skills and knowledge across episodes and tasks."
+        },
+        {
+          "claim": "E5prit在RoboDojo上无论是否使用RSI均取得最先进性能。",
+          "location": "abstract",
+          "quote": "Both with and without RSI, E5prit achieves state-of-the-art performance on RoboDojo."
+        }
+      ],
+      "experiments": [
+        "在RoboDojo上，无论是否使用RSI，E5prit均取得最先进性能；摘要未给出具体数值或对比基线细节。"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "智能体应仅在程序无法可靠推进时才思考；这要求在执行前后以统一4D物理表示和同一物理标准评估预测结果与实际结果，从而在执行前拒绝易失败动作，并识别执行失败与预测误差。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出E5prit，一个4D感知的机器人使用智能体框架，以4D世界动作模型（4D WAM）为核心。",
+        "4D WAM联合生成动作并预测场景结果的4D状态，且与实际执行后到达的状态处于同一度量空间。",
+        "在该共享表示上定义4D契约（4D contract），即程序每一步需满足的一组物理标准。",
+        "由Critic在执行前检查预测结果、在执行后检查实际结果，从而拒绝可能失败的动作，并识别执行失败与预测误差。",
+        "仅当程序无法自行解决契约违反时才调用LLM。",
+        "将违反约束的经验用于递归自我改进（RSI），把执行经验转化为跨回合与跨任务的可复用技能和知识。"
+      ],
+      "motivation": "现有机器人使用智能体难以预判和验证动作的真实物理后果：要么在整个执行过程中持续调用LLM，代价高；要么部署冻结程序，只能从预先设想到的失败中恢复。",
+      "primary_topic": "面向机器人使用智能体的4D世界动作模型与执行前后物理后果验证",
+      "relation_to_research": "直接关联具身智能与世界动作模型：4D WAM同时生成动作并预测4D场景状态，围绕可执行动作生成、执行前后物理后果验证、按需推理效率及经验驱动的自我改进展开，属于当前研究主题的核心方向。",
+      "relevance_score": 9,
+      "setting": "机器人使用智能体（RUA）将任务知识表示为可编辑程序，并在真实执行前后对动作的物理后果进行预测与验证的4D感知执行框架",
+      "tags": [
+        "世界动作模型",
+        "4D物理表示",
+        "机器人使用智能体",
+        "递归自我改进",
+        "执行前预测与执行后验证",
+        "按需调用LLM",
+        "RoboDojo"
+      ],
+      "title_zh": "E5prit：面向机器人使用智能体的探索、构想、执行、评估与进化4D框架",
+      "uncertainty": "仅基于标题与摘要，未提供全文；第一单位、通讯作者、具体实验数值、基线对比、实现细节与明确局限均无法确认，RSI机制与4D WAM的具体架构亦不明确。",
+      "why_recommended": "该工作提出以统一4D度量空间中的物理契约连接预测与实际执行，为动作执行前筛选、执行后失败诊断、降低LLM调用成本以及跨任务技能积累提供了可迁移的框架设计，与可执行动作生成、世界模型预测验证和系统效率优化高度契合。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:34.849917Z",
+      "input_hash": "f33bdf9a7bf1d37d3c8c258d1a115874c1becd4fb45e00e1b4d49015779d8894",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "53f658ab98082dab11c5341853cc9c7c8eceb092c75c4ed0f19b5863ff93baee": {
     "analysis": {
       "analysis": "作者通过比较重度遮挡窗口下不同跟踪器的ADD<0.1d召回率来量化接触线索的贡献，并检查轻遮挡条件下的性能与跨物体、跨数据集泛化。材料未说明更详细的问题分析。",
@@ -99002,6 +100517,106 @@
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
+    }
+  },
+  "5499c748ef7cc468c20b60bcee8f93a3e64f81701142d74b1efacf83f1d0844d": {
+    "analysis": {
+      "analysis": "作者依据真实应用需求组织评估维度，采用技术与实现无关的能力框架，将能力逐级映射到任务和指标；通过数字测试、仿真和真实机器人评估结合，分析模型在闭环物理交互中的表现，并以多评审任务设计、风险条件和跨模型比较来诊断能力差异。",
+      "challenges": [
+        "物理世界理解与预测、时序推理、动作执行和新任务泛化仍存在明显局限",
+        "多数模型在测试风险条件下难以持续满足安全约束",
+        "VLA 与 WAM 开箱即用能力有限，任务适配常需大量计算和较长后训练",
+        "多模态基础模型控制策略泛化较强，但任务成功率、成本、效率与安全仍不足",
+        "需要平衡能力、效率、成本与安全",
+        "当前 REAL-WM 评估聚焦视频输出，对预测是否改善动作选择仍需闭环测试"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "论文提出 REAL 统一评估框架，覆盖五个领域下的 14 个维度和 55 项能力",
+          "location": "abstract",
+          "quote": "REAL organizes 55 capabilities into 14 dimensions across five domains: Foundational Intelligence, Adaptive Learning, Human-Robot Coexistence, Safety and Reliability, and Practical Applicability."
+        },
+        {
+          "claim": "REAL 显式映射能力、任务与评估指标，以揭示聚合分数掩盖的强弱",
+          "location": "abstract",
+          "quote": "It explicitly maps capabilities to tasks and evaluation metrics, revealing strengths and weaknesses that aggregate scores can obscure."
+        },
+        {
+          "claim": "框架覆盖数字、仿真、物理复现和真实世界环境",
+          "location": "abstract",
+          "quote": "REAL supports evaluation of models, robotic systems, and applications in digital, simulated, physically replicated, and real-world environments."
+        },
+        {
+          "claim": "论文提出四个分别面向世界模型、具身推理、仿真操作和真实机器人操作的基准",
+          "location": "abstract",
+          "quote": "We introduce four benchmarks for world models (REAL-WM), embodied reasoning (REAL-ER), manipulation in simulation (REAL-MS), and manipulation on real robots (REAL-MR)."
+        },
+        {
+          "claim": "对包括 18 个世界模型在内的 59 个模型进行评估",
+          "location": "abstract",
+          "quote": "We evaluate 59 distinct models, including 18 world models, and find substantial limitations in physical understanding and prediction, temporal reasoning, action execution, and generalization to novel tasks."
+        },
+        {
+          "claim": "VLA 与 WAM 开箱即用能力有限，任务适配需要大量计算和较长后训练",
+          "location": "abstract",
+          "quote": "Vision-Language-Action (VLA) models and World Action Models (WAMs) often require substantial computation and prolonged post-training for task adaptation yet remain weak on unseen tasks."
+        },
+        {
+          "claim": "当前 REAL-WM 评估聚焦于视频输出",
+          "location": "supplied_full_text",
+          "quote": "The current REAL-WM evaluation focuses on video outputs."
+        }
+      ],
+      "experiments": [
+        "评估 59 个不同模型，其中包含 18 个世界模型",
+        "发现物理理解、预测、时序推理、动作执行及新任务泛化存在明显局限",
+        "多数模型在测试风险条件下难以持续满足安全约束",
+        "VLA 与 WAM 开箱即用能力有限，常需大量计算和较长后训练，且在未见任务上较弱",
+        "以 GPT-6 Astra 为代表的多模态基础模型控制策略泛化较强，但任务成功率、成本、效率和安全性仍未达到实际部署要求"
+      ],
+      "first_affiliation": "北京智源人工智能研究院（Beijing Academy of Artificial Intelligence, BAAI）",
+      "insight": "应以真实应用需求驱动、技术无关的方式，将能力显式映射到任务与指标，跨数字、仿真与真实机器人环境进行闭环诊断，从而识别被总体成功率掩盖的能力缺口。",
+      "limitations": [
+        "REAL-WM 当前仅评估视频输出，预测是否改善动作选择仍需仿真或真实机器人闭环测试",
+        "本报告仅展示模型评估；完整机器人系统和行业应用评估将在后续报告中展开",
+        "摘要与节选未提供可归属的具体量化实验数字"
+      ],
+      "method": [
+        "提出 REAL（Real-World Physical AI Evaluation Arena & Leaderboard）统一评估框架",
+        "将 55 项能力组织为 5 个领域下的 14 个维度：基础智能、自适应学习、人机共存、安全与可靠性、实际适用性",
+        "显式映射能力、任务与评估指标，以更细粒度诊断聚合分数之外的能力强弱",
+        "支持数字、仿真、物理复现和真实世界四类环境中的模型、机器人系统与应用评估",
+        "构建四个基准：世界模型 REAL-WM、具身推理 REAL-ER、仿真操作 REAL-MS、真实机器人操作 REAL-MR",
+        "任务设计针对主要能力，多维度任务拆分计分；由两名评审独立核验并由第三方仲裁分歧",
+        "使用少量代表模型试运行，并设置预期失败的控制项检查评估标准，试运行数据不计入正式分数"
+      ],
+      "motivation": "高任务成功率不足以证明物理人工智能系统已可真实部署；实际应用还要求高质量执行、效率、成本效益、安全、稳定性和持续学习，而聚合分数会掩盖细分能力上的强弱。",
+      "primary_topic": "面向真实世界部署的物理人工智能/具身智能统一评估框架与基准",
+      "relation_to_research": "该论文直接面向具身智能与物理人工智能的真实机器人评测，系统覆盖 VLA、WAM、世界模型、时序预测、执行、泛化、安全、成本与效率，并强调仿真到真实环境的闭环评估；与可执行动作生成、长时序预测、实时部署约束和真实机器人评测密切相关。",
+      "relevance_score": 9,
+      "setting": "该框架面向物理人工智能模型、完整机器人系统和应用，在数字、仿真、物理复现与真实世界四类环境中进行能力诊断性评估；论文重点评估模型，后续报告将覆盖完整机器人与行业应用。",
+      "tags": [
+        "物理人工智能",
+        "具身智能",
+        "世界模型",
+        "视觉语言动作模型",
+        "世界动作模型",
+        "真实机器人评测",
+        "安全与可靠性评估"
+      ],
+      "title_zh": "BAAI REAL：面向真实世界应用的物理人工智能统一评估框架",
+      "uncertainty": "输入仅含摘要和部分正文节选，未提供通讯作者、完整基准结果、具体指标数值及全部任务与模型细节；因此无法判断各基准的详细统计、任务覆盖完整性和评估偏差大小，也无法确认作者对个别模型结论的全部限定条件。",
+      "why_recommended": "它为具身智能和世界模型研究提供了从能力定义、任务映射到真实机器人验证的系统评估视角，尤其是对 VLA/WAM 的适配成本、安全约束、未见任务泛化及数字—仿真—真实世界闭环评测的分析，可直接指导模型开发和部署评估。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:08:42.996559Z",
+      "input_hash": "2645800c23be251ea197b710c7eea1a0c34e5884772e44a0a2b88746e46509c8",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "full_text"
     }
   },
   "54c8b49135233b95e2b1f078001136b77f4d3a5027a9898517b8f1e60e278717": {
@@ -101884,6 +103499,106 @@
       "reading_scope": "abstract"
     }
   },
+  "5748ce1a65300cb737809fc83e2f238ca0748e6aecfe012eaa20fafbde768eb5": {
+    "analysis": {
+      "analysis": "材料未说明",
+      "challenges": [
+        "单一任务描述下的动作歧义与视觉捷径",
+        "大规模第一人称演示中相似技能跨场景关联",
+        "预训练时保持骨干视觉-语言能力",
+        "离散动作与连续动作专家的联合建模",
+        "通过强化学习对动作片段任务进展进行评分"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "研究动机是单一任务描述下的视觉捷径与泛化限制",
+          "location": "abstract",
+          "quote": "A single task description can span many hand movements, allowing a policy to predict actions from visual cues alone."
+        },
+        {
+          "claim": "Paidex 在大规模第一人称演示上预训练",
+          "location": "abstract",
+          "quote": "We introduce Paidex, a vision-language-action model pretrained on approximately 200,000 hours of egocentric human demonstrations."
+        },
+        {
+          "claim": "稠密交互描述与手部轨迹对齐并关联场景和技能",
+          "location": "abstract",
+          "quote": "These captions distinguish actions within a scene and link similar skills across scenes."
+        },
+        {
+          "claim": "离散动作下一 token 预测与连续动作专家流匹配联合训练",
+          "location": "abstract",
+          "quote": "we extend next-token prediction to discrete actions and jointly train a continuous action expert via flow matching."
+        },
+        {
+          "claim": "进展模型 Yuheng 通过评分引导强化学习",
+          "location": "abstract",
+          "quote": "Our progress model, Yuheng, guides reinforcement learning by scoring how much each action segment advances the task."
+        },
+        {
+          "claim": "HandsOn Core-50 上 Paidex 成功率为 50.3%",
+          "location": "abstract",
+          "quote": "Paidex achieves 50.3% success on HandsOn Core-50 versus 43.0% for TouchWAM."
+        },
+        {
+          "claim": "DexJoCo-X 上平均成功率 70.67%",
+          "location": "abstract",
+          "quote": "On DexJoCo-X Training v1, Paidex averages 70.67% success across seven hands versus 41.62% for Being-H0.5 with FAAS."
+        },
+        {
+          "claim": "真实世界少演示与强化学习结果",
+          "location": "abstract",
+          "quote": "After fine-tuning on 50 demonstrations per task and reinforcement learning on autonomous and expert-corrected rollouts, Paidex reaches 66.7%, 56.7 percentage points above the same $\\pi_{0.5}$ baseline."
+        }
+      ],
+      "experiments": [
+        "HandsOn Core-50 成功率 50.3%，TouchWAM 为 43.0%",
+        "DexJoCo-X Training v1 上跨七种手平均成功率 70.67%，带 FAAS 的 Being-H0.5 为 41.62%",
+        "Bench2Dex 综合得分 72.32，Full 设置成功率 61.62%，与 GPT-6 Astra 上下文学习及 10 倍执行预算报告值 61.54% 相当",
+        "六个真实世界任务上，每任务 10 个演示时平均成功率 28.3%，每任务 50 个演示的 π0.5 为 10.0%",
+        "在每任务 50 个演示微调并对自主及专家纠正轨迹强化学习后，达到 66.7%，比同一 π0.5 基线高 56.7 个百分点"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "将手部轨迹与自动生成的稠密交互描述对齐，描述场景以及每只手的动作和目标，从而在同一场景内区分动作、跨场景关联相似技能，减少仅依赖视觉捷径的倾向。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "基于约 20 万小时第一人称人类演示预训练视觉-语言-动作模型",
+        "将手部轨迹与自动生成的稠密交互描述对齐，描述场景及每只手的动作和目标",
+        "将下一 token 预测扩展到离散动作，并通过流匹配联合训练连续动作专家以保留视觉-语言能力",
+        "使用进展模型 Yuheng 对动作片段推进任务的程度评分，以指导强化学习"
+      ],
+      "motivation": "单一任务描述可覆盖大量手部动作，策略可能仅凭视觉线索预测动作，更多视频反而强化这种捷径并限制泛化能力。",
+      "primary_topic": "面向灵巧操作的视觉-语言-动作模型预训练",
+      "relation_to_research": "论文直接面向具身智能中的视觉-语言-动作模型与灵巧操作预训练，涉及人类演示数据规模化、动作生成表示、任务进展评分强化学习以及真实机器人评测，与动作生成、长时序推进评估和真实机器人评测方向相邻且方法结论可迁移。",
+      "relevance_score": 8,
+      "setting": "利用约 20 万小时第一人称人类演示视频进行视觉-语言-动作模型预训练，并在 HandsOn Core-50、DexJoCo-X Training v1、Bench2Dex 等模拟基准及六个真实世界任务上评测。",
+      "tags": [
+        "具身智能",
+        "视觉-语言-动作模型",
+        "灵巧操作",
+        "第一人称人类演示",
+        "稠密交互描述",
+        "流匹配",
+        "强化学习",
+        "真实机器人评测"
+      ],
+      "title_zh": "Paidex：稠密交互描述即所需",
+      "uncertainty": "仅依据标题与摘要，未提供第一单位、通讯作者、全文细节、方法消融和局限性，部分实验设置与对比公平性无法进一步核实。",
+      "why_recommended": "其稠密交互描述对齐、离散动作下一 token 预测与连续动作专家联合训练的思路，以及进展模型引导强化学习的做法，可为提升动作生成泛化、缓解视觉捷径和构建预训练评测提供参考；真实世界少演示结果也与当前具身模型数据效率关注点相关。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:05.499175Z",
+      "input_hash": "556323927b013bcc9cced4af49c116fc56c87ed86ee8cd4780084b20a28be6b3",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "5755d2fa602038cc2426a17af7580838ee6dd842b4fb26cb20c7046b5492142c": {
     "analysis": {
       "analysis": "作者指出视觉Token主导输入序列且存在大量冗余，并区分现有方法为无训练启发式和训练式两类，分别指出其间接估计或高微调成本的问题。作者通过将Token选择与动作输出一致性直接关联，并采用软Top-K松弛来缩小训练与推理之间的差距，以分析并解决该问题。",
@@ -103160,6 +104875,97 @@
     "provenance": {
       "analyzed_at": "2026-12-21T16:59:56.003624Z",
       "input_hash": "83d0841865ec180ac81546fc5c38046b169fa84673c65bfb5038781ffd42cfda",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "57f4de34a4bdd843f3f9f78d11a4efb258fe064bdcb40468a33e6989141fbd53": {
+    "analysis": {
+      "analysis": "作者将机器人使用智能体的能力瓶颈归因于环境缺少记忆与校验机制，据此提出三个问题：建模多少（plan sufficiency 与注视式模型）、何时观察（仅当步骤无法认证时主动移动相机）、保留什么（持久化的场景世界模型），并以模型内试运行认证步骤安全性的方式组织方法。",
+      "challenges": [
+        "机器人环境缺乏仓库式的知识保留与部署前测试机制",
+        "真实机器人试错不可撤销，错误代价高",
+        "需要决定建模到何种细粒度，避免不必要的建模开销",
+        "需要在步骤无法认证时主动获取信息，而非盲目执行",
+        "需要跨任务保留场景知识，避免每个任务重新学习"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "论文提出智能体应在行动中增长自己的世界模型，并先在模型中试运行程序、仅执行被认证安全的步骤。",
+          "location": "abstract",
+          "quote": "We argue that the agent should grow its own world model while it acts, and present WorldRUA, which rehearses every program in this model and runs on the robot only the steps that the rehearsal certifies as safe."
+        },
+        {
+          "claim": "建模量由 plan sufficiency 准则决定，形成整体粗糙、局部精细的注视式模型。",
+          "location": "abstract",
+          "quote": "only enough to decide the next step, a criterion we call plan sufficiency, which yields a foveated model, coarse everywhere and precise where the next contact depends on it."
+        },
+        {
+          "claim": "仅在步骤无法认证时才主动移动相机观察存疑内容。",
+          "location": "abstract",
+          "quote": "only when a step cannot be certified; the model then names what is in doubt, and the agent actively moves a camera to find out."
+        },
+        {
+          "claim": "RoboTwin 2.0 上成功率为 90.6%，对比最强机器人使用智能体的 85.0%，每回合耗时减少 37%。",
+          "location": "abstract",
+          "quote": "On RoboTwin 2.0, WorldRUA succeeds in 90.6% of episodes, against 85.0% for the strongest robot-use agent with the same agent model, and takes 37% less time per episode."
+        },
+        {
+          "claim": "较弱开放权重模型下，LIBERO-PRO 上比相同基线少用 58% 环境步数，额外试错留在世界模型内。",
+          "location": "abstract",
+          "quote": "with which WorldRUA takes 58% fewer environment steps than the same baseline on LIBERO-PRO"
+        },
+        {
+          "claim": "真实双臂机器人上完成 12 次中的 8 次，最佳先前机器人使用智能体为 5 次，场景记忆使后续任务快 1.7 倍。",
+          "location": "abstract",
+          "quote": "On a real dual-arm robot, the same system completes 8 of 12 trials across three multi-stage tasks without human intervention, against 5 for the best prior robot-use agent, and scene memory makes later tasks in a familiar scene 1.7x faster."
+        }
+      ],
+      "experiments": [
+        "在 RoboTwin 2.0 上，WorldRUA 在 90.6% 的回合中成功，使用相同智能体模型的最强机器人使用智能体为 85.0%，且每回合耗时减少 37%",
+        "在较弱开放权重智能体模型下，WorldRUA 在 LIBERO-PRO 上比相同基线少用 58% 的环境步数",
+        "相对较强模型，较弱模型将模型调用次数翻倍，但仅增加十分之一的环境步数，额外试错留在世界模型内而非机器人上",
+        "在真实双臂机器人上，同一系统在三个多阶段任务中无需人工干预完成 12 次试验中的 8 次，最佳先前机器人使用智能体为 5 次",
+        "场景记忆使熟悉场景中的后续任务快 1.7 倍"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "智能体应在行动中增长自己的世界模型：只需建模到足以决定下一步（plan sufficiency），形成“处处粗糙、下一接触处精细”的注视式模型；只在步骤无法被认证时才主动移动相机去观察存疑之处；模型持久存在于场景中，使后续任务从已有知识起步。",
+      "limitations": [
+        "摘要未明确陈述局限性声明"
+      ],
+      "method": [
+        "智能体在行动过程中自增长世界模型，并在模型中对每个程序进行试运行",
+        "仅在模型内试运行认证为安全的步骤才在真实机器人上执行",
+        "以 plan sufficiency 为准则构建注视式世界模型：整体粗糙，仅在与下一接触相关的区域精细",
+        "仅当某步骤无法被认证时，由模型指出存疑内容，智能体主动移动相机进行观测",
+        "世界模型持久存在并随场景保留，后续任务从已有知识出发"
+      ],
+      "motivation": "编程智能体有代码仓库保存已学知识、有测试在部署前校验改动，而机器人的世界两者皆无且无法撤销，因此机器人使用智能体只能在真实机器人上试错，并在每个任务中大量重复学习。",
+      "primary_topic": "零样本机器人使用智能体与自增长世界模型",
+      "relation_to_research": "直接相关于具身智能与世界模型方向：方法以自增长世界模型支撑可执行动作生成与安全性校验，并通过减少真实环境步数与任务耗时体现推理效率与真实机器人评测的系统优化价值；其主动相机移动与场景记忆也与长时序任务执行相关。",
+      "relevance_score": 8,
+      "setting": "面向无机器人数据和训练的零样本设定：现成语言模型智能体通过软件操控机器人，在行动过程中自增长并维护世界模型，先在模型内试运行程序，仅执行被判定安全的步骤。",
+      "tags": [
+        "机器人使用智能体",
+        "世界模型",
+        "零样本",
+        "视觉语言动作模型",
+        "环境步数效率",
+        "场景记忆",
+        "主动感知",
+        "真实机器人"
+      ],
+      "title_zh": "WorldRUA：内置世界模型的零样本机器人使用智能体",
+      "uncertainty": "仅依据标题与摘要，未提供全文；第一单位与通讯作者信息缺失；模型具体结构、认证机制细节、基线配置与实验统计方式均无法核实，摘要中数字的置信度受限于缺乏完整实验描述。",
+      "why_recommended": "该工作给出一种无需机器人数据与训练、以模型内试运行替代真实环境试错的零样本机器人操控范式，摘要中报告了成功率、时间、环境步数与真实双臂实验的对比结果，并明确提出 plan sufficiency、按需主动观察与持久场景记忆三条可迁移的设计原则，对研究世界模型驱动控制、样本效率与实时部署具有参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:24.949271Z",
+      "input_hash": "5317d70139b9aca5432bdea765ff9b6fa075f7ba9d2050ff435eb18b76335061",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
@@ -116613,6 +118419,89 @@
       "reading_scope": "abstract"
     }
   },
+  "6363e6d3b9df770839bc142767ba415f8e2ca662c110bdd914b0d3615b7c781e": {
+    "analysis": {
+      "analysis": "作者通过仿真系统消融指令时机、形状、传递格式与视角覆盖，比较实时与静态标记及延迟影响，并分析不同叠加形式与相机视角；随后在真实机器人任务上验证视觉指令相对纯语言指令的效果。",
+      "challenges": [
+        "视觉指令的时机与时间对齐",
+        "标记形状与策略/任务特性的交互",
+        "视觉覆盖形式（叠加、模糊、遮黑、独立图像）的选择",
+        "相机视角承载视觉指令的选择",
+        "计算复杂实时标注的延迟约束"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "视觉指令可降低语言输入歧义并提高可操控性，但效果取决于何时以及如何标记目标。",
+          "location": "abstract",
+          "quote": "Visual instructions can reduce the ambiguity of language inputs and improve steerability by marking targets directly in camera images, but their effectiveness depends on when and how targets are marked."
+        },
+        {
+          "claim": "实时更新标记显著优于静态首帧标记。",
+          "location": "abstract",
+          "quote": "Live markers updated at every observation substantially outperform static, first-frame markers."
+        },
+        {
+          "claim": "短延迟影响较小，而数秒级延迟会使实时标记训练的策略劣于静态标记训练和评估的策略。",
+          "location": "abstract",
+          "quote": "Short delays have little effect, enabling computationally complex live annotations, whereas delays of several seconds make policies trained with live markers perform worse than policies trained and evaluated with static markers."
+        },
+        {
+          "claim": "标记形状与策略和任务特性交互，掩码和边界框是可靠的叠加选择。",
+          "location": "abstract",
+          "quote": "Across policy backbones and tasks, marker shape interacts with policy and task characteristics, with masks and bounding boxes providing reliable overlay choices."
+        },
+        {
+          "claim": "在三个真实机器人任务上，视觉指令持续优于纯语言指令。",
+          "location": "abstract",
+          "quote": "On three real-robot tasks, visual instructions consistently improve performance over language alone."
+        }
+      ],
+      "experiments": [
+        "仿真消融显示，实时标记显著优于静态首帧标记",
+        "短延迟影响较小，数秒级延迟使实时标记训练的策略差于静态标记训练和评估的策略",
+        "标记形状与策略和任务特性交互，掩码和边界框是可靠叠加选择",
+        "在三个真实机器人任务上，视觉指令持续优于纯语言指令"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "实时更新的视觉标记显著优于静态首帧标记；短延迟影响较小，因而可支持计算较复杂的实时标注，但数秒级延迟会使按实时标记训练的策略表现差于按静态标记训练和评估的策略。标记形状与策略、任务特性存在交互，掩码和边界框是可靠的叠加选择。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "在仿真中系统消融指令时机、标记形状、传递格式和相机视角覆盖",
+        "直接使用现有策略图像输入而不修改架构",
+        "比较实时更新标记与静态首帧标记及不同延迟",
+        "比较叠加、模糊、遮黑和独立图像等指令形式以及承载指令的相机视角",
+        "在三个真实机器人任务上对比视觉指令与纯语言指令"
+      ],
+      "motivation": "视觉语言动作模型需要精确的任务指令才能可靠控制机器人，而视觉指令可直接在相机图像中标记目标，降低语言输入歧义并提高可操控性；但其有效性取决于何时以及如何标记目标。",
+      "primary_topic": "视觉语言动作模型中的视觉指令引导与时间对齐",
+      "relation_to_research": "该工作直接面向视觉语言动作模型的视觉引导与可执行控制，关注时间对齐、视觉指令设计和真实机器人评测，与具身智能、VLA 和实时控制主题高度相关；其系统消融方法也可为推理效率与延迟条件下的标注设计提供参考。",
+      "relevance_score": 8,
+      "setting": "在仿真中系统消融视觉指令的时机、形状、传递格式和相机视角覆盖，并在三个真实机器人任务上与纯语言指令进行对比；使用现有策略图像输入，不改变模型架构。",
+      "tags": [
+        "视觉语言动作模型",
+        "视觉指令",
+        "机器人控制",
+        "时序对齐",
+        "真实机器人评测",
+        "策略鲁棒性"
+      ],
+      "title_zh": "何时以及如何为视觉语言动作模型应用视觉指令",
+      "uncertainty": "仅基于标题与摘要，未提供全文，无法获知具体数值结果、仿真环境细节、策略骨干和真实机器人任务细节，因此对方法完整性和结论强度的判断存在不确定性。",
+      "why_recommended": "论文系统揭示了视觉指令在 VLA 控制中的时间对齐和视觉设计因素，并给出仿真消融与真实机器人验证，可为研究视觉引导策略、实时标注延迟约束和真实机器人评测提供直接可迁移的实验设计。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:54.877572Z",
+      "input_hash": "3e851efa04b8d538028bc2844012f2adcb960ddbd04b652b3f295a7bfed82f52",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "6378690dde1ba3c78c287ae7192b37f1f4c687fb6d8176658e16298938c8d114": {
     "analysis": {
       "analysis": "作者将方法选择建模为随机策略 π: P → Δ(M)，把问题特征与方法动作组织为族，并以问题图和动作图刻画耦合依赖；论证稠密条件策略参数随交互族指数增长，因此提出将图分解为自适应树并保留跨族依赖为显式规则，以在保持表达能力的同时使策略可处理；另以语义指纹度量编码问题之间的相似性，并讨论分解的结构保守性（I-map 性质）。",
@@ -124387,6 +126276,80 @@
       "reading_scope": "abstract"
     }
   },
+  "697700035a0e00d968c6c48002275b2dfb8dbbb023e7b23b5c9805c1dd367382": {
+    "analysis": {
+      "analysis": "材料未说明",
+      "challenges": [
+        "仅凭视觉相似性难以判断当前执行阶段",
+        "需在训练未见的任务上估计与示范对齐的任务进度",
+        "需将检索到的示范片段有效供给策略以生成上下文条件化动作"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "现有检索方法的有效性取决于选择与当前执行阶段相关的上下文，而纯视觉相似性可能无法捕捉这一点。",
+          "location": "abstract",
+          "quote": "However, the effectiveness of retrieval hinges on selecting context relevant to the current execution stage, which visual similarity alone may not capture."
+        },
+        {
+          "claim": "VICTR 通过进度引导的上下文检索在 VLA 中实现上下文学习。",
+          "location": "abstract",
+          "quote": "We introduce VICTR, a framework enabling in-context learning in VLAs via progress-informed context retrieval built around an In-Context Value Function Estimator (IC-VFE)."
+        },
+        {
+          "claim": "IC-VFE 以参考示范为条件估计任务相对进度，从而在训练未见任务上对齐当前状态与示范执行。",
+          "location": "abstract",
+          "quote": "By conditioning progress estimation on a reference demonstration, IC-VFE can align the current state with a demonstrated execution even for tasks unseen during training."
+        },
+        {
+          "claim": "在域外真实操作任务上，VICTR 相比微调 π0.5 基线提升了成功率与任务进度率。",
+          "location": "abstract",
+          "quote": "On unseen out-of-domain real-world manipulation tasks, VICTR raises the success rate from 6.2% for a fine-tuned $\\pi_{0.5}$ baseline to 23.8% and nearly doubles the task progress rate, from 28.9% to 55.5%."
+        }
+      ],
+      "experiments": [
+        "在未见过的域外真实世界操作任务上评估",
+        "相比微调的 π0.5 基线，成功率从 6.2% 提升到 23.8%",
+        "任务进度率从 28.9% 提升到 55.5%，接近翻倍"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "以参考示范为条件估计任务相对进度，可把当前状态与示范中的执行阶段对齐；用进度而非纯视觉相似性检索示范片段，能在训练未见过的任务上选出阶段相关的上下文。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出 VICTR 框架，通过进度引导的上下文检索为 VLA 实现上下文学习",
+        "构建上下文价值函数估计器（IC-VFE），以参考示范视频、语言指令和当前观测为条件估计任务相对进度",
+        "以参考示范为条件进行进度估计，使当前状态能与示范执行对齐，从而支持训练未见的任务",
+        "利用估计进度选择处于相应执行阶段的示范片段，并将其提供给经上下文动作生成后训练的 π0.5 策略"
+      ],
+      "motivation": "现有基于检索的后训练方法依赖视觉相似性选择上下文，但视觉相似未必对应当前执行阶段，导致检索上下文与当前状态不匹配，限制了上下文学习在机器人行为适配中的有效性。",
+      "primary_topic": "视觉-语言-动作模型（VLA）的上下文学习与机器人行为适配",
+      "relation_to_research": "直接涉及具身智能中的 VLA 模型与可执行动作生成，通过上下文检索与进度估计提升真实机器人操作的任务泛化和执行阶段对齐能力，属于当前研究主题的核心方向。",
+      "relevance_score": 9,
+      "setting": "在预训练 VLA 模型（π0.5）上进行上下文学习：给定参考示范视频、语言指令与当前观测，从示范中检索对应执行阶段的片段并据此生成动作，无需进一步微调。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "上下文学习",
+        "示范检索",
+        "价值函数估计",
+        "机器人泛化",
+        "真实机器人操作"
+      ],
+      "title_zh": "VICTR：面向视觉-语言-动作模型的价值引导上下文学习",
+      "uncertainty": "仅基于标题与摘要，缺少方法细节、实验设置与消融结果；第一单位与通讯作者未提供；摘要未陈述局限性。",
+      "why_recommended": "该方法给出一种无需微调即可适配机器人行为的上下文学习机制，把阶段进度估计与示范片段检索结合，并在域外真实操作任务上给出明确提升，对 VLA 泛化、示范利用与真实机器人评测有直接参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:04.520211Z",
+      "input_hash": "b80448493a75ac6557b09a38b786834fb68cb73cd250b3625c70a108a07d0240",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "698f8ba84b7476c23ee452e286a46c81745d0cdd657008f818f64a3120c4afd2": {
     "analysis": {
       "analysis": "材料未说明",
@@ -129191,6 +131154,94 @@
     "provenance": {
       "analyzed_at": "2026-10-21T09:32:49.867390Z",
       "input_hash": "a45448c5f7f1f688f1a3afdc729b2a5eb32ed34b8b2b5e81eb9d4145f7d222d2",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "full_text"
+    }
+  },
+  "6dbb051e10fd3e2afc2c2ef52ed2c73ea5500c4fabcde751898628a1fbbe1eec": {
+    "analysis": {
+      "analysis": "作者通过范式对比（连续扩散动作块解码 vs. 自回归、BERT式并行及带重掩码的离散扩散）分析现有VLA的动作解码路径缺陷，指出外挂扩散头引入的竞争梯度会退化预训练视觉语言能力，并据此设计统一主干内的离散扩散解码。",
+      "challenges": [
+        "自回归解码固定顺序且误差累积",
+        "独立扩散头造成信息通路割裂与竞争梯度",
+        "在提升动作精度的同时保留预训练视觉语言能力",
+        "分布偏移下的泛化与推理效率"
+      ],
+      "corresponding_authors": [
+        "Yao Mu",
+        "Ping Luo"
+      ],
+      "evidence": [
+        {
+          "claim": "现有VLA存在固定顺序自回归性能不佳或外挂扩散头割裂信息通路的问题",
+          "location": "abstract",
+          "quote": "However, prevailing VLAs either generate actions autoregressively in a fixed left-to-right order with poor performance or attach separate diffusion heads outside the backbone that fragments information pathways and hinders unified, scalable architectures."
+        },
+        {
+          "claim": "方法将动作块离散化并在统一Transformer主干内用离散扩散渐进细化",
+          "location": "abstract",
+          "quote": "Instead, we present Discrete Diffusion VLA that discretizes action chunks and models them with discrete diffusion pattern retaining progressive refinement inside the unified transformer backbone."
+        },
+        {
+          "claim": "自适应解码顺序与二次重掩码用于纠错",
+          "location": "abstract",
+          "quote": "Our method achieves an adaptive decoding order that resolves high-confidence action elements before harder ones and employs secondary re-masking to revisit uncertain predictions, enabling robust error correction."
+        },
+        {
+          "claim": "该设计保留预训练先验、支持并行解码并提升效率",
+          "location": "abstract",
+          "quote": "This design preserves pretrained vision-language priors, supports parallel decoding, and improves the efficiency."
+        },
+        {
+          "claim": "多步迭代解码比单次前向解码慢，变长token化方案不兼容",
+          "location": "supplied_full_text",
+          "quote": "Our multi-step iterative decoding is slower than single-pass decoding by design, and variable-length action tokenization schemes ("
+        }
+      ],
+      "experiments": [
+        "LIBERO上平均成功率96.4%",
+        "SimplerEnv-Fractal视觉匹配72.3%",
+        "SimplerEnv-Bridge综合得分51.6%",
+        "LIBERO-Goal分布外测试：语言退化仅0.8%（并行解码为8.0%），视觉退化20.4%（连续扩散为29.0%）",
+        "在AgileX Cobot Magic平台进行两项真实机器人评测以展示有效性",
+        "与自回归token解码器、独立MLP动作解码器及连续扩散/流匹配头等多类基线对比，覆盖从零训练与微调模型"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "将动作块离散化为token并用离散扩散在统一Transformer主干内做渐进式细化，可同时保留VLM先验、支持自适应解码顺序与并行解码，并通过二次重掩码实现纠错。",
+      "limitations": [
+        "多步迭代解码按设计比单次前向解码更慢",
+        "变长动作token化方案（如π0-FAST）与离散扩散不兼容",
+        "采用更具表达力的固定长度token化策略以缩小与连续方法的差距仍是重要方向"
+      ],
+      "method": [
+        "将每个动作维度通过分箱方案离散化为token，并组织为固定长度的动作块",
+        "训练时先掩蔽动作块中部分token，由统一Transformer联合关注视觉特征、语言嵌入与部分解掩蔽的动作token",
+        "采用扩散式迭代细化去噪调度逐步解掩蔽剩余动作token",
+        "自适应解码：每轮保留高置信度token，保留比例按余弦调度退火",
+        "二次重掩码：对不确定token做阈值检查后重新掩蔽，强制多轮迭代一致性以实现鲁棒纠错",
+        "统一优化目标，避免独立扩散损失带来的竞争梯度"
+      ],
+      "motivation": "现有VLA要么以固定从左到右的自回归方式生成动作、性能不佳，要么在主干外挂独立扩散头，割裂信息通路并阻碍统一可扩展架构；连续扩散与VLM主干存在竞争梯度，会削弱预训练视觉语言先验。",
+      "primary_topic": "视觉-语言-动作（VLA）模型的动作解码与统一架构",
+      "relation_to_research": "直接对应具身智能与VLA方向的可执行动作生成、推理效率与统一架构设计；离散扩散解码与自适应重掩码机制可为动作生成效率和误差修正提供可迁移思路，并涉及真实机器人评测。",
+      "relevance_score": 9,
+      "setting": "基于预训练视觉语言模型主干，输入单视角或多视角RGB图像与语言指令（可选末端执行器位置作为本体感知），在LIBERO、SimplerEnv-Fractal、SimplerEnv-Bridge仿真基准及AgileX Cobot Magic真实机器人平台上生成离散化动作块。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "离散扩散",
+        "动作块解码",
+        "统一Transformer",
+        "并行解码",
+        "真实机器人评测"
+      ],
+      "title_zh": "离散扩散VLA：将离散扩散引入视觉-语言-动作策略的动作解码",
+      "uncertainty": "全文为节选片段，方法与实验细节（如模型规模、训练配置、真实机器人任务细节与具体加速比）未完整提供；第一单位与部分作者信息未在材料中出现。",
+      "why_recommended": "该工作提出在统一Transformer主干内做离散扩散动作解码，兼顾VLA先验保留、自适应解码顺序与并行解码效率，并在多个仿真基准与真实机器人平台报告了结果及分布外泛化对比，对研究动作生成架构、推理效率与VLA能力保持具有直接参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:03.710452Z",
+      "input_hash": "d785579ffc1d89cf3a55e98eeb05b207df6ef4ad6b1976407c1b807e611c32cf",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "full_text"
@@ -141049,6 +143100,90 @@
       "reading_scope": "abstract"
     }
   },
+  "77d6d97e6b9a8a39d7ad081568e5db2e713ec947122963b7d6f143208535183f": {
+    "analysis": {
+      "analysis": "材料未说明作者对问题的具体分析过程；摘要仅给出问题设定、基准构建、方法组成和实验对比结论。",
+      "challenges": [
+        "目标离开前向相机视场导致可观测性与航向控制耦合",
+        "全景感知下的目标实例识别与运动推理",
+        "长时序视觉信息的高效记忆与压缩",
+        "几何对齐的三维轨迹监督与闭环跟踪可靠性",
+        "离线模仿精度与闭环跟踪可靠性之间存在明显差距"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "传统具身无人机跟踪将目标可观测性与航向控制耦合，目标可能离开前向相机视场。",
+          "location": "abstract",
+          "quote": "Conventional embodied UAV tracking couples target observability with heading control because targets may leave the field of view of forward-facing cameras."
+        },
+        {
+          "claim": "研究采用全球形感知在不主动调整航向的情况下跟踪指定目标。",
+          "location": "abstract",
+          "quote": "We investigate a complementary paradigm that uses full-spherical perception to follow designated targets without active heading adjustment."
+        },
+        {
+          "claim": "提出360UAV-TVLA全景视觉-语言-动作框架，整合PVR、CTM与GTS。",
+          "location": "abstract",
+          "quote": "We propose 360UAV-TVLA, a panoramic vision--language--action (VLA) framework integrating persistent visual referring (PVR), compressed temporal memory (CTM), and geometry-aligned trajectory supervision (GTS) for instance identification, motion reasoning, and three-dimensional control."
+        },
+        {
+          "claim": "实验显示两个VLA骨干网络相对标准微调均有一致提升，并给出归一化平均跟踪帧数。",
+          "location": "abstract",
+          "quote": "Experiments across two VLA backbones show consistent gains over standard fine-tuning, with normalized average tracking frames increasing from 22.56\\% to 35.28\\% for $\\pi_0$ and from 25.68\\% to 33.64\\% for $\\pi_{0.5}$."
+        },
+        {
+          "claim": "基准揭示离线模仿精度与闭环跟踪可靠性之间存在显著差距。",
+          "location": "abstract",
+          "quote": "Our benchmark further reveals a substantial gap between offline imitation accuracy and closed-loop tracking reliability, establishing a challenging testbed for future research"
+        }
+      ],
+      "experiments": [
+        "在两个VLA骨干网络上进行实验，均显示相对标准微调的一致提升",
+        "π0的归一化平均跟踪帧数从22.56%提升至35.28%",
+        "π0.5的归一化平均跟踪帧数从25.68%提升至33.64%",
+        "基准揭示离线模仿精度与闭环跟踪可靠性之间存在显著差距，为未来研究提供具有挑战性的测试平台"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "用全景视觉替代前向相机可解除目标可见性与航向控制的耦合；结合持续视觉指代、压缩时序记忆与几何对齐轨迹监督，可支持实例识别、运动推理与三维控制。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "引入360UAV-ETrack仿真基准，包含2,652条序列、超过173万条同步观测、八种跟踪任务和150个留出闭环场景",
+        "提出360UAV-TVLA全景视觉-语言-动作（VLA）框架",
+        "采用持续视觉指代（PVR）进行实例识别",
+        "采用压缩时序记忆（CTM）进行运动推理",
+        "采用几何对齐轨迹监督（GTS）实现三维控制"
+      ],
+      "motivation": "传统具身无人机跟踪将目标可观测性与航向控制耦合，目标可能离开前向相机视场，因此需要研究一种以全球形感知为补充、无需主动转向即可跟随指定目标的范式。",
+      "primary_topic": "全景视觉-语言-动作模型与具身无人机跟踪",
+      "relation_to_research": "该工作直接属于具身智能与视觉-语言-动作模型方向，涉及全景具身感知、三维动作生成、压缩时序记忆与闭环真实/仿真机器人评测，与长时序预测、推理效率和实时控制等系统优化议题相关；但研究对象为无人机跟踪而非通用操作或世界动作模型。",
+      "relevance_score": 7,
+      "setting": "仿真环境中的具身无人机跟踪：利用全球形（全景）视觉感知持续观测并跟踪指定目标，不通过主动调整机头朝向维持目标可见性。",
+      "tags": [
+        "具身智能",
+        "无人机跟踪",
+        "全景感知",
+        "视觉-语言-动作模型",
+        "时序记忆",
+        "闭环评测",
+        "轨迹监督"
+      ],
+      "title_zh": "迈向无需转向的360度具身无人机跟踪",
+      "uncertainty": "仅提供标题与摘要，未提供全文；第一单位、通讯作者、具体方法实现细节、计算开销与局限性均无法从材料确认，相关性评分基于摘要层面的主题判断。",
+      "why_recommended": "其全景VLA框架、压缩时序记忆与闭环基准设计可为具身智能中的长时序感知记忆、动作生成效率和离线到闭环评测差距分析提供可迁移思路。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:46.571019Z",
+      "input_hash": "870375b4d862224aa1a86c4c835b7fd8ce63b2ca67ec892f3f9c45c5dffaa056",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "77dcb8e404437ba22f2572a0e2cac5e800fd8cb6dcc20e4fbcf9168be55f05e4": {
     "analysis": {
       "analysis": "作者通过研究一个问题来分析：将世界模型的信念直接暴露给LLM策略是否提升决策质量，结果显示有效。",
@@ -142122,6 +144257,73 @@
     "provenance": {
       "analyzed_at": "2026-10-30T16:55:04.651872Z",
       "input_hash": "a50be492fe5faac55cf2384242ed6f0057458440de3c7d4ade027b298d8a358d",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "78c545650eaec57b9786120505f9b377f0d3a703d22cc7c2afb20a24a29671d9": {
+    "analysis": {
+      "analysis": "材料未说明作者如何具体分析问题；从摘要看，其分析切入点是梳理现有评测中材质身份与位置等线索的相关性偏差。",
+      "challenges": [
+        "视觉上形状和颜色相同导致材质难以区分",
+        "材质与位置等线索在评测中容易混淆",
+        "从单步选择推广到长时序交互与耦合约束推理"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "现有VLA评测中材质身份可能与物体位置和其他外观线索相关。",
+          "location": "abstract",
+          "quote": "material identity may be correlated with object position and other appearance cues"
+        },
+        {
+          "claim": "数据集匹配形状和颜色，同时独立变化材质与位置，并通过交换位置比较选择来评估辨别。",
+          "location": "abstract",
+          "quote": "matches object shape and color while independently varying the requested material and object positions across paired scenes"
+        },
+        {
+          "claim": "数据集规模为37个任务集合与7,400条演示条目。",
+          "location": "abstract",
+          "quote": "37 task collections and 7,400 demonstration entries"
+        }
+      ],
+      "experiments": [
+        "摘要给出数据规模：37个任务集合、7,400条演示条目；未报告具体策略评测结果数字。"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "通过配对场景使材质与位置独立变化，并在位置互换后比较选择，可检验策略是否真正具备材质辨别能力，而非依赖位置等伪线索。",
+      "limitations": [
+        "材料未说明作者明确陈述的局限；摘要仅提到该结构为未来闭环评测与更丰富感官观测探索提供基础。"
+      ],
+      "method": [
+        "构建仿真RGB操作数据集，匹配物体形状与颜色，同时独立变化请求材质与物体位置",
+        "采用成对场景并在物体位置交换后比较每组的策略选择，以评估材质辨别的一致性",
+        "数据集包含37个任务集合与7,400条演示条目，并设置共享训练视角",
+        "任务由选择物体或目标位置逐步推进到重复分拣与放置，再到耦合约束下的推理"
+      ],
+      "motivation": "现有VLA评测中材质身份可能与物体位置和其他外观线索相关，难以判断成功选择是真正辨别了材质，还是依赖了相关线索。",
+      "primary_topic": "机器人材质辨别与操作数据集及视觉语言动作模型评测",
+      "relation_to_research": "该数据集用于VLA评测，与视觉语言动作模型及真实机器人评测中的任务设计直接相关；它关注材质辨别这一视觉线索受限场景，可支撑操作任务中的感知—决策评测，但当前为仿真RGB数据，未涉及长时序预测、模型压缩或系统优化。",
+      "relevance_score": 6,
+      "setting": "仿真RGB操作环境，对象形状和颜色相同但材质独立变化，成对场景中物体位置互换，评估策略能否在位置变化后一致选中目标材质。",
+      "tags": [
+        "视觉语言动作模型",
+        "材质辨别",
+        "机器人操作",
+        "仿真数据集",
+        "长时序交互",
+        "评测基准"
+      ],
+      "title_zh": "视觉相似、材质不同：面向机器人材质辨别与操作的基准数据集",
+      "uncertainty": "仅基于标题与摘要，缺少全文中的实验设置、基线策略结果与作者局限讨论，因此无法确认具体评测指标与结论。",
+      "why_recommended": "对于做VLA评测的研究者，该数据集提供了一种剥离位置等相关线索、检验材质辨别能力的成对评测设计，其任务梯度从选择到分拣放置也便于分析单步与长时序交互中的辨别一致性，可作为评测与数据构建的参考。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:19.615503Z",
+      "input_hash": "a1d2215bebd5899ecce3008ae901bd49237d4f7d1da63be53f6fbacda01ceb24",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
@@ -157308,6 +159510,94 @@
       "reading_scope": "abstract"
     }
   },
+  "84d023066667b0afb6d629b674f12d9bb9199cf4511ba30aee8c057247ca4e18": {
+    "analysis": {
+      "analysis": "材料未说明作者的具体分析过程；摘要仅给出对比设置与实验结果，包括整图基线、加入真值框、文本框与框感知检索的贡献，以及与微调方法的比较。",
+      "challenges": [
+        "整图检索难以表达操作对象与空间位置",
+        "位置随机化场景中存在重复目标和相似干扰物",
+        "需要在不更新参数的情况下让上下文策略适应新任务",
+        "边界框信息在固定布局场景中未必带来增益"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "整图检索无法指明应操作哪个物体及其位置。",
+          "location": "abstract",
+          "quote": "Whole-image retrieval, however, does not indicate which object to manipulate or where it is."
+        },
+        {
+          "claim": "RegICL通过框感知检索和文本框两种方式将边界框加入检索增强VLA策略。",
+          "location": "abstract",
+          "quote": "We present RegICL, which adds object bounding boxes to a retrieval-augmented vision-language-action policy in two ways: box-aware retrieval ranks demonstrations by image and box distance, and text boxes give the object locations in the policy input."
+        },
+        {
+          "claim": "使用真值框时，七或八个物体场景成功率从1.9%提升到15.5%。",
+          "location": "abstract",
+          "quote": "With ground-truth boxes, RegICL raises success over an image-only baseline from 1.9% to 15.5% in scenes with seven or eight objects"
+        },
+        {
+          "claim": "四个物体场景成功率从10.0%提升到24.3%。",
+          "location": "abstract",
+          "quote": "from 10.0% to 24.3% in scenes with four."
+        },
+        {
+          "claim": "文本框贡献了大部分增益，框感知检索帮助策略先接触正确物体。",
+          "location": "abstract",
+          "quote": "Text boxes bring most of this gain, and box-aware retrieval helps the policy contact the correct object first."
+        },
+        {
+          "claim": "RegICL仅在更杂乱场景中优于微调，边界框在固定布局中未提升成功率。",
+          "location": "abstract",
+          "quote": "RegICL outperforms fine-tuning only in the more cluttered scenes, and boxes do not improve success in fixed layouts."
+        }
+      ],
+      "experiments": [
+        "在LIBERO保留任务及位置随机化场景中评估，场景包含重复目标和相似干扰物",
+        "使用真值框时，在含七或八个物体的场景中，成功率由仅图像基线的1.9%提升至15.5%",
+        "在含四个物体的场景中，成功率由10.0%提升至24.3%",
+        "文本框带来大部分增益，框感知检索有助于策略先接触正确物体",
+        "仅在更杂乱的场景中优于微调，边界框在固定布局场景中未提升成功率"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "目标边界框同时可用于检索阶段的演示排序和策略输入阶段的物体位置表示；其中文本框输入贡献了大部分性能提升，框感知检索则帮助策略优先接触正确物体。",
+      "limitations": [
+        "边界框在固定布局场景中未带来成功率提升",
+        "仅在更杂乱的场景中优于微调方法"
+      ],
+      "method": [
+        "在检索增强的视觉语言动作策略中加入物体边界框",
+        "框感知检索：按图像距离和框距离对演示进行排序",
+        "文本框：将物体位置以边界框形式提供给策略输入"
+      ],
+      "motivation": "整图检索无法指明应当操作哪个物体以及物体位于何处，因此需要将区域级空间信息引入检索和策略输入，以提升上下文机器人策略在杂乱场景中的任务成功率。",
+      "primary_topic": "面向视觉语言动作策略的机器人上下文学习与区域级检索增强",
+      "relation_to_research": "该工作直接涉及具身智能中的视觉语言动作策略与可执行操作生成，并通过区域级检索和边界框输入处理物体选择与空间定位问题，属于VLA策略与机器人上下文学习的相邻核心方向；摘要未涉及长时序预测、推理效率、模型压缩或系统优化。",
+      "relevance_score": 8,
+      "setting": "在LIBERO保留任务以及位置随机化、存在重复目标和相似干扰物的场景中，评估无需参数更新的上下文机器人策略；向检索增强的VLA策略加入目标边界框，包括框感知检索和文本框输入两种方式。",
+      "tags": [
+        "具身智能",
+        "视觉语言动作模型",
+        "上下文学习",
+        "检索增强",
+        "目标框",
+        "机器人操作",
+        "LIBERO"
+      ],
+      "title_zh": "RegICL：基于区域级检索的上下文机器人学习",
+      "uncertainty": "仅依据标题与摘要，缺少全文细节，无法确认第一单位、通讯作者、具体策略架构、框来源在完整实验中如何获得，以及更全面的实验设置与统计显著性。",
+      "why_recommended": "它提供了将区域级空间信息同时用于检索与策略输入的具体设计，并给出了在杂乱、位置随机化操作场景中的成功率对比，对研究VLA策略的检索增强、物体级空间推理和真实操作评测具有参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:12.676992Z",
+      "input_hash": "bb685498e0a1e53de1452d3cd19afa93e4e59c3185633277b6ce74b8179c7091",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "84dc48edeee4b495421fa5e97908f1ebc09803d2cfce8388dd929cadfdfb1408": {
     "analysis": {
       "analysis": "作者通过将语言指令中的要求形式化为 STL 任务规范，并把规范作为高层语言推理与底层执行之间的显式接口，分析其在多阶段操作中的分解、执行期强制、在线监控和结构化反馈重规划；材料未说明更具体的分析细节。",
@@ -166728,6 +169018,96 @@
       "reading_scope": "abstract"
     }
   },
+  "8b851c5c03077b72a67da074cc54db301119664552836f653ef5048c991e941f": {
+    "analysis": {
+      "analysis": "作者以“VE前剪枝 vs LLM前剪枝”的性能-计算权衡作为分析出发点，提出以跨观测视觉匹配复用上一时刻LLM注意力图来预测当前重要性图，并用独立保留预算控制两级剪枝强度，通过LIBERO上的FLOPs、成功率与时延对比，以及跨模型和真实机器人的验证来评估该权衡的解决效果。",
+      "challenges": [
+        "图像块级剪枝与词元级剪枝分别影响信息损失与计算节省，需在两者间分配独立保留预算",
+        "剪枝指导信号需在不引入额外全词元推理的前提下获得",
+        "需在保持任务成功率的同时降低端到端时延，而非仅降低FLOPs",
+        "需验证方法对模型架构与真实机器人环境的泛化性"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "方法的动机是缓解VE前剪枝与LLM前剪枝之间的信息损失与计算节省权衡。",
+          "location": "abstract",
+          "quote": "Visual pruning in vision-language-action (VLA) models faces a trade-off: pruning patches before the visual encoder (VE) reduces encoding cost but causes information loss, whereas pruning tokens before the large language model (LLM) better preserves task performance but leaves VE computation unchanged."
+        },
+        {
+          "claim": "JPT-Pruner是免训练框架，使用独立保留预算联合剪枝图像块与词元且不修改架构。",
+          "location": "abstract",
+          "quote": "we propose JPT-Pruner, a training-free framework that jointly prunes patches before the VE and tokens before the LLM using independent retention budgets, without modifying the VLA architecture."
+        },
+        {
+          "claim": "重要性图由上一观测的LLM注意力图经跨观测视觉匹配预测得到，且无需额外全词元推理前向。",
+          "location": "abstract",
+          "quote": "we use the LLM attention maps from the previous observation to predict the patch and token importance maps of the current observation through inter-observation visual matching."
+        },
+        {
+          "claim": "token-only配置节省51.73%平均每回合FLOPs，成功率仅下降0.02个百分点。",
+          "location": "abstract",
+          "quote": "JPT-Pruner (token-only) saves 51.73% of average per-episode FLOPs with a success rate (SR) drop of only 0.02 percentage points"
+        },
+        {
+          "claim": "joint配置将VE开销近似减半，成功率下降0.40个百分点，且延迟测量确认全流程加速。",
+          "location": "abstract",
+          "quote": "JPT-Pruner (joint) nearly halves the unpruned model's VE cost with an SR drop of 0.40 percentage points. Latency measurements confirm full-pipeline speedups."
+        },
+        {
+          "claim": "方法在OpenVLA-OFT与真实机器人平台上得到进一步验证。",
+          "location": "abstract",
+          "quote": "Further evaluations on OpenVLA-OFT and a real robotic platform support the applicability of our method across models and in real-world settings."
+        }
+      ],
+      "experiments": [
+        "在四个LIBERO套件上以π0.5评测：token-only配置平均每回合FLOPs节省51.73%，成功率仅下降0.02个百分点",
+        "patch-only配置取得最低VE开销",
+        "joint配置将未剪枝模型VE开销近似减半，成功率下降0.40个百分点",
+        "延迟测量确认全流程获得加速",
+        "在OpenVLA-OFT与真实机器人平台上的进一步评测支持方法跨模型与真实环境的适用性"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "可利用同一任务连续观测之间的时间冗余：用上一观测的LLM注意力图，通过跨观测视觉匹配预测当前观测的图像块与词元重要性图，从而同时指导VE前剪枝与LLM前剪枝，且无需额外的全词元推理前向。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "免训练（training-free）框架，不修改VLA架构",
+        "联合使用独立保留预算，在VE前剪枝图像块、在LLM前剪枝词元",
+        "利用上一观测的LLM注意力图，经跨观测视觉匹配预测当前观测的图像块与词元重要性图",
+        "由预测的重要性图同时指导图像块剪枝与词元剪枝，无需额外全词元推理前向",
+        "提供token-only、patch-only与joint三种剪枝配置"
+      ],
+      "motivation": "VLA模型的视觉剪枝存在权衡：在视觉编码器（VE）之前剪枝图像块可降低编码开销但造成信息损失；在语言模型（LLM）之前剪枝词元更能保持任务性能，但VE计算量不变。作者希望平衡这一权衡。",
+      "primary_topic": "视觉-语言-动作模型的视觉编码器与语言模型推理剪枝（免训练加速）",
+      "relation_to_research": "该工作直接面向具身智能中的VLA模型部署，聚焦可执行动作生成所需的低延迟推理：通过图像块与词元联合剪枝压缩视觉编码器与大语言模型计算，属于模型压缩与实时控制效率方向，与当前关注的可执行动作生成、推理效率和真实机器人评测高度相关。",
+      "relevance_score": 8,
+      "setting": "在LIBERO仿真套件（四个子套件）上的π0.5模型，以及OpenVLA-OFT模型与真实机器人平台的评测场景；通过联合剪枝视觉编码器前的图像块与大语言模型前的词元，在不修改VLA架构的前提下降低计算量。",
+      "tags": [
+        "VLA模型",
+        "视觉词元剪枝",
+        "图像块剪枝",
+        "免训练压缩",
+        "推理效率",
+        "跨观测视觉匹配",
+        "机器人操控",
+        "真实机器人评测"
+      ],
+      "title_zh": "JPT-Pruner：面向视觉-语言-动作模型的联合图像块-词元剪枝",
+      "uncertainty": "仅提供标题与摘要，未见正文：第一单位、通讯作者、具体延迟数值、保留预算细节、重要性图预测的失败情形与适用边界均无法核实；FLOPs与成功率的精确统计设定（如回合数、随机种子）未给出。",
+      "why_recommended": "方法免训练、不改架构、分三档剪枝配置，报告了FLOPs、成功率与时延三类指标，并在多个VLA模型与真实机器人上验证，可作为VLA推理加速基线与压缩-性能权衡的参考设计。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:34.383873Z",
+      "input_hash": "7d1ec27bb8277134fc6ddb15bf13e2e6a91212cb16ebb4cd8f58217a80ea1bf5",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "8ba42713ffb12bbb8d3b0704d9744feba42bd1339a9480b3ad8050d77cd760bd": {
     "analysis": {
       "analysis": "作者将鲁棒性下降归因于 VLM 继承的图像级表征使物体身份和空间状态与外观、背景上下文纠缠，并指出以往物体中心方法多把物体表征直接注入策略；据此选择以紧凑未来物体状态（含几何与可见性）的动作条件预测作为辅助监督，避免推理期预测开销。",
@@ -167145,6 +169525,90 @@
     "provenance": {
       "analyzed_at": "2026-10-12T16:49:58.173071Z",
       "input_hash": "0c21ed9ce1ee0689ebbe04926d7256416965aa8dff32ce33ad3a1cc4678c2d2b",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "8bd751f2e1dff009123f78e65793eba0f09704a52cb7b87af57dc0b529d68853": {
+    "analysis": {
+      "analysis": "材料未说明具体分析过程；摘要仅给出问题设定、核心洞察与方法框架。",
+      "challenges": [
+        "视角偏移与遮挡导致空间线索改变或缺失",
+        "视觉增强与 3D 感知方法需要策略适配",
+        "观测重建受图像合成可靠性限制",
+        "需在不改动 VLA 的前提下实现鲁棒空间定位"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "现有 VLA 在视角偏移与遮挡等空间线索改变或缺失时表现不佳",
+          "location": "abstract",
+          "quote": "yet struggle with altered or missing spatial cues including viewpoint shifts and occlusions"
+        },
+        {
+          "claim": "核心洞察是对象级空间关系可作为独立的运动引导依据",
+          "location": "abstract",
+          "quote": "Our key insight is that object-level spatial relationships can provide an independent basis for motion steering, complementing the visuomotor capabilities of VLAs."
+        },
+        {
+          "claim": "方法采用独立控制器与冻结 VLA 的双分支结构",
+          "location": "abstract",
+          "quote": "a dual-branch method that pairs an independent controller grounded in the robot coordinate frame with a frozen VLA that uses the original image frames for manipulation"
+        },
+        {
+          "claim": "两分支通过动作级融合共同控制机器人",
+          "location": "abstract",
+          "quote": "Both branches jointly control the robot through action-level fusion, enabling robust spatial grounding under visual shifts while leaving the VLA unchanged and avoiding visual reconstruction errors."
+        },
+        {
+          "claim": "仿真实验中成功率提升幅度",
+          "location": "abstract",
+          "quote": "DuoFrame improves success rates by up to 42.24 percentage points over the base policies and outperforms the strongest competing method by up to 25.30 points."
+        },
+        {
+          "claim": "真实机器人上平均成功率提升",
+          "location": "abstract",
+          "quote": "These gains carry over to the real robot, where DuoFrame improves the average success rate by 44.44 percentage points over the base policy."
+        }
+      ],
+      "experiments": [
+        "在多个仿真基准和多种 VLA 主干网络上评估，成功率较基础策略最多提升 42.24 个百分点，并较最强竞争方法最多高出 25.30 个百分点",
+        "在真实机器人上，平均成功率较基础策略提升 44.44 个百分点"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "对象级空间关系可作为独立于视运动能力的运动引导依据，与 VLA 的精细位姿调整互补。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出双分支方法 DuoFrame，包含 Steering Branch 与 Manipulation Branch",
+        "Steering Branch 基于共享机器人坐标系中的任务相关对象状态预测末端执行器运动的大致方向",
+        "Manipulation Branch 使用冻结的 VLA 与原始图像帧，提供细粒度位姿调整",
+        "两分支通过动作级融合共同控制机器人，避免视觉重建误差且不改变 VLA"
+      ],
+      "motivation": "VLA 模型在视角偏移、遮挡等空间线索改变或缺失时表现不稳；现有视觉增强或 3D 感知表示方法需要策略适配，而观测重建依赖可靠的图像合成。",
+      "primary_topic": "视觉-语言-动作模型的空间定位鲁棒性与双分支动作引导",
+      "relation_to_research": "直接涉及视觉-语言-动作模型的可执行动作生成与真实机器人评测，并提出独立空间引导分支与动作级融合，可作为具身智能 VLA 鲁棒控制与系统集成方向的参考。",
+      "relevance_score": 9,
+      "setting": "机器人操作：在共享机器人坐标系中，将独立的方向引导控制器与冻结的 VLA 操作分支结合，并通过动作级融合共同控制机器人。",
+      "tags": [
+        "VLA",
+        "空间定位",
+        "机器人操作",
+        "动作融合",
+        "双分支控制",
+        "真实机器人评测"
+      ],
+      "title_zh": "DuoFrame：引导视觉-语言-动作模型实现鲁棒空间定位",
+      "uncertainty": "仅有标题与摘要，缺少方法细节、实验配置、消融与失败案例信息，无法判断提升的统计显著性与泛化边界。",
+      "why_recommended": "提出无需改动冻结 VLA 的双分支空间引导方案，在多种仿真基准、多种 VLA 主干及真实机器人上报告了明显提升，对 VLA 鲁棒空间定位与动作融合设计有直接借鉴价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:23.693997Z",
+      "input_hash": "d9524416554c6993cb4f9fe8c03db42ec28dd075da6cae0e64400dcfd454a9cf",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
@@ -189671,6 +192135,100 @@
       "reading_scope": "abstract"
     }
   },
+  "9dd5f91383de5cedd3cdd7a6fe28a87106b9f06b3113edcfe906ca79acbd5bce": {
+    "analysis": {
+      "analysis": "摘要以对比论证方式分析问题：先指出直接控制与直接部署可执行程序两条路线的代价，再指出现有离线蒸馏的能力迁移局限，据此提出以程序化教师在线指导策略学习的方案；摘要未给出更细的误差或理论分析。",
+      "challenges": [
+        "编码智能体直接控制机器人导致高延迟和推理成本",
+        "可执行程序直接部署前需大量工程投入以保证真实环境鲁棒性",
+        "离线演示生成式蒸馏限制能力迁移效果",
+        "需要学生感知的教师修订以改善可学习性",
+        "真实世界迁移需应对物体摆放变化、失败恢复与外部扰动"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "现有方法存在直接控制高延迟或直接部署程序开发代价高的问题",
+          "location": "abstract",
+          "quote": "current methods either rely on agents for direct robot control, incurring high latency and inference costs, or deploy executable programs, whose development requires considerable effort to ensure robustness in real-world environments."
+        },
+        {
+          "claim": "现有蒸馏主要依赖离线演示生成，限制能力迁移效果",
+          "location": "abstract",
+          "quote": "existing approaches primarily rely on offline demonstration generation, limiting the effectiveness of the capability transfer."
+        },
+        {
+          "claim": "CGPL 是通用的智能体到策略学习范式，用可执行程序引导神经策略学习",
+          "location": "abstract",
+          "quote": "we introduce Code-Guided Policy Learning (CGPL), a general agent-to-policy learning paradigm that leverages executable programs to guide neural policy learning."
+        },
+        {
+          "claim": "编码智能体利用特权模拟器状态构建闭环程序化教师，并通过在线蒸馏为 RGB 策略提供动作监督",
+          "location": "abstract",
+          "quote": "We instantiate CGPL by enabling coding agents to construct closed-loop programmatic teachers using privileged simulator states, which provide action supervision for RGB-based policies through on-policy distillation."
+        },
+        {
+          "claim": "引入学生感知的教师修订机制，迭代修改教师程序以改善学生可学习性",
+          "location": "abstract",
+          "quote": "we introduce Student-Aware Teacher Refinement, allowing coding agents to diagnose student failures and iteratively revise teacher programs to improve student learnability."
+        },
+        {
+          "claim": "使用 3.1--4.5M 参数的简单 CNN–MLP 策略取得所述成功率并超过最强基于学习基线",
+          "location": "abstract",
+          "quote": "CGPL achieves average success rates of 98.4% on DexJoCo and 94.4% on EmbodiedSWE with simple CNN--MLP policies of only 3.1--4.5M parameters, outperforming the strongest learning-based baselines by 23.2 and 28.1 percentage points."
+        },
+        {
+          "claim": "在三个真实世界操作任务上展示零样本仿真到现实迁移与泛化、失败恢复和鲁棒性",
+          "location": "abstract",
+          "quote": "We further demonstrate zero-shot sim-to-real transfer across three real-world manipulation tasks, where the learned policies exhibit generalization to object placements, failure recovery, and robustness to external perturbations."
+        }
+      ],
+      "experiments": [
+        "在 DexJoCo 上取得 98.4% 的平均成功率",
+        "在 EmbodiedSWE 上取得 94.4% 的平均成功率",
+        "使用仅 3.1--4.5M 参数的简单 CNN–MLP 策略，分别比最强基于学习的基线高出 23.2 和 28.1 个百分点",
+        "在三个真实世界操作任务上展示零样本仿真到现实迁移，策略对物体摆放具有泛化性、具备失败恢复能力并对真实外部扰动具鲁棒性"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "可执行程序可以作为神经策略学习的程序化教师，而不仅是替代策略直接部署；把教师在模拟器中用特权状态构成的闭环程序接入在线策略蒸馏，可提供动作监督；进一步让编码智能体诊断学生失败并迭代修订教师程序，能针对学生的可学习性改进教师，从而突破离线演示的迁移瓶颈。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出 Code-Guided Policy Learning（CGPL）这一通用的智能体到策略学习范式，用可执行程序引导神经策略学习",
+        "让编码智能体利用模拟器特权状态构建闭环程序化教师",
+        "通过在线策略蒸馏（on-policy distillation）由程序化教师为基于 RGB 的策略提供动作监督",
+        "引入 Student-Aware Teacher Refinement：编码智能体诊断学生失败并迭代修订教师程序以提升学生可学习性",
+        "策略端采用简单的 CNN–MLP 架构，参数量仅 3.1--4.5M"
+      ],
+      "motivation": "现有方法要么让编码智能体直接控制机器人，带来高延迟与高推理成本；要么直接部署可执行程序，而这类程序要在真实环境稳健运行需要大量开发工作。将编码智能体能力蒸馏进神经策略是有前景的方案，但已有蒸馏主要依赖离线演示生成，限制了能力迁移效果。",
+      "primary_topic": "将编码智能体的任务求解能力蒸馏为轻量神经策略的具身操作学习方法",
+      "relation_to_research": "该工作直接服务于具身智能与机器人操作中的可执行动作生成：把编码智能体的程序级任务求解能力压缩为轻量的 RGB 策略，兼顾推理效率与实时部署需求；其中程序化教师、在线蒸馏与迭代教师修订的思路可迁移到世界动作模型与系统优化中关于高效策略生成和真实机器人评测的研究。",
+      "relevance_score": 8,
+      "setting": "利用编码智能体在含特权状态的模拟器中构建闭环程序化教师，为基于 RGB 观测的神经策略提供动作监督；随后通过学生感知的教师程序迭代修订改善可学习性，最终在 DexJoCo、EmbodiedSWE 及三类真实机器人操作任务上评估。",
+      "tags": [
+        "具身智能",
+        "机器人操作",
+        "策略学习",
+        "在线蒸馏",
+        "代码生成智能体",
+        "仿真到现实迁移",
+        "轻量策略"
+      ],
+      "title_zh": "代码引导的策略学习",
+      "uncertainty": "仅有标题与摘要，未提供正文；作者单位、通讯作者、基线具体构成、真实任务细节、训练数据来源与是否存在明确局限均无法确定，成功率与参数量数字仅按摘要引用。",
+      "why_recommended": "它给出一个把大模型编码智能体的能力转化为小参数神经策略的可操作范式，并同时报告仿真基准与真实机器人零样本迁移结果，对关注推理成本、模型压缩、实时控制和真实机器人评测的研究者具有直接参考价值；学生感知的教师迭代修订机制也提供了改进蒸馏可学习性的新视角。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:03.285766Z",
+      "input_hash": "732f99efb047f3bce847a2901851ea3ebcf06b5412f059d77b1370d278970812",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "9de4fa24910993feec7f66946c21c8bd927a82bb83e33451a4e1a16cd7a91004": {
     "analysis": {
       "analysis": "作者从训练目标与扰动暴露两个角度分析问题：一方面指出二次目标对极端残差敏感，另一方面指出异构扰动暴露时机对常规技能习得的影响；并理论分析 SRCT 如何通过扰动暴露调节 AC-MCC 的残差梯度界，从而为鲁棒性与常规性能的平衡提供依据。",
@@ -201019,6 +203577,91 @@
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "full_text"
+    }
+  },
+  "a6c33e7b36e0dc9b55a9d9e63a3acb45d40312cadd9b975a334ca0ec52fae6b2": {
+    "analysis": {
+      "analysis": "作者将顺序式 WAM 拆成视频预测与动作生成两个阶段，指出分支式 DMD 适配在条件一致性与梯度反馈上的两处缺陷，并据此设计条件对齐的蒸馏目标与循环精炼推理流程。",
+      "challenges": [
+        "迭代采样导致闭环控制推理延迟高",
+        "动作分支保留真值视频条件与学生生成未来之间的条件不匹配",
+        "视频分布匹配缺少动作级反馈来更新预测未来",
+        "多阶段（视频→动作）顺序生成带来的误差累积与条件对齐问题"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "世界动作模型迭代采样会增加闭环控制的推理延迟",
+          "location": "abstract",
+          "quote": "World-Action Models (WAMs) integrate world prediction with action generation, but iterative sampling increases inference latency during closed-loop control."
+        },
+        {
+          "claim": "直接的分支式 DMD 适配存在推理时条件不匹配问题",
+          "location": "abstract",
+          "quote": "a direct branch-wise DMD adaptation that retains ground-truth video conditioning for action matching introduces a mismatch with the student-generated futures used at inference."
+        },
+        {
+          "claim": "仅视频分布匹配缺少动作级反馈",
+          "location": "abstract",
+          "quote": "Moreover, video distribution matching alone provides no explicit action-level feedback for updating the predicted futures."
+        },
+        {
+          "claim": "CA-DMD 通过共享学生生成未来实现条件对齐",
+          "location": "abstract",
+          "quote": "CA-DMD shares the same student-generated future across the action sampler and both the teacher and fake action score models."
+        },
+        {
+          "claim": "RAR 在前一块动作潜变量上构造并精炼提议",
+          "location": "abstract",
+          "quote": "During inference, RAR constructs a proposal from the final action latent of the preceding chunk and refines the noise-perturbed proposal under the current video prediction."
+        },
+        {
+          "claim": "RoboTwin 2.0 上取得 19.35 倍延迟加速",
+          "location": "abstract",
+          "quote": "our method reduces the mean inference latency per recurrent chunk from 5443.70 ms for the original LingBot-VA teacher to 281.38 ms on an NVIDIA PRO 6000 GPU, yielding a $19.35\\times$ speedup."
+        }
+      ],
+      "experiments": [
+        "在 RoboTwin 2.0、LIBERO、LIBERO-Plus 上验证，摘要报告达到有竞争力的操作性能且推理延迟显著降低",
+        "RoboTwin 2.0 上每个循环块的均值推理延迟从原始 LingBot-VA 教师的 5443.70 ms 降至 NVIDIA PRO 6000 GPU 上的 281.38 ms，加速 19.35 倍"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "直接按分支套用 DMD 会使动作蒸馏训练时的真值视频条件与推理时的学生生成未来不一致，且仅靠视频分布匹配缺少对预测未来的显式动作级反馈；因此需要共享学生生成未来并在动作采样器与教师/伪动作分数模型间对齐，同时用 VJP 将动作分布匹配梯度回传到视频生成器。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出 CoRe-WAM 框架，组合 Condition-Aligned Distribution Matching Distillation（CA-DMD）与 Recurrent Action Refinement（RAR）",
+        "CA-DMD 让动作采样器、教师动作分数模型与伪动作分数模型共享同一学生生成未来，消除训练与推理的条件不匹配",
+        "使用矢量-雅可比积（VJP）把动作分布匹配梯度经动作采样器回传到视频生成器，将下游动作反馈与视频分布匹配结合",
+        "RAR 在推理时由前一块的最终动作潜变量构造提议，并在当前视频预测下对加噪提议进行精炼"
+      ],
+      "motivation": "世界动作模型将世界预测与动作生成结合，但迭代采样会增加闭环控制中的推理延迟，需要在不牺牲操作性能的前提下加速视频预测与动作生成两个阶段。",
+      "primary_topic": "世界动作模型（WAM）的推理加速与动作生成精炼",
+      "relation_to_research": "直接对应世界动作模型与具身智能中的可执行动作生成和推理效率问题：以蒸馏把迭代采样压缩为少步生成、用循环动作精炼实现跨块时序一致性，并给出真实操作基准上的延迟与性能证据，与实时控制和模型压缩方向直接相关。",
+      "relevance_score": 9,
+      "setting": "先预测未来视频、再以视频为条件生成动作的顺序式世界动作模型，在闭环控制中部署，使用 RoboTwin 2.0、LIBERO、LIBERO-Plus 三个机器人操作基准评测。",
+      "tags": [
+        "世界动作模型",
+        "分布匹配蒸馏",
+        "少步生成器",
+        "动作精炼",
+        "推理延迟",
+        "机器人操作",
+        "真实机器人评测"
+      ],
+      "title_zh": "CoRe-WAM：条件对齐蒸馏与循环动作精炼的高效世界动作模型",
+      "uncertainty": "仅依据标题与摘要，未提供全文：第一单位与通讯作者无法确认；具体少步数量、各基准成功率数值、与各基线的对比细节及作者自述局限均不可得。",
+      "why_recommended": "它是少见的把世界动作模型加速、条件对齐与动作级反馈统一到一个框架的工作，并给出明确的延迟数字与加速比，对长时序动作生成、闭环控制的推理效率与蒸馏训练设计有直接参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:19.823163Z",
+      "input_hash": "40fb59cceebeb0aa24b22cde3867ab329ca5f812cd706f11910815156e2bcc0d",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
     }
   },
   "a6d0d4f255fdad794cbae739697942362706261aae28eb07a8b41c97fc565688": {
@@ -221059,6 +223702,85 @@
       "reading_scope": "abstract"
     }
   },
+  "b6b0a2952e5a3f4fb96400a114f6639880d58bc15bcac98844c76cb80bc614dd": {
+    "analysis": {
+      "analysis": "材料未说明",
+      "challenges": [
+        "不同机器人的动作空间与控制器差异导致策略难以复用",
+        "异构硬件上的动作意图到原生指令映射需要满足物理与几何约束",
+        "多指手与夹爪的规范手型需做几何重定向",
+        "全身动作（含动态四足机动与移动操作）需要子步反馈与边界约束优化",
+        "上游模型保持固定时仍要保证跨本体零样本执行质量"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "论文提出 US0 运行时框架，通过可扩展的 111D 动作接口将上游动作意图与硬件驱动解耦",
+          "location": "abstract",
+          "quote": "We present Unified-System0 (US0), a runtime framework that decouples upstream action intent from hardware actuation via an extensible 111D Action Interface."
+        },
+        {
+          "claim": "该协议统一基础运动、身体与足部增量、22-DoF 规范手型与夹爪开合，并由各机器人 System0 映射到原生指令",
+          "location": "abstract",
+          "quote": "This protocol unifies base motion, body and foot increments, 22-DoF canonical hand shapes, and gripper openings under shared physical conventions, while each robot's System0 maps targets to native commands via bounded whole-body optimization, geometric hand retargeting, and substep feedback."
+        },
+        {
+          "claim": "保持上游模型固定，US0 在两个基准上分别实现跨三个异构本体的零样本迁移并报告成功率",
+          "location": "abstract",
+          "quote": "Holding upstream models fixed, US0 transfers frozen System1 policies zero-shot to three heterogeneous target embodiments on each of two benchmarks, achieving 57.92% mean success on 50 RoboTwin tasks after transfer from ALOHA-AgileX and 36.67% mean skill completion on 10 more demanding whole-body mobile manipulation tasks in BEHAVIOR-1K after transfer from R1 Pro"
+        },
+        {
+          "claim": "在固定 111D 命令下升级 System0 可提升移动操作与动态四足性能且无技能回归",
+          "location": "abstract",
+          "quote": "upgrading System0 under fixed 111D commands lifts mobile manipulation success on 100 tasks from 38% to 44% by combining steering feedback with collision avoidance and doubles dynamic quadruped pass rates from 50% to 100% without skill regression"
+        }
+      ],
+      "experiments": [
+        "在仿真与硬件上跨机械臂、多指手、移动操作平台、四足机器人与仿人机器人执行多机器人遥操作、第一人称人到硬件迁移、跨手操作以及从三连跳到翻转的灵活动作",
+        "在两个基准上保持上游模型固定，将冻结的 System1 策略零样本迁移到每个基准的三个异构目标本体：从 ALOHA-AgileX 迁移后在 50 个 RoboTwin 任务上取得 57.92% 平均成功率；从 R1 Pro 迁移后在 BEHAVIOR-1K 的 10 个更严格的全身移动操作任务上取得 36.67% 平均技能完成率",
+        "支持闭环 System2 智能体在四种移动操作平台上运行",
+        "在固定 111D 命令下升级 System0，通过结合转向反馈与碰撞避障将 100 个任务的移动操作成功率从 38% 提升到 44%，并将动态四足通过率从 50% 提升到 100% 且无技能回归"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "通过将上游动作意图与硬件驱动解耦，并定义可扩展的统一动作接口，可以用同一协议表达基础运动、身体与足部增量、规范手型与夹爪开合，从而使上游模型保持不变即可跨异构本体执行，同时控制层可在固定动作接口下独立升级。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出 Unified-System0（US0）运行时框架，将上游动作意图与硬件驱动解耦",
+        "定义可扩展的 111D Action Interface，统一基础运动、身体与足部增量、22-DoF 规范手型与夹爪开合",
+        "共享物理约定下由各机器人自身的 System0 将目标映射为原生指令",
+        "通过有界全身优化、几何手部重定向与子步反馈实现动作执行",
+        "在固定上游模型条件下验证跨本体零样本迁移，并在固定 111D 命令下独立升级 System0"
+      ],
+      "motivation": "可扩展的具身智能不仅需要更强的上游基础模型智能体（System2）与策略（System1），还需要一个可跨机器人泛化、可独立演化的共享物理执行层（System0）；当前示教与策略和机器人特定动作空间及控制器强耦合，导致逐机器人适配成本高，并使控制层进步无法惠及已有上游模型。",
+      "primary_topic": "面向具身智能的跨机器人统一动作接口与运行时执行框架",
+      "relation_to_research": "该工作直接对应具身智能中的可执行动作生成与跨本体执行问题，提供上游视觉语言动作策略与世界动作模型的可复用动作接口与运行时执行层，涉及推理/实时控制链路的解耦与系统级优化，并以多本体仿真和真实硬件评测验证；但其并未直接研究长时序预测或模型压缩。",
+      "relevance_score": 9,
+      "setting": "多本体机器人在仿真与硬件上的统一执行层研究，覆盖机械臂、多指手、移动操作平台、四足机器人与仿人机器人，并同时涉及遥操作、人到手迁移、跨手操作与全身灵活动作",
+      "tags": [
+        "具身智能",
+        "动作接口协议",
+        "跨本体迁移",
+        "零样本策略迁移",
+        "全身优化",
+        "机器人操作",
+        "系统解耦与优化"
+      ],
+      "title_zh": "面向所有机器人的统一动作协议",
+      "uncertainty": "仅依据标题与摘要判断：缺少全文细节，无法确认 111D 接口各维度定义、优化与重定向的具体实现、实验设置与基线对比、失败案例及作者对局限的陈述；第一单位与通讯作者信息未在材料中提供。",
+      "why_recommended": "它给出了一种可扩展的统一动作接口与执行层设计，使上游策略在固定条件下跨异构本体零样本迁移，并证明控制层可在不改动接口的情况下独立升级带来性能提升，这对动作生成、跨本体泛化、实时控制与系统优化研究具有直接参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:36.067901Z",
+      "input_hash": "5efe75d319df8ce7828b1d1ad62fde6cb71c58983938d33b34c29de15a75f1b9",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "b6b4c646fc6c3beda2900c2718dc96344010f48d56754bbcba534135f8c092e9": {
     "analysis": {
       "analysis": "作者通过Grad-CAM可解释性分析确认OpenVLA-OFT存在严重过拟合：注意力过度集中于局部纹理特征，基本忽略多视角信息，表明模型过度依赖表面统计线索而非任务语义。",
@@ -234712,6 +237434,84 @@
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "full_text"
+    }
+  },
+  "c1dc57680629ec673e59294b05524c654e9c8ff93ff5419f707f74f21a7234fc": {
+    "analysis": {
+      "analysis": "材料仅给出摘要层面的问题分析与实验对比，未说明具体数据构造或分析流程；作者通过对齐参考面板、历史rollout与OOD有符号进度空间来分析时间歧义与OOD判别问题",
+      "challenges": [
+        "复合误差与离轨迹状态导致奖励判别困难",
+        "稀疏成功信号下探索不足",
+        "稠密奖励工程成本高且任务特定",
+        "静态前后观测带来时间歧义",
+        "需区分鲁棒性保持的变化与任务无效失败",
+        "仿真到真实部署的成功率与稳定性"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "历史条件化与OOD感知过程奖励模型用于机器人操作策略的强化学习",
+          "location": "abstract",
+          "quote": "We introduce Robo-Dopamine 2.0, a history- and OOD-aware process reward model with a pairwise prediction interface."
+        },
+        {
+          "claim": "参考面板提升视觉顺序一致性与OOD鲁棒VOC",
+          "location": "abstract",
+          "quote": "Reference panels improve mean visual order consistency (VOC) from 0.967 to 0.986 and OOD-robust VOC from 0.906 to 0.958."
+        },
+        {
+          "claim": "相同奖励预算下Signed-Hop训练优于打乱对照",
+          "location": "abstract",
+          "quote": "With the same 400K pairwise-reward budget, Signed-Hop training with 25% replay reaches 0.9872 mean VOC, compared with 0.9858 for a matched-pool shuffled control."
+        },
+        {
+          "claim": "下游强化学习取得仿真与真实机器人成功结果",
+          "location": "abstract",
+          "quote": "In downstream reinforcement learning, the full model achieves 86.8% mean RoboTwin success and 71/80 successful real-world insertions."
+        }
+      ],
+      "experiments": [
+        "参考面板将平均视觉顺序一致性（VOC）从0.967提升到0.986，将OOD-robust VOC从0.906提升到0.958",
+        "在相同400K成对奖励预算下，Signed-Hop训练配合25%回放达到0.9872平均VOC，匹配池打乱对照为0.9858",
+        "下游强化学习中完整模型达到86.8%平均RoboTwin成功率，并在真实世界完成71/80次插入"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "应以历史条件化成对参考面板消除时间歧义，并用有符号进度空间同时表征有效进展、鲁棒性、失败与恢复，从而在OOD执行下获得可区分的奖励信号",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "历史条件化成对奖励：合成OOD查询使用源对齐参考面板，在线查询使用观测到的rollout历史，同时保留被查询端点",
+        "OOD感知的有符号进度空间，区分有效进展、鲁棒性、失败与恢复",
+        "Signed-Hop Curriculum 结合 transition-aware replay，先学粗粒度执行顺序再做细粒度进度校准",
+        "构建OOD轨迹数据集与五类基准",
+        "将过程奖励用于下游VLA策略强化学习"
+      ],
+      "motivation": "VLA策略易受复合误差、场景变化和离轨迹状态影响；稀疏成功信号阻碍探索，人工稠密奖励代价高且任务特定；已有视觉奖励模型仅依赖静态前后观测，存在时间歧义，难以区分保持鲁棒性的变化与任务无效的失败",
+      "primary_topic": "面向机器人操作的视觉语言动作（VLA）策略强化学习过程奖励建模",
+      "relation_to_research": "直接面向具身智能中的VLA策略优化与过程奖励设计，涉及长时序信用分配与OOD鲁棒奖励；其判别式奖励与课程训练思路可迁移到世界动作模型的过程监督与系统级推理效率研究",
+      "relevance_score": 9,
+      "setting": "预训练VLA操作策略的强化学习微调；由历史条件化的成对过程奖励与OOD感知的有符号进度空间驱动，包含合成OOD查询、在线rollout查询、OOD轨迹数据集与五类基准",
+      "tags": [
+        "VLA",
+        "过程奖励模型",
+        "强化学习",
+        "OOD泛化",
+        "长时序信用分配",
+        "真实机器人操作"
+      ],
+      "title_zh": "Robo-Dopamine 2.0：面向机器人操作的历史条件化与OOD感知过程奖励建模",
+      "uncertainty": "仅依据摘要，未提供全文；方法细节、数据集构成、基准定义、真实机器人平台与统计显著性均无法核实，且作者信息、单位与通讯作者未提供",
+      "why_recommended": "提供历史条件化奖励与有符号进度空间的具体机制，并给出仿真到真实的下游强化学习评测；对VLA后训练、OOD鲁棒性与过程奖励工程具有直接参考价值，且实验预算与对照设置清晰"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:23.101769Z",
+      "input_hash": "7b15c42dbd764c0ebe471289d181589efbe543712efcc98a12b60a8c96699593",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
     }
   },
   "c1edce699e5988871b97d719d0302ad709fff6969bd6425fce65cc2cbeae547f": {
@@ -255589,6 +258389,88 @@
       "reading_scope": "abstract"
     }
   },
+  "d337e52f9457d0a15a92fcafaa26714d8dff707624884763d2b46e0c7df29782": {
+    "analysis": {
+      "analysis": "材料未说明具体的理论分析方式；摘要仅给出了相对能力原则作为选择依据以及消融实验的设计方向。",
+      "challenges": [
+        "在自身规划器与专用技能之间做出可靠选择",
+        "根据执行反馈决定何时重新评估该选择",
+        "在直接动作、VLA与WAM路径间平衡额外计算收益与成本",
+        "在闭环经验中联合训练路由器、智能体与自调度器"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "系统在直接动作、VLA与WAM三条路径间做联合训练与路由",
+          "location": "abstract",
+          "quote": "The Router selects among jointly trained direct-action, vision-language-action (VLA), and world-action model (WAM) pathways."
+        },
+        {
+          "claim": "自调度器利用执行反馈决定何时重新评估选择",
+          "location": "abstract",
+          "quote": "A learned self-scheduler uses execution feedback to decide when the agent should revisit that choice."
+        },
+        {
+          "claim": "相对能力原则把额外计算或干预的收益与成本关联",
+          "location": "abstract",
+          "quote": "The relative-capability principle guides these choices by relating the benefit of additional computation or intervention to its cost."
+        },
+        {
+          "claim": "闭环经验驱动的训练与失败驱动更新",
+          "location": "abstract",
+          "quote": "After open-loop initialization, dual-loop evolution trains the Router, agent, and self-scheduler from closed-loop experience while failure-driven updates refine skills and execution feedback."
+        },
+        {
+          "claim": "学习路由优于最强固定路径",
+          "location": "abstract",
+          "quote": "With skills disabled, learned routing among MoT pathways improves over the strongest fixed pathway by 1.79 driving-score points and 4.09 percentage points of success rate on v0.0.3."
+        }
+      ],
+      "experiments": [
+        "在Bench2Drive v0.0.3与v0.0.4上取得94.48/92.33驾驶得分和85.45/82.73%成功率，摘要称达到最先进结果",
+        "禁用技能时，MoT路径间的学习路由在v0.0.3上比最强固定路径提高1.79驾驶得分和4.09个百分点成功率",
+        "消融实验显示闭环智能体学习、双视图查询与事件触发唤醒带来增益"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "同一智能体专家可在VLA与WAM路径中负责选技能与推理，路由器按相对能力原则在三条路径间路由，自调度器用执行反馈触发重新选择，并通过闭环演化训练。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出AgentMoT端到端混合Transformer，由驾驶智能体决定使用自身规划器或专用驾驶技能",
+        "学习型自调度器利用执行反馈决定何时重新选择，强制请求直接调用智能体",
+        "路由器在联合训练的直接动作、VLA和WAM路径间选择，三条路径组合智能体、世界和动作专家",
+        "同一智能体专家在VLA和WAM路径中同时负责技能选择与推理",
+        "以相对能力原则将额外计算或干预的收益与其成本关联",
+        "开环初始化后进行双环演化，从闭环经验训练路由器、智能体和自调度器，并用失败驱动更新改进技能与执行反馈"
+      ],
+      "motivation": "现有驾驶系统往往固定使用单一计算路径或技能，缺乏根据执行反馈动态决定何时调用额外计算或干预的机制；作者希望用相对能力原则把这些选择与成本和收益关联起来。",
+      "primary_topic": "端到端自动驾驶中的智能体式混合Transformer架构与闭环学习",
+      "relation_to_research": "该工作直接涉及VLA路径与世界动作模型（WAM）路径的联合训练与路由、长时序闭环执行、主动触发计算与系统级调度，与具身智能、世界模型、WAM及系统优化主题高度相关；但实验局限于仿真基准，真实机器人评测在材料中未提及。",
+      "relevance_score": 8,
+      "setting": "端到端自动驾驶，驾驶智能体可在自身规划器与专用驾驶技能之间选择，路由器在直接动作、视觉语言动作（VLA）和世界动作模型（WAM）三条联合训练路径间调度。",
+      "tags": [
+        "自动驾驶",
+        "混合Transformer",
+        "VLA",
+        "世界动作模型",
+        "智能体调度",
+        "闭环学习"
+      ],
+      "title_zh": "AgentMoT：一种用于端到端自动驾驶的智能体式混合Transformer",
+      "uncertainty": "仅有标题与摘要，未提供全文，因此无法核实方法细节、相对能力原则的具体形式、闭环训练的数据来源与真实场景表现；作者名单未标注通讯作者与单位。",
+      "why_recommended": "它提供了将VLA与WAM作为可选计算路径、用学习型路由器与自调度器按成本和执行反馈动态分配计算的完整系统思路，可直接迁移到具身智能中的推理效率、实时控制与技能干预设计。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:15.225954Z",
+      "input_hash": "2f65f2ef1d421042219d6f6c1c68150e2ce75b4d10f12920e28258d953ad6e60",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "d33e87b70c81a8d309288c2cfe22952f7452fdd605ab2ca22620b674638a7767": {
     "analysis": {
       "analysis": "摘要以 VACG 概念化问题：指出既有一致性目标依赖外部指定或已执行动作，无法约束自由生成的视觉—动作对；消融在事实与反事实设置下比较轨迹误差、方向一致性与对动作干预的响应，以区分一致性收益与单模态改进。",
@@ -261260,6 +264142,95 @@
       "reading_scope": "abstract"
     }
   },
+  "d79c88124b75af47363af62cb6eec50f8abc7631dd3e300610202b2e30c48c2c": {
+    "analysis": {
+      "analysis": "作者将失败追踪到数据层、训练（表示）层和执行层三个层次，并据此设计每轮评测—诊断—修正最早可消除失败层的迭代流程。",
+      "challenges": [
+        "合成演示与目标环境之间的分布差异",
+        "仿真策略迁移到真实机器人时的失败",
+        "场景范围扩大后策略性能下降",
+        "从失败中定位应修正的数据层、表示层或执行层",
+        "动作块执行不平滑与执行期规则缺失"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "作者将策略失败归因于数据、训练与执行三个层次。",
+          "location": "abstract",
+          "quote": "We trace such failures to three layers: the data the policy learns from, how it is trained, and how its actions are executed."
+        },
+        {
+          "claim": "飞轮每轮评测策略、借助 LLM 诊断失败并修正最早可消除失败的层次。",
+          "location": "abstract",
+          "quote": "each turn evaluates the policy in the target environment, diagnoses its failures with LLM assistance, and revises the earliest layer that can remove them."
+        },
+        {
+          "claim": "表示层采用三阶段训练：预训练、与真实数据联合训练、逐任务微调。",
+          "location": "abstract",
+          "quote": "In the representation layer training moves toward the target in three stages (ten-task pre-training on about 16,000 aligned synthetic demonstrations, co-training with real robot data, per-task fine-tuning)."
+        },
+        {
+          "claim": "执行层平滑动作块并加入仅依赖观测的规则。",
+          "location": "abstract",
+          "quote": "In the execution layer it smooths action chunks and adds observation-only rules."
+        },
+        {
+          "claim": "在场景范围扩大 1.6 倍的七个任务上，提交策略平均成功率 77.1%，基线为 46.7%。",
+          "location": "abstract",
+          "quote": "Across seven tasks under 1.6x wider scene ranges, the submitted policies achieve 77.1% mean success versus 46.7% for the pre-widening baselines."
+        },
+        {
+          "claim": "两个官方评测均排名第一，包括留出仿真与真实机器人决赛结果。",
+          "location": "abstract",
+          "quote": "Our entry ranked first in both official evaluations on ten bimanual tasks: held-out simulation (score 69.3, 80.8% success) and the real-robot final (156 of 200 trials, 78.0%)."
+        }
+      ],
+      "experiments": [
+        "在场景范围扩大 1.6 倍的七个任务上，提交策略平均成功率为 77.1%，扩宽场景前的基线为 46.7%",
+        "在两个官方评测的十个双臂任务上均排名第一：留出仿真得分 69.3、成功率 80.8%；真实机器人决赛 200 次试验中成功 156 次（78.0%）"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "将策略失败归因于三个层次——学习数据、训练方式、动作执行方式，并在每轮迭代中修正最早能够消除该失败的那一层，形成失败驱动的闭环飞轮。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "每轮在目标环境中评测策略，借助 LLM 诊断失败",
+        "修正最早能够消除该失败的层次，构成失败驱动飞轮",
+        "数据层：扩大场景范围、使专家闭环、加入对注入错误的恢复数据并在训练中掩码、用 GPT-6 Astra 与 Fable 5.2 对齐仿真与真实机器人数据",
+        "表示层：三阶段训练——在约 16,000 条对齐合成演示上进行十任务预训练、与真实机器人数据联合训练、逐任务微调",
+        "执行层：平滑动作块并加入仅依赖观测的规则",
+        "同一飞轮服务两个轮次与两类策略族：留出仿真中的视觉语言动作模型和真实机器人上的世界动作模型"
+      ],
+      "motivation": "在合成演示上训练的策略会失败于脚本专家能完成的任务，而在仿真中成功的策略会在真实机器人上失败；作者希望定位并消除这些失败。",
+      "primary_topic": "机器人策略的失败驱动闭环迭代优化",
+      "relation_to_research": "直接涉及具身智能中的 VLA 模型与世界动作模型训练、仿真到真机迁移、真实机器人评测与执行层优化，其失败驱动的分层修正流程也可视为面向策略系统的闭环优化方法。",
+      "relevance_score": 9,
+      "setting": "面向 RoboSynChallenge 2026 的机器人策略训练与部署；同时在留出仿真环境（VLA 模型）和真实机器人（世界动作模型）上进行评测，覆盖十个双臂任务及七个更宽场景范围的任务。",
+      "tags": [
+        "具身智能",
+        "视觉语言动作模型",
+        "世界动作模型",
+        "真实机器人评测",
+        "仿真到真机",
+        "失败诊断",
+        "闭环数据生成",
+        "动作平滑"
+      ],
+      "title_zh": "失败驱动飞轮",
+      "uncertainty": "仅有标题与摘要，缺少方法细节、消融实验、各层贡献的定量分解及作者明确陈述的局限；第一单位与通讯作者信息未提供。",
+      "why_recommended": "该工作给出了将失败诊断与数据、训练、执行三层修正耦合的闭环流程，并在仿真与真实双臂机器人上取得官方评测第一，对可执行动作生成、真实机器人评测和系统级优化均有直接参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:18.937812Z",
+      "input_hash": "986a7481609875b9bffb7f83201bbfd1774a671f61dd3c58daf7593a074053bc",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "d7b2724817409bee6a461678bbb8ca437497bf0a1839c4477ded0e294c6c1608": {
     "analysis": {
       "analysis": "作者将视觉转移分解为全局观察者引起的运动和局部交互相关运动，并通过实验分析表明交互中心潜在动作对观察者运动不敏感，且低频潜在动态在语义匹配的人机执行之间对应性更强",
@@ -263772,6 +266743,84 @@
     "provenance": {
       "analyzed_at": "2026-12-21T16:59:13.779082Z",
       "input_hash": "059e7db08af02669d32bb97947b809d1284aaec366f08eb7d006c8336746d1d4",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "d921425a82df9f6e2f74d9b3c79af652e64d22be85d64ef5810848dc2b4f01a4": {
+    "analysis": {
+      "analysis": "材料未说明具体问题分析方式；摘要仅说明构建了包含六类直接与间接危害的交互式3D基准，并对14个具身智能模型进行系统评测，报告平均不安全率与失败率。",
+      "challenges": [
+        "复杂家庭环境中的风险与可靠性系统评估困难",
+        "真实机器人危险交互评估成本高且危险",
+        "从单张RGB图像重建3D场景需兼顾视觉保真度、物理合理性与危害保留",
+        "多模型在危害环境下的不安全与失败率仍高"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "论文提出HomeHazard3D交互式3D基准，覆盖六类直接与间接危害的家庭环境。",
+          "location": "abstract",
+          "quote": "we introduce HomeHazard3D, an interactive 3D benchmark featuring diverse household environments across six categories of direct and indirect hazards for systematic evaluation of embodied risk and reliability."
+        },
+        {
+          "claim": "论文提出SafeGen双代理框架，从单张RGB图像自动重建3D场景。",
+          "location": "abstract",
+          "quote": "we propose SafeGen, a dual-agent framework for automated 3D scene reconstruction from single RGB images."
+        },
+        {
+          "claim": "Generator生成结构化场景规范并在OmniGibson中实例化，独立Auditor评估视觉保真度、物理合理性与危害保留以指导迭代优化。",
+          "location": "abstract",
+          "quote": "A Generator produces structured scene specifications instantiated in OmniGibson, while an independent Auditor evaluates visual fidelity, physical plausibility, and hazard preservation to guide iterative refinement."
+        },
+        {
+          "claim": "在14个具身智能模型上，平均不安全率为34.9%，平均失败率为41.4%。",
+          "location": "abstract",
+          "quote": "Across 14 embodied intelligence models, the average unsafe and failure rates reach 34.9% and 41.4%, respectively, highlighting persistent limitations in handling hazardous environments."
+        }
+      ],
+      "experiments": [
+        "在14个具身智能模型上进行评估",
+        "平均不安全率为34.9%",
+        "平均失败率为41.4%",
+        "结果表明模型在处理危害环境方面存在持续局限"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "通过单张RGB图像自动重建带有危害特征的家庭场景，并用生成器-审核器双代理迭代优化，可在保持视觉保真度、物理合理性与危害保留的同时，提供可交互的风险评测环境。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出HomeHazard3D交互式3D基准，涵盖六类直接与间接危害的家庭环境",
+        "提出SafeGen双代理框架，从单张RGB图像自动重建3D场景",
+        "Generator生成结构化场景规范并在OmniGibson中实例化",
+        "独立Auditor评估视觉保真度、物理合理性与危害保留，指导迭代优化"
+      ],
+      "motivation": "具身智能模型在复杂家庭环境中的风险与可靠性难以评估，真实机器人交互可能造成危险后果，且评估困难、代价高。",
+      "primary_topic": "具身智能机器人在家庭环境中的安全性与可靠性评测基准",
+      "relation_to_research": "该工作面向具身智能在家庭环境中的安全性与可靠性评测，提供可交互3D重建基准与自动化场景生成框架，与真实机器人评测、具身模型风险评估直接相关，可为世界模型和具身系统的安全评测提供基准支撑；但材料未涉及动作生成、长时序预测、模型压缩或系统优化。",
+      "relevance_score": 8,
+      "setting": "构建覆盖直接与间接六类危害的家庭环境交互式3D基准，在OmniGibson中对多种具身智能模型进行风险与可靠性评估，以规避真实机器人测试的高成本和高危险。",
+      "tags": [
+        "具身智能",
+        "3D场景重建",
+        "安全评测",
+        "可靠性",
+        "家庭环境",
+        "仿真基准",
+        "多智能体",
+        "OmniGibson"
+      ],
+      "title_zh": "HomeHazard3D：在重建的3D家庭场景中评估机器人安全性与可靠性",
+      "uncertainty": "仅提供标题与摘要，未提供全文；第一单位、通讯作者、具体模型列表、危害分类细节、实验配置与作者明确局限均无法确认。",
+      "why_recommended": "对具身智能与物理人工智能研究者具有明确参考价值：它给出了涵盖六类危害的家庭场景评测基准与双代理重建流程，并量化了14个模型的不安全与失败水平，有助于设计真实机器人安全评测和危害感知训练方案。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:35.861938Z",
+      "input_hash": "5d5f56a54a55866d71ae08cc3ea133893fc109cf58fb311a6409968ae472b952",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
@@ -294178,6 +297227,106 @@
       "reading_scope": "full_text"
     }
   },
+  "eff547218c1a1ba3b3cf42c9d44b36884df525079af86a826b35945b79d49196": {
+    "analysis": {
+      "analysis": "作者指出纯表征增强方法只是丰富可用信息而未约束其使用方式，分阶段预训练方法缺少空间目标且后续视觉条件化未被显式约束，因此提出同时设计无图像空间目标条件下的动作先验与受位姿监督的受限视觉通路。",
+      "challenges": [
+        "视觉表示既包含任务相关空间信息，也包含任务无关但与动作相关的虚假线索，二者难以区分",
+        "增强表征信息本身不能直接约束动作专家如何使用视觉信息",
+        "分阶段无图像预训练缺乏每个动作块的显式空间目标，后续引入视觉条件时未被约束",
+        "需同时覆盖 VLA 与 WAM 等异质架构且在真实环境中验证"
+      ],
+      "corresponding_authors": [
+        "Jiafei Duan"
+      ],
+      "evidence": [
+        {
+          "claim": "论文识别视觉—动作捷径问题并指出需在保留任务相关空间信息的同时约束视觉信息使用",
+          "location": "abstract",
+          "quote": "Mitigating these shortcuts requires constraining how visual information is used for action generation while preserving task-relevant spatial information."
+        },
+        {
+          "claim": "阶段一以语言、机器人状态和动作块末端 SE(3) 位姿为条件学习无图像动作先验",
+          "location": "abstract",
+          "quote": "Stage 1 trains the action expert to generate action chunks conditioned on language, robot state, and each demonstrated chunk's terminal SE(3) end-effector pose, learning goal-directed action generation independently of visual cues."
+        },
+        {
+          "claim": "阶段二引入受位姿监督的潜在接口作为唯一视觉条件通路",
+          "location": "abstract",
+          "quote": "Stage 2 introduces a latent interface that aggregates visual and semantic representations and serves as the pretrained action expert's only visual conditioning pathway."
+        },
+        {
+          "claim": "在四个 VLA 与 WAM 架构上 LIBERO-Plus 成功率提升且 LIBERO 平均成功率保持或提升",
+          "location": "abstract",
+          "quote": "Across four vision-language-action and world-action architectures (Pi0.5, MolmoAct2, FAST-WAM, and ImageWAM), LIT improves overall LIBERO-Plus success by 3.87-10.70 percentage points while preserving or improving average LIBERO success."
+        },
+        {
+          "claim": "真实世界评测在未见视觉变化下取得成功率提升",
+          "location": "abstract",
+          "quote": "Real-world evaluations show 13.30-16.70 percentage-point gains in success aggregated across three tasks under unseen camera configurations, lighting variations, and distractors."
+        },
+        {
+          "claim": "第一单位为华南理工大学未来技术学院",
+          "location": "supplied_full_text",
+          "quote": "Jianman Lin is with the School of Future Technology, South China University of Technology, Guangzhou, China"
+        },
+        {
+          "claim": "Jiafei Duan 为通讯作者",
+          "location": "supplied_full_text",
+          "quote": "Jiafei Duan is the corresponding author."
+        },
+        {
+          "claim": "作者明确指出的局限是更大规模真实世界评估仍待开展",
+          "location": "supplied_full_text",
+          "quote": "evaluation at larger real-world scales remains open."
+        }
+      ],
+      "experiments": [
+        "在 LIBERO 上评估 40 个任务（LIBERO-Spatial、Object、Goal、Long），每任务 50 次 rollout 共 2000 个回合",
+        "LIBERO-Plus 上跨四种架构（π0.5、MolmoAct2、FAST-WAM、ImageWAM）总体成功率提升 2.39–10.70 个百分点（摘要另述 3.87–10.70 个百分点），同时保持或提升 LIBERO 平均成功率",
+        "真实世界三个操作任务在未见相机配置、光照变化和干扰物下，成功率聚合提升 13.30–16.70 个百分点",
+        "消融：仅加位姿监督的基线 OOD 成功率从 63.62% 提升至 65.45%，仍比 LIT 低 6.47 个百分点，说明位姿监督本身不足以解释收益",
+        "开展了反事实分析与注意力分析以检验是否减少对虚假视觉—动作捷径的依赖（细节见全文，本材料未给出具体数值）"
+      ],
+      "first_affiliation": "华南理工大学未来技术学院",
+      "insight": "先用无图像、以空间目标（动作块末端 SE(3) 末端执行器位姿）为条件的动作先验学习目标导向动作生成，再通过受位姿监督的潜在接口把视觉与语义表征聚合为该动作专家唯一的视觉条件通路，从而在引入视觉条件时抑制捷径依赖。",
+      "limitations": [
+        "作者明确指出在更大规模真实世界场景下的评估仍是开放问题，未来工作将把 LIT 扩展到更大规模、更多样的机器人演示数据集及更广泛的任务与环境。"
+      ],
+      "method": [
+        "阶段一：冻结预训练骨干，动作专家仅以语言、机器人状态以及每个演示动作块末端 SE(3) 位姿为条件生成动作块，建立无图像的空间目标条件动作先验",
+        "阶段二：引入可学习潜在 token 对视觉与语义骨干表征做交叉注意力，并逐层为预训练动作专家提供条件，作为其唯一视觉条件通路",
+        "用位姿监督潜在接口重建阶段一使用的末端位姿，促使其保留动作生成所需的目标相关空间信息",
+        "推理时保留潜在接口、移除阶段一位姿编码器与阶段二位姿解码器，沿用各框架原生动作采样与执行流程",
+        "保持骨干与动作专家架构、动作表示、预测时域和原生动作生成目标不变，实现框架无关的适配"
+      ],
+      "motivation": "机器人基础模型在训练分布内表现强，但在视觉分布偏移下性能退化；模型可能利用与演示动作相关的任务无关视觉线索，形成视觉—动作捷径，因此需要在保留任务相关空间信息的同时约束视觉信息如何用于动作生成。",
+      "primary_topic": "机器人基础模型中的视觉—动作捷径抑制与泛化训练",
+      "relation_to_research": "直接面向具身智能与 VLA/WAM 基础模型的泛化与可执行动作生成，涉及动作块级空间目标条件、视觉条件通路的限制设计，可迁移到世界动作模型、长时序动作生成与强化学习策略的鲁棒性训练，对系统优化中的训练策略设计与评测协议亦有参考价值。",
+      "relevance_score": 9,
+      "setting": "在四个视觉语言动作和世界动作模型架构（π0.5、MolmoAct2、FAST-WAM、ImageWAM）上开展仿真基准（LIBERO、LIBERO-Plus）与真实机器人操作评测，考察视觉分布偏移下的零样本泛化。",
+      "tags": [
+        "具身智能",
+        "视觉语言动作模型",
+        "世界动作模型",
+        "视觉分布偏移",
+        "泛化",
+        "潜在接口",
+        "动作先验",
+        "模型无关训练框架"
+      ],
+      "title_zh": "打破视觉—动作捷径：面向可泛化机器人基础模型的潜在接口训练",
+      "uncertainty": "输入摘要与节选在 LIBERO-Plus 提升区间上存在不一致（2.39–10.70 与 3.87–10.70 个百分点），且未见完整方法与全部消融数值；第一单位依据节选中作者单位信息判断，通讯作者依据节选中的致谢标注，存在版本更新导致变化的可能。",
+      "why_recommended": "该工作提出与具体架构无关的两阶段训练框架，在多个 VLA 与 WAM 架构及真实机器人上验证，且同时给出对捷径机制的消融与反事实分析，对关注 VLA/WAM 泛化、视觉条件通路设计和真实机器人评测的研究者具有直接借鉴意义。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:00.887980Z",
+      "input_hash": "21c3076234b7b0032a0fe919455a053c4ce7b310e413797abbeda8c9f58c066e",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "full_text"
+    }
+  },
   "f086a18cf12093e29d2ab935d3a97cdf18eec313be25606ebdf697d9e2473b03": {
     "analysis": {
       "analysis": "作者通过受控实验进行分析：先验证停止梯度的必要性（85.5% vs 93.1%），再在保护骨干条件下进行同预算 2x2 消融，对比注入拓扑（拼接 vs 残差）与桥接初始化（零 vs 随机），并用两个探针实验解释机制",
@@ -301217,6 +304366,103 @@
       "reading_scope": "abstract"
     }
   },
+  "f5f8dd68623b5a83a13b358e530a53e757f2b0a4a1b98a1cbdf39b68cc290365": {
+    "analysis": {
+      "analysis": "摘要将问题归因于门控与记忆投影之间的尺度耦合：由于训练只约束二者乘积，门控值既不反映也不界定注入强度；同时给出退化表现为饱和或趋近零、跨输入变化丧失。",
+      "challenges": [
+        "门控在常见设计中退化：饱和或塌缩至零，失去跨输入变化",
+        "门控与记忆投影的尺度耦合导致优化仅约束二者乘积",
+        "注入强度控制转移至投影，削弱记忆融合效果",
+        "在历史信息很少需要的任务中需要避免不当的记忆干扰"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "现有记忆增强 VLA 模型的门控常常退化，失去对注入强度的控制",
+          "location": "abstract",
+          "quote": "However, we show that this expectation often fails. Across common designs, the gate degenerates."
+        },
+        {
+          "claim": "问题根源是门控与记忆投影的尺度耦合，训练只约束二者乘积",
+          "location": "abstract",
+          "quote": "We trace this to scale coupling between the gate and the projection. Because training constrains only their product, the gate value neither reflects nor bounds injection strength."
+        },
+        {
+          "claim": "BIND-VLA 解耦记忆更新的方向与幅度，并显式有界地注入记忆",
+          "location": "abstract",
+          "quote": "We propose BIND-VLA, which decouples the direction and magnitude of the memory update."
+        },
+        {
+          "claim": "门控设定固定更新预算的比例，使记忆注入有界",
+          "location": "abstract",
+          "quote": "The gate sets the fraction of a fixed update budget. It thus becomes identifiable, and memory injection is explicitly bounded."
+        },
+        {
+          "claim": "每个过去时间步被压缩为单个记忆 token，历史保存在骨干网络之外，输入长度不变",
+          "location": "abstract",
+          "quote": "BIND-VLA also compresses each past timestep into a single memory token and keeps history outside the backbone, leaving the input length unchanged."
+        },
+        {
+          "claim": "在 MIKASA-Robo 九个记忆任务上取得 38.4% 平均成功率，比点积门控融合高 6.0 个点",
+          "location": "abstract",
+          "quote": "On nine MIKASA-Robo memory tasks, BIND-VLA reaches 38.4% average success, 6.0 points above dot-product gated fusion with the same architecture."
+        },
+        {
+          "claim": "门控的变异系数约 50%，而点积门控低于 5%，说明其不再退化",
+          "location": "abstract",
+          "quote": "Its gate no longer degenerates, with a coefficient of variation of about 50% compared with below 5% for the dot-product gate."
+        },
+        {
+          "claim": "在历史很少需要的 LIBERO 上，门控会关闭记忆，BIND-VLA 与无记忆策略相当",
+          "location": "abstract",
+          "quote": "When trained on LIBERO, where history is rarely needed, the gate switches memory off, and BIND-VLA matches the memory-free policy at 92.4% versus 92.2%."
+        }
+      ],
+      "experiments": [
+        "在九个 MIKASA-Robo 记忆任务上，BIND-VLA 平均成功率为 38.4%，比相同架构下的点积门控融合高 6.0 个点",
+        "BIND-VLA 的门控不再退化，变异系数约 50%，点积门控低于 5%",
+        "将门控固定为其均值会使平均成功率下降 9.2 个点",
+        "在历史很少被需要的 LIBERO 上训练时，门控会关闭记忆，BIND-VLA 与无记忆策略表现相当：92.4% 对 92.2%"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "问题根源在于门控与记忆投影之间的尺度耦合：训练只约束二者乘积，因此门控值既不反映也无法界定实际注入强度。解耦记忆更新的方向与幅度，并使方向被归一化、幅度由门控限定，就能让门控可辨识且注入显式有界。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出 BIND-VLA，解耦记忆更新的方向与幅度",
+        "将投影对当前表征正交化并归一化，使其只决定更新方向",
+        "由门控设定固定更新预算的比例，使门控可辨识且记忆注入显式有界",
+        "将每个过去时间步压缩为单个记忆 token，并把历史保存在骨干网络之外，保持输入长度不变"
+      ],
+      "motivation": "记忆增强 VLA 模型通常用门控残差把外部记忆加到当前表征上，并期望门控控制记忆注入强度；但摘要指出这一期望常常失效，门控会饱和或塌缩至零，失去跨输入的区分度，使融合控制权转移到记忆投影上，从而削弱记忆融合。",
+      "primary_topic": "记忆增强视觉-语言-动作（VLA）模型的门控记忆融合机制与有界记忆注入",
+      "relation_to_research": "直接关联具身智能中的长时序记忆与可执行动作生成：研究 VLA 模型如何在历史线索不可见时可靠注入外部记忆，并涉及记忆融合的门控可辨识性、注入幅度边界以及输入长度不变的历史压缩；可为世界模型/WAM 的长时序预测与实时控制中的记忆机制设计提供参考。",
+      "relevance_score": 8,
+      "setting": "面向需要依据已不可观测的视觉线索进行操作的机器人任务，研究记忆增强 VLA 模型如何从外部记忆库检索历史并将记忆注入当前表征；同时考察历史很少被需要时模型是否能自适应关闭记忆。",
+      "tags": [
+        "视觉-语言-动作模型",
+        "记忆增强",
+        "门控融合",
+        "记忆注入",
+        "机器人操作",
+        "表征归一化",
+        "长时序记忆"
+      ],
+      "title_zh": "当门控不再门控：面向视觉-语言-动作模型的归一化方向有界记忆注入",
+      "uncertainty": "仅提供标题与摘要，缺少正文细节：第一单位与通讯作者无法确认；门控退化归因的具体推导、正交化与归一化的实现细节、基线配置及任务难度分布未给出；结果均为摘要中的报告值，未说明多次运行方差。",
+      "why_recommended": "该工作指出了一个容易被忽视的尺度耦合导致的门控失效问题，并给出方向/幅度解耦与有界注入的简洁方案，在记忆依赖操作任务上有明确增益，同时验证了在无需历史时能自适应关闭记忆；对设计可靠的记忆增强 VLA 与长时序系统具有直接迁移价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:10:03.430710Z",
+      "input_hash": "92d38521501a3dc0b48cebf6fdad396b0c83b31ba977846de770271c456d7715",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
   "f65b6807d4b81e6ee9e32ab6dd3cd3e3843f624285ecbdf9eff61d44cf0caffb": {
     "analysis": {
       "analysis": "摘要说明作者以实验室操作为组织单元，将任务拆分为共享的原子操作技能，并通过可复用交互图实现跨任务的状态-动作耦合；对已演示任务引入任务配置、背景与指令的受控变化以系统评估任务内泛化；评测上结合任务成功率、阶段分数和视觉反馈消融来进行部分进度跟踪与失败诊断。更细的分析方法材料未说明。",
@@ -303434,6 +306680,79 @@
       "reading_scope": "abstract"
     }
   },
+  "f847cfb14ad22a917ed20b73a7ed8bfeee5768db2e8c9c795ec23434b72c4c40": {
+    "analysis": {
+      "analysis": "作者在RoboMimic的Square任务上比较Diffusion Policy与VLA在1帧和8帧下的表现，并通过ViT-init、VLM-init、VLA-init三种初始化方案分析多帧训练稳定性的来源，发现预训练VLM的时序理解是关键因素。",
+      "challenges": [
+        "传统行为克隆策略在多帧输入下出现性能退化",
+        "视频输入token数量多，VLA训练与推理计算和内存开销大",
+        "真实机器人部署中推理延迟会降低任务成功率"
+      ],
+      "corresponding_authors": [
+        "Huiwon Jang"
+      ],
+      "evidence": [
+        {
+          "claim": "VLA能更有效利用多帧观测，因为VLM固有的时序理解能力",
+          "location": "abstract",
+          "quote": "VLMs’ inherent temporal understanding capability enables them to extract more meaningful context from multi-frame observations."
+        },
+        {
+          "claim": "ContextVLA将过去观测压缩为单个上下文token以降低开销",
+          "location": "abstract",
+          "quote": "ContextVLA compresses past observations into a single context token, allowing the policy to efficiently leverage temporal context for action generation."
+        },
+        {
+          "claim": "真实任务CoverNStack中压缩方案成功率高于未压缩8帧微调",
+          "location": "supplied_full_text",
+          "quote": "For instance, in the CoverNStack tasks, fine-tuning\nπ\n0\n\\pi_{0}\nwith ContextVLA gets a 60% success rate, whereas fine-tuning it with 8-frame observations without compression gets 45%."
+        }
+      ],
+      "experiments": [
+        "在RoboMimic Square任务上，Diffusion Policy使用多帧观测出现明显性能退化，而π0与GR00T N1.5等VLA未出现该问题",
+        "初始化分析显示VLM-init即可稳定进行多帧训练，而ViT-init存在与传统策略相同的问题",
+        "组件分析（π0，LIBERO与SIMPLER-WidowX）：8帧+2深度+上下文token在LIBERO为96.6%、SIMPLER-WidowX为56.2%，优于单帧π0的94.6%与41.8%",
+        "推理效率：8帧2视角输入下，无压缩为227.2 ms，压缩为129.9 ms，压缩加KV缓存为96.3 ms",
+        "真实任务CoverNStack中，π0经ContextVLA微调达60%成功率，未压缩8帧微调为45%"
+      ],
+      "first_affiliation": "KAIST",
+      "insight": "VLA建立在预训练VLM之上，VLM固有的时序理解能力使其能更有效地从多帧观测中提取上下文；因此可将过去观测压缩为单个上下文token，在保留时序信息的同时降低计算与内存开销。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "分析多帧观测下传统策略与VLA的性能差异及不同权重初始化方案的影响",
+        "在VLM骨干的中间层对过去观测的token做平均池化，压缩为单个上下文token",
+        "在后续块中用上下文token替换过去观测的隐藏状态，并与当前观测、语言指令token一起处理",
+        "动作解码器以VLM特征为条件生成动作块，支持自回归与扩散式解码器",
+        "以专家轨迹中的真实动作为目标训练策略"
+      ],
+      "motivation": "部分可观测机器人任务依赖时序上下文，但既有行为克隆工作使用多帧观测时性能提升不一致甚至退化；同时视频输入的高维性带来显著训练与推理开销。",
+      "primary_topic": "视觉-语言-动作模型的多帧时序上下文高效利用",
+      "relation_to_research": "直接涉及具身智能中的VLA动作生成、多帧时序上下文利用与推理效率优化，与可执行动作生成、推理效率、模型压缩和实时控制方向高度相关。",
+      "relevance_score": 9,
+      "setting": "多帧行为克隆：策略以K+1帧视觉观测和语言指令为输入，输出H+1个未来动作；涵盖LIBERO、SIMPLER-WidowX、Robocasa-Kitchen、Calvin等仿真任务与真实机器人任务。",
+      "tags": [
+        "VLA",
+        "多帧观测",
+        "时序上下文",
+        "上下文压缩",
+        "行为克隆",
+        "推理效率",
+        "机器人操作"
+      ],
+      "title_zh": "ContextVLA：具有摊销多帧上下文的视觉-语言-动作模型",
+      "uncertainty": "输入为全文节选，部分实验细节、附录结果与完整局限性未提供；真实机器人任务的完整实验数字仅见片段，相关性评分依据摘要与节选内容判断。",
+      "why_recommended": "提供了将多帧上下文压缩为单token的简单通用方案，可与自回归或扩散动作解码器结合，并有仿真与真实机器人任务、训练与推理效率分析，对VLA时序建模与系统优化研究具有直接迁移价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:08:55.924439Z",
+      "input_hash": "6d8421743697ae4e62b3122cc203178f241fcf54e0f224d36ad413ac907ea469",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "full_text"
+    }
+  },
   "f84d7813d45fc7fcc0157a2e941930808781bd4a0d038f0f28698d5e0ceff5a7": {
     "analysis": {
       "analysis": "作者通过计算量匹配的对比研究分析动态深度是否划算：先监督所有中间深度并微调输出头，导出静态模型族，再量化到 int8 并在 STM32N6 微控制器上测量延迟-质量前沿。",
@@ -304529,6 +307848,187 @@
     "provenance": {
       "analyzed_at": "2026-09-28T11:11:48.569334Z",
       "input_hash": "7e077e0d493f57d9fc988334c6ef31bb8f70836b57c791283556b5fd3a229a11",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "f8fd9f25a24389f1e3baada09ab21855a39446ff30042052c9312e36b8165ad7": {
+    "analysis": {
+      "analysis": "作者将问题拆解为两个顺序依赖的决策：先基于单条流匹配去噪轨迹的中间状态提取动作级尾部活性，在累计风险预算内选择最长执行前缀；再在执行边界固定后，基于近期延迟样本最小化非对称经验时序代价，以平衡晚到等待与过早结果缓冲。",
+      "challenges": [
+        "动作分块长度与异步推理启动时机之间存在顺序依赖",
+        "推理启动过早导致观测过期与结果过早缓冲",
+        "推理启动过晚导致下一预测延迟与机器人执行停滞",
+        "交接时需将新预测与已执行动作对齐且不破坏预训练策略与解码器"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "ACA 是面向 VLA 异步推理的自适应动作分块免训练框架",
+          "location": "abstract",
+          "quote": "We present ACA, a training-free framework for Adaptive Action Chunking for VLA Asynchronous Inference that addresses these two sequentially dependent decisions."
+        },
+        {
+          "claim": "ACA 从单条流匹配去噪轨迹的中间状态提取动作级尾部活性，并在累计风险预算内选择最长执行前缀",
+          "location": "abstract",
+          "quote": "ACA first extracts action-level tail activity from intermediate states of a single flow matching denoising trajectory and selects the longest execution prefix within a cumulative risk budget."
+        },
+        {
+          "claim": "在固定执行边界后，ACA 基于近期延迟样本最小化非对称经验时序代价以平衡晚到等待与过早结果缓冲",
+          "location": "abstract",
+          "quote": "With the execution boundary fixed, it then minimizes an asymmetric empirical timing cost over recent latency samples to balance late-arrival waiting against early-result buffering."
+        },
+        {
+          "claim": "交接时 ACA 将新预测与已执行动作对齐，同时保留预训练策略与解码器",
+          "location": "abstract",
+          "quote": "At handover, ACA aligns the new prediction with executed actions while preserving the pretrained policy and its decoder."
+        },
+        {
+          "claim": "仿真中 ACA 实现 1.30–1.57 倍端到端加速并保持可比成功率",
+          "location": "abstract",
+          "quote": "In simulation, ACA achieves $1.30$--$1.57\\times$ end-to-end speedups while maintaining comparable success rates."
+        },
+        {
+          "claim": "真实世界实验中 ACA 相较 π0.5 平均成功率提升 6 个百分点并实现 1.66 倍端到端加速",
+          "location": "abstract",
+          "quote": "In real-world experiments, ACA improves average success by 6 percentage points and achieves a $1.66\\times$ end-to-end speedup over $\\pi_{0.5}$."
+        }
+      ],
+      "experiments": [
+        "仿真中实现 1.30–1.57 倍端到端加速，同时保持可比的成功率",
+        "真实世界实验中，相较 π0.5 平均成功率提升 6 个百分点，并实现 1.66 倍端到端加速"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "动作分块长度选择与推理启动时机是顺序依赖的两个决策；可从单条流匹配去噪轨迹的中间状态提取动作尾部活性，并在固定执行边界后以非对称经验时序代价优化推理启动时刻。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出免训练框架 ACA，用于 VLA 异步推理的自适应动作分块",
+        "从单条流匹配去噪轨迹的中间状态提取动作级尾部活性",
+        "在累计风险预算内选择最长执行前缀以确定执行边界",
+        "在执行边界固定后，基于近期延迟样本最小化非对称经验时序代价以调度推理启动时间",
+        "在交接时将新预测与已执行动作对齐，同时保留预训练策略及其解码器"
+      ],
+      "motivation": "动作分块长度既决定机器人无新反馈执行多久，也决定可隐藏下一次异步推理延迟的时间窗口；推理启动过早会使用过期观测并产生缓冲的过早结果，启动过晚则可能延迟下一预测并导致机器人执行停滞。",
+      "primary_topic": "视觉-语言-动作（VLA）模型的异步推理与自适应动作分块",
+      "relation_to_research": "直接涉及 VLA 的可执行动作生成、推理效率与实时控制，通过自适应动作分块和异步推理调度减少延迟对机器人执行的影响，并提供真实机器人评测结果，与具身智能和系统优化主题高度相关。",
+      "relevance_score": 9,
+      "setting": "实时视觉-语言-动作模型的机器人执行场景，需在无新反馈的执行时长与隐藏下一次异步推理延迟的时间窗口之间进行调度。",
+      "tags": [
+        "VLA",
+        "动作分块",
+        "异步推理",
+        "流匹配",
+        "推理延迟",
+        "实时控制",
+        "免训练框架"
+      ],
+      "title_zh": "ACA：面向高效视觉-语言-动作异步推理的自适应动作分块",
+      "uncertainty": "仅能依据标题与摘要，未提供全文，因此无法确认具体风险预算定义、时序代价形式、实验平台、基线设置及统计显著性等细节。",
+      "why_recommended": "该工作针对 VLA 实时部署中的动作分块与异步推理调度耦合问题提出免训练、可直接迁移的方法，并在仿真与真实机器人上报告加速与成功率结果，对关注实时控制、推理效率与真实机器人评测的研究者具有参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:18.209288Z",
+      "input_hash": "49d11e368f79eef38331f9d6be8fac1b137ae8cf3e088fdda85912a70e011b8a",
+      "model": "deepseek-v4-flash",
+      "prompt_version": "paper-analysis-v1",
+      "reading_scope": "abstract"
+    }
+  },
+  "f904211e79dabe1460a4959c5553acd2a1b2b7130eaab957e973911aee9c1ea2": {
+    "analysis": {
+      "analysis": "材料未说明作者如何具体分析问题；摘要仅给出方法设计、理论下界陈述与评测结果。",
+      "challenges": [
+        "十亿参数级 VLA 基础模型的计算与显存需求难以满足实时自动驾驶",
+        "在不扩大模型规模的情况下提升规划性能",
+        "多分支混合专家训练中的梯度不平衡与方向冲突",
+        "在保持多样候选生成的同时控制推理延迟与峰值显存"
+      ],
+      "corresponding_authors": [
+        "证据未提供"
+      ],
+      "evidence": [
+        {
+          "claim": "论文针对十亿参数级 VLA 基础模型在实时自动驾驶中的效率缺口。",
+          "location": "abstract",
+          "quote": "The computational and memory demands of billion-parameter vision-language-action (VLA) foundation models create a growing efficiency gap for real-time autonomous driving."
+        },
+        {
+          "claim": "MoEAD 由共享扩散基模型与四个行为特定专家组成，并采用逐轨迹 Top-2 路由。",
+          "location": "abstract",
+          "quote": "MoEAD combines a shared diffusion base with four behavior-specific experts through per-trajectory Top-2 routing"
+        },
+        {
+          "claim": "AnchorGrad 用于缓解多分支训练中的梯度不平衡与方向冲突。",
+          "location": "abstract",
+          "quote": "To address gradient imbalance and directional conflicts during multi-branch training, we introduce AnchorGrad, an asymmetric gradient coordinator that imposes relative norm bounds and a primary-centered trust region."
+        },
+        {
+          "claim": "在 NAVSIM navtest 上平均 PDMS 为 89.98，峰值 90.04。",
+          "location": "abstract",
+          "quote": "On 12,146 NAVSIM navtest scenes, MoEAD achieves a mean Predictive Driver Model Score of 89.98 across three inference-noise seeds, reaching a peak of 90.04 without online reinforcement learning."
+        },
+        {
+          "claim": "在 RTX PRO 6000 上 eager FP32 达到 39.2 FPS 与 322 MB 峰值显存，CUDA Graph 下达到 110.4 FPS。",
+          "location": "abstract",
+          "quote": "On an NVIDIA RTX PRO 6000 at batch size one, MoEAD achieves 39.2 FPS in eager FP32 with 322 MB of peak GPU memory and 110.4 FPS with FP32 CUDA Graph replay."
+        },
+        {
+          "claim": "候选池从 20 扩展到 100 时 MoEAD 仅增加 1.0 ms，而重复 DiffusionDrive 采样增加 23.0 ms。",
+          "location": "abstract",
+          "quote": "Expanding the candidate pool from 20 to 100 adds only 1.0 ms for MoEAD versus 23.0 ms for repeated DiffusionDrive sampling with the same ranker in eager FP32."
+        },
+        {
+          "claim": "相比默认降低精度的 WAM-Diff，MoEAD eager FP32 实现 167 倍加速并减少 82 倍峰值显存。",
+          "location": "abstract",
+          "quote": "Compared with WAM-Diff at its default reduced precision on the same GPU, MoEAD in eager FP32 achieves a 167-fold inference speedup and uses 82 times less peak GPU memory."
+        }
+      ],
+      "experiments": [
+        "在 12,146 个 NAVSIM navtest 场景上，三个推理噪声种子下的平均 Predictive Driver Model Score 为 89.98，峰值达 90.04，且未使用在线强化学习",
+        "在 NVIDIA RTX PRO 6000、batch size 为 1 时，eager FP32 下达到 39.2 FPS，峰值 GPU 显存 322 MB；FP32 CUDA Graph replay 下达到 110.4 FPS",
+        "候选池从 20 扩展到 100 时，MoEAD 在 eager FP32 下仅增加 1.0 ms，而使用同一排序器的重复 DiffusionDrive 采样增加 23.0 ms",
+        "相比同 GPU 上默认降低精度的 WAM-Diff，MoEAD 在 eager FP32 下实现 167 倍推理加速并使用少 82 倍的峰值 GPU 显存"
+      ],
+      "first_affiliation": "证据未提供",
+      "insight": "将共享扩散基模型与四个行为特定专家结合，并采用逐轨迹 Top-2 路由，可在一次两步去噪过程中生成多样化轨迹候选；同时，多分支训练中的梯度不平衡与方向冲突可通过非对称梯度协调机制约束。",
+      "limitations": [
+        "材料未说明"
+      ],
+      "method": [
+        "提出 MoEAD 异构混合专家框架，由共享扩散基模型与四个行为特定专家组成",
+        "采用逐轨迹 Top-2 路由，在单次两步去噪过程中生成多样化轨迹候选",
+        "在冻结 ResNet-34 骨干上仅训练 12.56M 参数",
+        "引入 AnchorGrad 非对称梯度协调器，施加相对范数界与以主分支为中心的信任域，以缓解多分支训练的梯度不平衡和方向冲突",
+        "建立优化器预处理前主梯度对齐的理论下界，且不增加推理开销"
+      ],
+      "motivation": "十亿参数级 VLA 基础模型的计算与显存需求造成实时自动驾驶中的效率缺口；作者希望在不扩大模型规模的前提下，通过架构专门化与共享计算提升规划性能。",
+      "primary_topic": "面向自动驾驶的端到端扩散规划与异构混合专家高效推理",
+      "relation_to_research": "论文直接涉及 VLA 基础模型在实时自动驾驶中的效率问题，属于具身智能与物理人工智能相邻方向；其混合专家专门化、共享计算、扩散轨迹生成与推理加速结论可迁移到世界动作模型、实时控制与系统优化研究，但并非直接研究通用机器人动作生成或世界模型本身。",
+      "relevance_score": 6,
+      "setting": "在冻结的 ResNet-34 骨干网络上，训练仅 12.56M 可训练参数的异构混合专家框架，用于自动驾驶端到端扩散轨迹规划；在 NAVSIM navtest 场景上评测，并在单卡 RTX PRO 6000、batch size 为 1 的条件下评估实时推理效率。",
+      "tags": [
+        "端到端自动驾驶",
+        "扩散规划",
+        "混合专家",
+        "视觉语言动作模型",
+        "推理效率",
+        "模型压缩",
+        "轨迹生成",
+        "梯度协调",
+        "实时控制"
+      ],
+      "title_zh": "MoEAD：用于实时端到端扩散驾驶的高效异构行为混合专家框架",
+      "uncertainty": "仅提供标题与摘要，未提供全文；第一单位、通讯作者、作者如何具体分析问题以及作者明确陈述的局限均无法确认。评测主要集中在 NAVSIM 场景与单卡推理设置，真实机器人或实车评测信息未在材料中给出。",
+      "why_recommended": "该工作提供了一个小规模可训练参数下实现实时端到端扩散规划的架构与训练协调方案，并给出清晰的 FPS、显存与候选池扩展延迟对比，对关注 VLA 效率、模型压缩、实时控制和真实场景评测的研究者具有可迁移的参考价值。"
+    },
+    "provenance": {
+      "analyzed_at": "2026-12-30T18:09:27.072590Z",
+      "input_hash": "b4ef06d4a766645fad9e7deeb37b94835dc854306070a8144d94c58a80cc37a3",
       "model": "deepseek-v4-flash",
       "prompt_version": "paper-analysis-v1",
       "reading_scope": "abstract"
